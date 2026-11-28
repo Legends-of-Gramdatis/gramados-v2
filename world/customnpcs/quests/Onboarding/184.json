@@ -32,7 +32,7 @@ I should try both withdrawal methods.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795901028615L,
+        "TimePast": 1795902969817L,
         "Time": 0L,
         "Subject": ""
     },
@@ -51,7 +51,7 @@ I should have a much easier time finding the right change when making purchases.
         },
         {
             "Value": 1,
-            "Slot": "Withdraw multiple coins or bills of a specific denomination"
+            "Slot": "Withdraw multiple coins or bills"
         }
     ]
 }
