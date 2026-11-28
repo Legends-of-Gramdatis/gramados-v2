@@ -9,7 +9,7 @@
                 "Dialog": -1,
                 "Title": "Thank you for your help. I'll go find my room.",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 0
             }
         }
     ],
@@ -68,7 +68,7 @@ Take your time settling in. There's a whole country waiting to be explored, but 
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795732775006L,
+        "TimePast": 1795902076266L,
         "Time": 0L,
         "Subject": ""
     }
