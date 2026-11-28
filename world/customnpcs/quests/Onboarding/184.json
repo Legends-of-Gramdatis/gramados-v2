@@ -1,0 +1,57 @@
+{
+    "CompleterNpc": "Marek Vellan",
+    "NextQuestId": 185,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "Cash in Hand",
+    "Text": "I'll need physical money to make purchases from traders.
+
+I can withdraw an amount from my Money Pouch using &6!withdraw 6g&r, which gives me six Grons in suitable denominations.
+
+If I need a specific denomination, I can use &6!withdraw 1g 6&r to receive six individual one-Gron coins instead.
+
+I should try both withdrawal methods.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795901028615L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I now know how to withdraw money from my pouch, either as a total amount or as a specific quantity of coins or bills.
+
+I should have a much easier time finding the right change when making purchases.",
+    "NextQuestTitle": "A Well-Deserved Meal",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Withdraw an amount of money"
+        },
+        {
+            "Value": 1,
+            "Slot": "Withdraw multiple coins or bills of a specific denomination"
+        }
+    ]
+}

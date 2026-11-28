@@ -1,6 +1,6 @@
 {
     "CompleterNpc": "Elena Marvik",
-    "NextQuestId": -1,
+    "NextQuestId": 180,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
@@ -30,7 +30,7 @@ I should try these commands before continuing my journey through Gramados.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795818967850L,
+        "TimePast": 1795899485864L,
         "Time": 0L,
         "Subject": ""
     },
@@ -39,7 +39,7 @@ I should try these commands before continuing my journey through Gramados.",
         ]
     },
     "CompleteText": "I now know how to find and return to my registered homes. I can explore Gramados without worrying about how to get back.",
-    "NextQuestTitle": "",
+    "NextQuestTitle": "A Little Financial Assistance",
     "QuestManual": [
         {
             "Value": 1,

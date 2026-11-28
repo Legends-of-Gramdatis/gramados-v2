@@ -1,0 +1,98 @@
+{
+    "CompleterNpc": "Marek Vellan",
+    "NextQuestId": 181,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "A Little Financial Assistance",
+    "Text": "Now that I've settled into my accommodation, I should learn how money works in Gramados.
+
+I should visit Marek Vellan, the financial assistance officer at the State Hotel. He can explain the local economy and provide me with a starting allowance.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 792,
+            "Slot": 0
+        }
+    ],
+    "ModRev": 18,
+    "Type": 1,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795899502214L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+            {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:money",
+                "Count": 2b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§e20G"
+                        ],
+                        "Name": "§2§lMoney§r"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 1b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "minecraft:paper",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§eArcade Tokens",
+                            "§7Event tokens obtained by participating in server events. Usually exist as items and are not stored in your pouch.",
+                            "",
+                            "§eVote Tokens",
+                            "§7Legacy token system for voting; currently deprecated and not supported. You can safely ignore these.",
+                            "",
+                            "§eShop Tokens",
+                            "§7Purchased currency used for cosmetics and paid content. Managed separately from in-game money.",
+                            "",
+                            "§eMoney Pouch",
+                            "§7A dematerialized balance representing money stored in your pouch (displayed by !myMoney). Note: keeping money on you may cause losses on death (50% when carried in pouch).",
+                            "",
+                            "§eInventory",
+                            "§7Physical money items in your inventory (bills/coins). These drop on death (100% dropped). Use !deposit to move them into your pouch."
+                        ],
+                        "Name": "§6Gramados: Currency Guide"
+                    }
+                },
+                "Damage": 0s
+            }
+        ]
+    },
+    "CompleteText": "Marek Vellan has explained the fundamentals of the Gramados economy and provided me with a starting allowance.
+
+I can return to his office whenever I need financial advice.",
+    "NextQuestTitle": "Counting My Coins"
+}

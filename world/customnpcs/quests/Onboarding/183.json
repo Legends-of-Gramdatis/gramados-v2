@@ -1,0 +1,47 @@
+{
+    "CompleterNpc": "Marek Vellan",
+    "NextQuestId": 184,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "Emptying My Pockets",
+    "Text": "Depositing every coin and bill individually can become tedious, especially when I'm carrying several denominations.
+
+I can use &6!depositAll&r to transfer all the physical money in my inventory into my Money Pouch at once.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795900970614L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've deposited my physical money in a single transaction. Managing large amounts of coins and bills should be much easier now.",
+    "NextQuestTitle": "Cash in Hand",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Deposit all my physical money"
+        }
+    ]
+}
