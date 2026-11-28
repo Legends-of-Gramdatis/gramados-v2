@@ -8494,7 +8494,7 @@ registerXCommands([
         }
 
         var wamount = getCoinAmount(args.amount);
-        if (p.data.money >= wamount * times) {
+        if (p.data[currency.name] >= wamount * times) {
             for (var i = 0; i < times; i++) {
                 var moneyItems = generateMoney(w, wamount, currency.name);
                 p.data[currency.name] -= wamount;
@@ -8502,6 +8502,11 @@ registerXCommands([
             }
             p.save(data);
             tellPlayer(pl, "&aWithdrawed " + formatCurrency(wamount * times, currency.name) + "&r&a " + currency.displayName + " from money pouch!");
+
+            if (currency.name === 'money') {
+                complete_gameplay_quest(pl, times > 1 ? 'money_withdrawn_multiple' : 'money_withdrawn');
+            }
+
             return true;
         } else {
             tellPlayer(pl, "&cYou dont have that much money in your pouch!");
@@ -8521,6 +8526,7 @@ registerXCommands([
         ]],
     ['!deposit', function (pl, args, data) {
         // Onboarding log: record last run time for deposit
+        // TODO: remove cst_onboarding_log_command
         cst_onboarding_log_command(pl, 'deposit');
         var p = new Player(pl.getName()).init(data);
         var w = pl.world;
@@ -8531,6 +8537,8 @@ registerXCommands([
             p.data.money += mval;
             tellPlayer(pl, "&aAdded &r:money:&e" + getAmountCoin(mval) + "&a to money pouch.&r [&2:money: Money Pouch{run_command:!myMoney|show_text:Click here or do $o!myMoney}&r]");
             p.save(data);
+            complete_gameplay_quest(pl, 'money_deposited');
+            return true;
         } else {
             tellPlayer(pl, "&cYou don't have valid money in your hand!");
         }
@@ -8566,6 +8574,8 @@ registerXCommands([
             tellPlayer(pl, "&aAdded &r:money:&e" + getAmountCoin(addAmount) + "&a to money pouch!&r [&9View{run_command:!myMoney}&r]");
             p.data.money += addAmount;
             p.save(data);
+            complete_gameplay_quest(pl, 'money_deposited_all');
+            return true;
         } else {
             tellPlayer(pl, "&cYou don't have money in your inventory!");
         }
@@ -8606,6 +8616,8 @@ registerXCommands([
         tellPlayer(pl, "&6Inventory: &r:money:&e" + getAmountCoin(mi) + advanced_inventory);
         tellPlayer(pl, "&cYou carry a total of &r:money:&e" + getAmountCoin(total));
         tellPlayer(pl, "&9You will lose &r:money:&e" + getAmountCoin(mi + Math.round(mp / 2)) + "&9 on death!");
+
+        complete_gameplay_quest(pl, 'money_balance_checked');
         return true;
     }, 'myMoney'],
     ['!myDomain', function (pl, args, data) {

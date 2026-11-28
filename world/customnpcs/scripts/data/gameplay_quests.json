@@ -20,5 +20,32 @@
             "questId": 179,
             "objectiveIndex": 1
         }
+    ],
+    "money_balance_checked": [
+        {
+            "questId": 181
+        }
+    ],
+    "money_deposited": [
+        {
+            "questId": 182
+        }
+    ],
+    "money_deposited_all": [
+        {
+            "questId": 183
+        }
+    ],
+    "money_withdrawn": [
+        {
+            "questId": 184,
+            "objectiveIndex": 0
+        }
+    ],
+    "money_withdrawn_multiple": [
+        {
+            "questId": 184,
+            "objectiveIndex": 1
+        }
     ]
 }
