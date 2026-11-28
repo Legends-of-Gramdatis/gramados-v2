@@ -5,7 +5,7 @@
     ],
     "AvailabilityScoreboardType": 1,
     "DialogHideNPC": 0b,
-    "AvailabilityFactionStance": 0,
+    "AvailabilityFactionStance": 2,
     "AvailabilityScoreboard2Value": 1,
     "DialogId": 780,
     "AvailabilityQuest": 0,
@@ -54,7 +54,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795726868366L,
+        "TimePast": 1795889361107L,
         "Time": 0L,
         "Subject": ""
     }
