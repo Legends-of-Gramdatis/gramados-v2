@@ -7,7 +7,7 @@
     "Title": "No Place Like Home",
     "Text": "Now that I've registered a home, I should learn how to return to it.
 
-I can use '!myHomes' to see my registered homes and '!home <name>' to teleport to one of them.
+I can use &6!myHomes&r to see my registered homes and &6!home <name>&r to teleport to one of them.
 
 I should try these commands before continuing my journey through Gramados.",
     "QuestFactionPoints": {

@@ -7,7 +7,7 @@
     "Title": "A Place to Return To",
     "Text": "Now that I've unpacked my furniture, I should register my room as a home. This will allow me to return here easily, wherever I am in Gramados.
 
-I can use '!setHome <name>' to register my current location as a home. I can choose any name I like.",
+I can use &6!setHome <name>&r to register my current location as a home. I can choose any name I like.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
