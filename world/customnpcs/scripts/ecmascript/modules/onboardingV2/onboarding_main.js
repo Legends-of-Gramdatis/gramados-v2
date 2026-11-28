@@ -1,6 +1,7 @@
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_onboarding_v2.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_emotes.js');
 
 load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_state_hotel.js');
 
@@ -27,7 +28,15 @@ function login(event) {
 
 function questTurnIn(event) {
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
-    if (event.quest.getId() === config.hotelQuestId) {
+    var questId = event.quest.getId();
+
+    if (questId === config.hotelQuestId) {
         onboarding_complete_hotel_quest(event.player);
+    }
+
+    var emotes = config.emoteRewards[questId];
+
+    if (emotes) {
+        grantEmotes(event.player, emotes);
     }
 }
