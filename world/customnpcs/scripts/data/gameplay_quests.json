@@ -47,5 +47,10 @@
             "questId": 184,
             "objectiveIndex": 1
         }
+    ],
+    "state_hotel_food_purchased": [
+        {
+            "questId": 185
+        }
     ]
 }
