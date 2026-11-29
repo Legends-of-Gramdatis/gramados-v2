@@ -121,7 +121,15 @@ function modifier_admin_create(player, item, block) {
 function interact(event) {
     var player = event.player;
     var original = player.getMainhandItem();
+
     if (original.isEmpty() || original.getName() === 'customnpcs:npcscripter' || isCrateKey(original)) return;
+
+    var isModifier = is_modifier(original) || is_old_modifier(original);
+
+    if (isModifier && event.isCancelable()) {
+        event.setCanceled(true);
+    }
+
     if (getItemOwnerUUID(original) !== null && !isItemOwnedBy(original, player)) {
         if (is_modifier(original) || is_old_modifier(original)) tellPlayer(player, '&cThis modifier belongs to another player.');
         return;
@@ -129,7 +137,7 @@ function interact(event) {
     var trace = player.rayTraceBlock(5, true, false);
     var block = trace.getBlock();
     if (modifier_admin_create(player, original, block)) return;
-    if (!is_modifier(original) && !is_old_modifier(original)) return;
+    if (!isModifier) return;
     var item = update_old_modifier_to_new(original.copy(), player);
     item.setStackSize(1);
     var tag = item.getItemNbt().getCompound('tag');
