@@ -1,6 +1,6 @@
 {
     "CompleterNpc": "Edric Voss",
-    "NextQuestId": -1,
+    "NextQuestId": 189,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
@@ -34,7 +34,7 @@ I should ask him what needs moving.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795961525144L,
+        "TimePast": 1795964789591L,
         "Time": 0L,
         "Subject": ""
     },
@@ -77,5 +77,5 @@ I should ask him what needs moving.",
 I should unpack the salvage package, place the materials inside my crate and take them to the recycling facilities in the industrial district.
 
 Whatever I earn from selling them is mine to keep.",
-    "NextQuestTitle": ""
+    "NextQuestTitle": "Nothing Goes to Waste"
 }

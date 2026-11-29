@@ -1,12 +1,17 @@
 {
-    "CompleterNpc": "",
+    "CompleterNpc": "Cobrex Buying Point",
     "NextQuestId": -1,
     "RandomReward": 0b,
     "QuestRepeat": 0,
-    "QuestCompletion": 0,
-    "IgnoreNBT": 0b,
+    "QuestCompletion": 1,
     "Title": "The Other Metals",
-    "Text": "",
+    "Text": "Now that I've sold my ferrous metals, I should visit &6Cobrex Buying Point&r on Carpo Street.
+
+This company purchases non-ferrous metals, such as copper, aluminum, lead and gold.
+
+Some components may remain unsold because they contain several different metals. I can use the crushing machines at the nearby scrapyard to recover metallic grit from them, then sell the recovered materials.
+
+I can check my earnings with &6!myMoney&r.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -18,7 +23,7 @@
     "RewardExp": 0,
     "QuestCommand": "",
     "ModRev": 18,
-    "Type": 0,
+    "Type": 5,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -27,20 +32,24 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795963775074L,
+        "TimePast": 1795964181325L,
         "Time": 0L,
         "Subject": ""
     },
-    "IgnoreDamage": 0b,
     "Rewards": {
         "NpcMiscInv": [
         ]
     },
-    "Items": {
-        "NpcMiscInv": [
-        ]
-    },
-    "LeaveItems": 0b,
-    "CompleteText": "",
-    "NextQuestTitle": ""
+    "CompleteText": "I've finished selling the hotel's renovation scrap. What was once a pile of unwanted materials has become a useful source of income.
+
+I've learned how to store, transport, recycle and sell goods. I can keep my crate, my earnings and any remaining materials.
+
+Perhaps it's time I found a proper job.",
+    "NextQuestTitle": "",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Sell non-ferrous scrap"
+        }
+    ]
 }
