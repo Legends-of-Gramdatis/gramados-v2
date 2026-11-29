@@ -79,3 +79,12 @@ function getRandomMarkerData(setName) {
     var markerKey = pickFromArray(Object.keys(markers));
     return markers[markerKey];
 }
+
+function getMarkerJourneyMapWaypoint(setName, markerKey) {
+    var marker = getMarkerData(setName, markerKey);
+
+    return '[name:"' + marker.label +
+        '", x:' + Math.floor(marker.x) +
+        ', y:' + Math.floor(marker.y) +
+        ', z:' + Math.floor(marker.z) + ']';
+}

@@ -16,5 +16,19 @@
             "hunger_half",
             "hunger_full"
         ]
+    },
+    "waypointRewards": {
+        "188": [
+            {
+                "set": "Junk Yards",
+                "marker": "marker_5"
+            }
+        ],
+        "190": [
+            {
+                "set": "Junk Yards",
+                "marker": "marker_4"
+            }
+        ]
     }
 }
