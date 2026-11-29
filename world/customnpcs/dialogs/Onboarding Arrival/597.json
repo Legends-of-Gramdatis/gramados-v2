@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "tp @dp -1884 88.5 -192",
                 "Dialog": -1,
-                "Title": "Thank you !",
+                "Title": "Thank you. I'm ready to leave.",
                 "DialogColor": 14737632,
                 "OptionType": 4
             }
@@ -47,8 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Very well. Here are your belongings - handle them with care. You'll be transferred shortly.
-",
+    "DialogText": "Very well. Your immigration paperwork is in order.
+
+I'll arrange your transfer to the State Hotel. Speak with Elena Marvik at the reception desk when you arrive. She'll finalise your arrival and provide you with your starter equipment.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -65,7 +66,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795903714822L,
+        "TimePast": 1795969573255L,
         "Time": 0L,
         "Subject": ""
     }

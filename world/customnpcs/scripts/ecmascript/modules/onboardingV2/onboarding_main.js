@@ -44,11 +44,17 @@ function questTurnIn(event) {
     var waypoints = config.waypointRewards[questId];
 
     if (waypoints) {
+        tellPlayer(event.player, '&e:map: Click below to accept a waypoint:');
+
         for (var i = 0; i < waypoints.length; i++) {
-            tellPlayer(event.player, '&e:map: Click below to create a waypoint:');
-            event.player.message(
-                getMarkerJourneyMapWaypoint('Junk Yards', 'marker_5')
+            var waypoint = getMarkerJourneyMapWaypoint(
+                waypoints[i].set,
+                waypoints[i].marker
             );
+
+            executeCommand(event.player, '/tellraw ' +
+                event.player.getName() + ' ' +
+                JSON.stringify({text: waypoint}));
         }
     }
 }
