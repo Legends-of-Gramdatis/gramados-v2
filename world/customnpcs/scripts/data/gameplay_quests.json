@@ -55,12 +55,14 @@
     ],
     "ferrous_scrap_sold": [
         {
-            "questId": 190
+            "questId": 190,
+            "objectiveIndex": 0
         }
     ],
     "non_ferrous_scrap_sold": [
         {
-            "questId": 191
+            "questId": 190,
+            "objectiveIndex": 1
         }
     ]
 }
