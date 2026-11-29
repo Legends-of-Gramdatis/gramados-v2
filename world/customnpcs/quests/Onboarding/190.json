@@ -1,0 +1,51 @@
+{
+    "CompleterNpc": "FerraSol Recyclers",
+    "NextQuestId": 191,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "A Ferrous Deal",
+    "Text": "FerraSol Recyclers specialises in ferrous metals, such as iron, steel and nickel.
+
+I should hold my filled storage crate in my main hand and interact with the scrap buyer at &6FerraSol Recyclers&r.
+
+The buyer will purchase the materials they accept, leaving the remaining items inside my crate. The money will be transferred directly into my Money Pouch.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795963784874L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've sold my first batch of scrap metal and earned some money of my own!
+
+There are still valuable materials inside my crate. I should take them to Cobrex Buying Point, just down the street.",
+    "NextQuestTitle": "The Other Metals",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Sell ferrous scrap"
+        }
+    ]
+}
