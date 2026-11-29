@@ -46,10 +46,9 @@ function questTurnIn(event) {
     if (waypoints) {
         for (var i = 0; i < waypoints.length; i++) {
             tellPlayer(event.player, '&e:map: Click below to create a waypoint:');
-            tellPlayer(event.player, getMarkerJourneyMapWaypoint(
-                waypoints[i].set,
-                waypoints[i].marker
-            ));
+            event.player.message(
+                getMarkerJourneyMapWaypoint('Junk Yards', 'marker_5')
+            );
         }
     }
 }
