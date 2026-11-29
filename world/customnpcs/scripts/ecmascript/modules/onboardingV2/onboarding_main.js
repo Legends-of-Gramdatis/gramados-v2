@@ -6,12 +6,20 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_dynmap.js');
 
 load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_state_hotel.js');
 
+load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_migration.js');
+
 var ONBOARDING_V2_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_config.json';
 
 function login(event) {
     var player = event.player;
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
     if (has_onboarding_v2_data(player)) return;
+
+    var legacy = onboarding_load_legacy_data(player);
+    if (legacy) {
+        onboarding_migrate_legacy_player(player, config, legacy);
+        return;
+    }
 
     if (!player.hasActiveQuest(config.firstQuestId) && !player.hasFinishedQuest(config.firstQuestId)) {
         tellPlayer(player, config.welcomeMessage);

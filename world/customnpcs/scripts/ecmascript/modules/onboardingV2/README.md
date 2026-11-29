@@ -14,4 +14,8 @@ Native CustomNPCs quests guide new players through arrival (162), accommodation 
 
 Use `single_use/dev_reset_onboarding_v2.js`, reset the native Onboarding quest category separately, and reconnect to test from the beginning. Existing hotel ownership is retained. Test quest rewards, home and money commands, both scrap sales in either order, and waypoint links.
 
-V1 scripts are retired. Preserve `data_auto/onboarding/` and `data_auto/onboarding_data.json` for migration. Existing-player migration is not implemented yet; do not deploy to the live player population until that is addressed.
+V1 scripts are retired. `onboarding_migration.js` migrates players on login before normal initialization. Preserve `data_auto/onboarding/` and `data_auto/onboarding_data.json` as read-only sources. UUID records take precedence over the old name-keyed file. Existing V2 records are untouched; players without either legacy record start the full V2 tutorial.
+
+`legacyPhaseQuests` maps V1 phases to native quest IDs. Earlier phases are silently finished using `player.finishQuest`, which was tested in-game to give no rewards or quest events. The current phase starts at its first unfinished quest; phase 0 alone teleports to the office. Phase 4 or higher finishes all mapped quests without starting another. Partial phases may redistribute rewards when played normally. The V2 record stores `migration.fromVersion` and `migration.legacyPhase` after successful migration.
+
+Test with legacy phases 0–4, both storage formats, no legacy record, and an existing V2 record. Verify quest history, active quest, rewards, position and a second login. Resetting V2 data alone does not bypass legacy migration.
