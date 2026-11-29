@@ -1,0 +1,46 @@
+{
+    "CompleterNpc": "Edric Voss",
+    "NextQuestId": 187,
+    "QuestLocation3": "",
+    "RandomReward": 0b,
+    "QuestLocation2": "",
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "Behind the Glass",
+    "Text": "While visiting the State Hotel canteen, I noticed a large loading bay behind the glass wall.
+
+I should head down to the ground floor, where a door leads into the loading bay. I might find someone there who can teach me about transporting and storing goods.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 3,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795948523492L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've reached the State Hotel's loading bay. This seems to be where supplies are received and distributed throughout the building.
+
+I should speak with the logistics supervisor.",
+    "NextQuestTitle": "A Place for Everything",
+    "QuestLocation": "State Hotel loading bay"
+}

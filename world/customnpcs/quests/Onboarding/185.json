@@ -1,6 +1,6 @@
 {
     "CompleterNpc": "Raúl Menza",
-    "NextQuestId": -1,
+    "NextQuestId": 186,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
@@ -30,7 +30,7 @@ I can withdraw more money from my pouch if I need the right change.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795904479271L,
+        "TimePast": 1795948385492L,
         "Time": 0L,
         "Subject": ""
     },
@@ -41,7 +41,7 @@ I can withdraw more money from my pouch if I need the right change.",
     "CompleteText": "I've made my first purchase in Gramados!
 
 I now know how to manage my money, prepare the right change and purchase goods from traders. The next step will be learning how to earn money of my own.",
-    "NextQuestTitle": "",
+    "NextQuestTitle": "Behind the Glass",
     "QuestManual": [
         {
             "Value": 1,
