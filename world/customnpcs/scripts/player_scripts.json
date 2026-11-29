@@ -69,7 +69,7 @@
             ],
             "ScriptList": [
                 {
-                    "Line": "modules/onboardingv2/onboarding_main.js"
+                    "Line": "modules/onboardingV2/onboarding_main.js"
                 }
             ]
         },
