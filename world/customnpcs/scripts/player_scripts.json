@@ -39,16 +39,6 @@
             ],
             "ScriptList": [
                 {
-                    "Line": "modules/onboarding/onboarding_main.js"
-                }
-            ]
-        },
-        {
-            "Script": "",
-            "Console": [
-            ],
-            "ScriptList": [
-                {
                     "Line": "modules/worldevents/worldeventsmain.js"
                 }
             ]

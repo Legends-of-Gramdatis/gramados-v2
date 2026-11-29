@@ -1,5 +1,4 @@
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
-load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_onboarding.js');
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_maths.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
@@ -26,26 +25,6 @@ var tick_counter = 0;
 var max_tick_count = 100;
 
 /**
- * Checks if a player is in onboarding phases 0-1 (should not receive events).
- * UUID-backed onboarding state is authoritative; the legacy file is only accepted as
- * a read fallback for players who have not yet been migrated on login.
- * @param {IPlayer} player - The player to check
- * @returns {boolean} - True if player is in phases 0-1, false otherwise
- */
-function isPlayerInEarlyOnboarding(player) {
-    try {
-        var playerData = onboardingStorage_loadPlayerData(player, true);
-        if (!playerData) return false;
-
-        var phase = onboardingStorage_getPhaseNumber(playerData);
-        return (phase === 0 || phase === 1);
-    } catch (e) {
-        // Event systems fail open if onboarding state cannot be read.
-        return false;
-    }
-}
-
-/**
  * Triggered when an entity dies. Cleans up "Sus Box" entities on April 1st.
  * @param {Object} e - The event object containing information about the death event.
  */
@@ -64,11 +43,6 @@ function isPlayerInEarlyOnboarding(player) {
 function init(e) {
     tick_counter = 101;
     var player = e.player;
-    
-    // Skip events for players in onboarding phases 0-1
-    if (isPlayerInEarlyOnboarding(player)) {
-        return;
-    }
     
     var activeEvents = getActiveEventList();
 
@@ -114,10 +88,6 @@ function tick(e) {
     
     if (tick_counter > max_tick_count) {
         tick_counter = 0;
-        // Skip events for players in onboarding phases 0-1
-        if (isPlayerInEarlyOnboarding(player)) {
-            return;
-        }
         if (isAnyEventActive()) {
 
             var playerName = player.getName();

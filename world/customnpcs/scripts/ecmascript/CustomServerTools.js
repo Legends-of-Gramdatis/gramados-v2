@@ -1418,42 +1418,6 @@ function cst_onboarding_skipTutorialPhase(player) {
     }
 }
 
-function cst_onboarding_log_command(player, cmdKey) {
-    // tellPlayer(player,"Debug: cst_onboarding_log_command called for cmdKey '" + cmdKey + "'");
-    var playerName = player.getName();
-    try {
-    // tellPlayer(player,"Debug: Player name is '" + playerName + "'");
-    // Read existing data file
-    var f = new File(ONBOARDING_DATA_PATH);
-    if (!f.exists()) { return; }
-    var raw = readFileAsString(ONBOARDING_DATA_PATH);
-    var rawStr = ('' + raw);
-    if (!raw || !rawStr.trim()) { return; }
-    var data;
-    try { data = JSON.parse(rawStr); } catch (e) { return; }
-        if (!data) { return; }
-
-        // Find player entry and ensure they're in phase 2
-        var entry = data[playerName];
-        if (!entry) { return; }
-        if (entry.phase !== 2) { return; }
-
-        // Ensure phase2 container exists
-        if (!entry.phase2 || typeof entry.phase2 !== 'object') { entry.phase2 = {}; }
-        var p2 = entry.phase2;
-
-        // Track last execution time per command key
-        if (!p2['last ran'] || typeof p2['last ran'] !== 'object') { p2['last ran'] = {}; }
-        p2['last ran'][cmdKey] = Date.now();
-
-        // Persist back to disk
-        writeToFile(ONBOARDING_DATA_PATH, JSON.stringify(data, null, 2));
-        // tellPlayer(player,"Debug: Logged command execution for onboarding phase 2, cmdKey '" + cmdKey + "'");
-    } catch (e) {
-        tellPlayer(player,"&cException in cst_onboarding_log_command: " + e.message);
-    }
-}
-
 // Returns true if player has completed the given stage in the given phase of onboarding.
 // If any error occurs (file missing, invalid JSON, missing entries, etc), returns false.
 function checkOnboardingAdvancement(player, phaseKey, stageKey) {
@@ -8477,8 +8441,6 @@ registerXCommands([
         tellPlayer(pl, output);
     }, 'menu'],
     ['!withdraw <amount> [times] [currency]', function (pl, args, data) {
-        // Onboarding log: record last run time for withdraw
-        cst_onboarding_log_command(pl, 'withdraw');
         var p = new Player(pl.getName()).init(data);
         var w = pl.world;
         var times = parseInt(args.times || 1);
@@ -8526,8 +8488,6 @@ registerXCommands([
         ]],
     ['!deposit', function (pl, args, data) {
         // Onboarding log: record last run time for deposit
-        // TODO: remove cst_onboarding_log_command
-        cst_onboarding_log_command(pl, 'deposit');
         var p = new Player(pl.getName()).init(data);
         var w = pl.world;
         var mItem = pl.getMainhandItem();
@@ -8545,7 +8505,6 @@ registerXCommands([
         return false;
     }, 'deposit'],
     ['!depositAll [currency]', function (pl, args, data) {
-        cst_onboarding_log_command(pl, 'depositAll');
         var p = new Player(pl.getName()).init(data);
         var w = pl.world;
         var pnbt = pl.getEntityNbt();
@@ -8584,7 +8543,6 @@ registerXCommands([
 
     }, 'deposit', []],
     ['!myMoney', function (pl, args, data) {
-        cst_onboarding_log_command(pl, 'myMoney');
         var pnbt = pl.getEntityNbt();
         var p = new Player(pl.getName()).init(data);
         var mp = p.data.money;
