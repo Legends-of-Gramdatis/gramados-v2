@@ -169,7 +169,7 @@ function interact(event) {
 
     addMoneyToCurrentPlayerPouch(player, totalEarnings);
     crate_clearSold(held, soldMap);
-
+    complete_gameplay_quest(player, CURRENT_PRESET + '_scrap_sold');
     npc.say(ccs('&aPleasure doing business - I paid you &6' + getAmountCoin(totalEarnings) + '&a to your pouch.'));
 }
 

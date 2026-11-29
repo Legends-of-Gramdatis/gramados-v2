@@ -52,5 +52,15 @@
         {
             "questId": 185
         }
+    ],
+    "ferrous_scrap_sold": [
+        {
+            "questId": 190
+        }
+    ],
+    "non_ferrous_scrap_sold": [
+        {
+            "questId": 191
+        }
     ]
 }
