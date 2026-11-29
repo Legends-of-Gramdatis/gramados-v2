@@ -1,9 +1,9 @@
 {
-    "CompleterNpc": "Daren Krovic",
+    "CompleterNpc": "Elena Marvik",
     "NextQuestId": 176,
     "RandomReward": 0b,
     "QuestRepeat": 0,
-    "QuestCompletion": 1,
+    "QuestCompletion": 0,
     "Title": "A New Beginning",
     "Text": "I've finally arrived in Gramados! Before I can begin my new life here, I need to complete the immigration formalities at the Zarnivik Office.
 
@@ -34,7 +34,7 @@ I should speak with Daren Krovic, who will explain what awaits me and arrange my
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1795734543975L,
+        "TimePast": 1795968242078L,
         "Time": 0L,
         "Subject": ""
     },
