@@ -19,3 +19,20 @@ V1 scripts are retired. `onboarding_migration.js` migrates players on login befo
 `legacyPhaseQuests` maps V1 phases to native quest IDs. Earlier phases are silently finished using `player.finishQuest`, which was tested in-game to give no rewards or quest events. The current phase starts at its first unfinished quest; phase 0 alone teleports to the office. Phase 4 or higher finishes all mapped quests without starting another. Partial phases may redistribute rewards when played normally. The V2 record stores `migration.fromVersion` and `migration.legacyPhase` after successful migration.
 
 Test with legacy phases 0–4, both storage formats, no legacy record, and an existing V2 record. Verify quest history, active quest, rewards, position and a second login. Resetting V2 data alone does not bypass legacy migration.
+
+## Extending the questline
+
+`questContinuations` is an empty array until a new onboarding phase is released. For each new phase, set the previous terminal quest's native `NextQuestId` to the new first quest, and add a continuation entry. For example, if Phase 4 starts with quest 191:
+
+```json
+"questContinuations": [
+    {
+        "completedQuestId": 190,
+        "nextQuestId": 191
+    }
+]
+```
+
+On login, existing V2 players and successfully initialized or migrated players receive the next quest if the prerequisite is finished and the next quest is neither active nor finished. Native chaining handles players completing the previous phase normally. Keep continuation entries for earlier releases so returning players can resume even if they missed several updates. Do not extend `legacyPhaseQuests` beyond V1 phases 0–3.
+
+Test with the prerequisite unfinished, finished with the next quest absent, finished with the next quest active, and both quests finished. Reconnect to verify no duplicate starts. Also test a completed V1 player migrating after a new phase is released.

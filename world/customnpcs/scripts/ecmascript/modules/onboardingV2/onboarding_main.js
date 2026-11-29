@@ -10,14 +10,37 @@ load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_migrat
 
 var ONBOARDING_V2_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_config.json';
 
+function onboarding_continue_questline(player, config) {
+    var continuations = config.questContinuations;
+
+    for (var i = 0; i < continuations.length; i++) {
+        var entry = continuations[i];
+
+        if (!player.hasFinishedQuest(entry.completedQuestId)) continue;
+        if (player.hasFinishedQuest(entry.nextQuestId)) continue;
+        if (player.hasActiveQuest(entry.nextQuestId)) continue;
+
+        player.startQuest(entry.nextQuestId);
+
+        if (player.hasActiveQuest(entry.nextQuestId)) {
+            logToFile('onboarding', 'Player ' + player.getName() +
+                ' continued onboarding with quest ' + entry.nextQuestId);
+        }
+    }
+}
+
 function login(event) {
     var player = event.player;
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
-    if (has_onboarding_v2_data(player)) return;
+    if (has_onboarding_v2_data(player)) {
+        onboarding_continue_questline(player, config);
+        return;
+    }
 
     var legacy = onboarding_load_legacy_data(player);
     if (legacy) {
         onboarding_migrate_legacy_player(player, config, legacy);
+        if (has_onboarding_v2_data(player)) onboarding_continue_questline(player, config);
         return;
     }
 
@@ -33,6 +56,8 @@ function login(event) {
         name: String(player.getName()),
         uuid: String(player.getUUID())
     });
+
+    onboarding_continue_questline(player, config);
 }
 
 function questTurnIn(event) {
