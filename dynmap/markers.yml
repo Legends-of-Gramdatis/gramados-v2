@@ -2106,6 +2106,14 @@ sets:
                 y: 72.0
                 z: 7969.0
                 label: Galena Fuels - Fuel Station
+            marker_44:
+                world: world
+                markup: false
+                icon: services_station_electric
+                x: -4500.0
+                y: 76.0
+                z: 5181.0
+                label: BalkanPetrol Charging Station
         lines: {
             }
         layerprio: 0
