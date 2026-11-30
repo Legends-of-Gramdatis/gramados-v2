@@ -10,6 +10,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_currency.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_crate.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_global_prices.js'); // provides getPrice & getScrapValue
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js');
 
 // Constants
 var GLOBAL_PRICES_PATH = 'world/customnpcs/scripts/globals/global_prices.json';
@@ -169,7 +170,7 @@ function interact(event) {
 
     addMoneyToCurrentPlayerPouch(player, totalEarnings);
     crate_clearSold(held, soldMap);
-
+    complete_gameplay_quest(player, CURRENT_PRESET + '_scrap_sold');
     npc.say(ccs('&aPleasure doing business - I paid you &6' + getAmountCoin(totalEarnings) + '&a to your pouch.'));
 }
 

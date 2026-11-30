@@ -39,16 +39,6 @@
             ],
             "ScriptList": [
                 {
-                    "Line": "modules/onboarding/onboarding_main.js"
-                }
-            ]
-        },
-        {
-            "Script": "",
-            "Console": [
-            ],
-            "ScriptList": [
-                {
                     "Line": "modules/worldevents/worldeventsmain.js"
                 }
             ]
@@ -70,6 +60,26 @@
             "ScriptList": [
                 {
                     "Line": "modules/regions/devland_access_control.js"
+                }
+            ]
+        },
+        {
+            "Script": "",
+            "Console": [
+            ],
+            "ScriptList": [
+                {
+                    "Line": "modules/onboardingv2/onboarding_main.js"
+                }
+            ]
+        },
+        {
+            "Script": "",
+            "Console": [
+            ],
+            "ScriptList": [
+                {
+                    "Line": "modules/trader/trader_gameplay_quest_player.js"
                 }
             ]
         }

@@ -1,0 +1,81 @@
+{
+    "CompleterNpc": "Edric Voss",
+    "NextQuestId": 189,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "One Man's Scrap",
+    "Text": "Edric mentioned that he might have something for me to transport using my new crate.
+
+I should ask him what needs moving.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 804,
+            "Slot": 0
+        }
+    ],
+    "ModRev": 18,
+    "Type": 1,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795968454581L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+            {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "mts:cactusdecor_misc.trashbag_black",
+                "Count": 1b,
+                "tag": {
+                    "modifier_repairs": 0,
+                    "modifier_depleted": 0b,
+                    "modifier_effect": "loot_load",
+                    "modifier_on_depletion": "disappear",
+                    "modifier_cooldown_seconds": 0,
+                    "modifier_loot_tables": "[\"onboarding/renovation_salvage.json\"]",
+                    "display": {
+                        "Lore": [
+                            "§7Leftover materials from the State Hotel renovation.",
+                            "§7Uses remaining: §e1"
+                        ],
+                        "Name": "§bRenovation Salvage"
+                    },
+                    "modifier_display_name": "&bRenovation Salvage",
+                    "modifier_initial_uses_before_depletion": 0,
+                    "is_modifier": 1b,
+                    "modifier_uses_before_depletion": 0,
+                    "modifier_description": "&7Leftover materials from the State Hotel renovation."
+                },
+                "Damage": 0s
+            }
+        ]
+    },
+    "CompleteText": "Edric has entrusted me with some scrap materials left over from the State Hotel's renovation.
+
+I should unpack the salvage package, place the materials inside my crate and take them to the recycling facilities in the industrial district.
+
+Whatever I earn from selling them is mine to keep.",
+    "NextQuestTitle": "Nothing Goes to Waste"
+}

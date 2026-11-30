@@ -1,0 +1,51 @@
+{
+    "CompleterNpc": "Raúl Menza",
+    "NextQuestId": 186,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "A Well-Deserved Meal",
+    "Text": "Now that I know how to manage my money, it's time to make my first purchase.
+
+The State Hotel has a canteen on the first floor. I should find Raúl Menza, browse his menu and purchase something to eat.
+
+I can withdraw more money from my pouch if I need the right change.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795948385492L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've made my first purchase in Gramados!
+
+I now know how to manage my money, prepare the right change and purchase goods from traders. The next step will be learning how to earn money of my own.",
+    "NextQuestTitle": "Behind the Glass",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Buy food at the canteen"
+        }
+    ]
+}

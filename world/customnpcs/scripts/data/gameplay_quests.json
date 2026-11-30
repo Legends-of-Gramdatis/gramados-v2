@@ -1,0 +1,68 @@
+{
+    "home_registered": [
+        {
+            "questId": 178
+        }
+    ],
+    "home_limit_reached": [
+        {
+            "questId": 178
+        }
+    ],
+    "homes_listed": [
+        {
+            "questId": 179,
+            "objectiveIndex": 0
+        }
+    ],
+    "home_teleported": [
+        {
+            "questId": 179,
+            "objectiveIndex": 1
+        }
+    ],
+    "money_balance_checked": [
+        {
+            "questId": 181
+        }
+    ],
+    "money_deposited": [
+        {
+            "questId": 182
+        }
+    ],
+    "money_deposited_all": [
+        {
+            "questId": 183
+        }
+    ],
+    "money_withdrawn": [
+        {
+            "questId": 184,
+            "objectiveIndex": 0
+        }
+    ],
+    "money_withdrawn_multiple": [
+        {
+            "questId": 184,
+            "objectiveIndex": 1
+        }
+    ],
+    "state_hotel_food_purchased": [
+        {
+            "questId": 185
+        }
+    ],
+    "ferrous_scrap_sold": [
+        {
+            "questId": 190,
+            "objectiveIndex": 0
+        }
+    ],
+    "non_ferrous_scrap_sold": [
+        {
+            "questId": 190,
+            "objectiveIndex": 1
+        }
+    ]
+}

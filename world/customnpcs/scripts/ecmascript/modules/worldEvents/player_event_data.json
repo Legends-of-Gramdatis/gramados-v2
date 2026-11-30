@@ -361,7 +361,7 @@
             "egg_count": 22
         },
         "Global Data": {
-            "egg_count": 238
+            "egg_count": 239
         },
         "AliceOfTheMoon": {
             "has_starter_pack": true,
@@ -478,6 +478,14 @@
                 }
             },
             "egg_count": 5
+        },
+        "TheHolySeagull": {
+            "egg_types": {
+                "chromashell": {
+                    "egg_count": 1
+                }
+            },
+            "egg_count": 1
         }
     },
     "spooktober": {

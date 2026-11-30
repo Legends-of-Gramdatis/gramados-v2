@@ -1,0 +1,91 @@
+{
+    "CompleterNpc": "Marek Vellan",
+    "NextQuestId": 181,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "A Little Financial Assistance",
+    "Text": "Now that I've settled into my accommodation, I should learn how money works in Gramados.
+
+I should visit Marek Vellan, the financial assistance officer at the State Hotel. He can explain the local economy and provide me with a starting allowance.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 792,
+            "Slot": 0
+        }
+    ],
+    "ModRev": 18,
+    "Type": 1,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1795905180571L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+            {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:money",
+                "Count": 2b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§e20G"
+                        ],
+                        "Name": "§2§lMoney§r"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 1b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "minecraft:written_book",
+                "Count": 1b,
+                "tag": {
+                    "generation": 0,
+                    "pages": [
+                        "{\"text\":\"\",\"extra\":[{\"text\":\"\\nGRAMADOS\\n\",\"color\":\"dark_blue\",\"bold\":true},{\"text\":\"Currency Guide\\n\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"A newcomer's guide to money and everyday transactions.\\n\\n\",\"color\":\"black\"},{\"text\":\"Issued by the State Hotel administration.\",\"color\":\"dark_gray\",\"italic\":true}]}",
+                        "{\"text\":\"\",\"extra\":[{\"text\":\"The Gron\\n\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"The Gron is the national currency of Gramados.\\n\\n1 Gron = 100 cents.\\n\\nCoins and bills are used for everyday purchases. Traders may require specific denominations.\",\"color\":\"black\"}]}",
+                        "{\"text\":\"\",\"extra\":[{\"text\":\"Keeping Money Safe\\n\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"Physical Money\\n\",\"color\":\"dark_blue\",\"bold\":true},{\"text\":\"100% dropped upon death.\\n\\n\",\"color\":\"dark_red\"},{\"text\":\"Money Pouch\\n\",\"color\":\"dark_blue\",\"bold\":true},{\"text\":\"50% lost upon death.\\n\\n\",\"color\":\"dark_red\"},{\"text\":\"Keep most of your money in your pouch.\",\"color\":\"black\"}]}",
+                        "{\"text\":\"\",\"extra\":[{\"text\":\"Other Currencies\\n\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"Arcade Tokens\\n\",\"color\":\"dark_purple\",\"bold\":true},{\"text\":\"Earned through events.\\n\\n\",\"color\":\"black\"},{\"text\":\"Shop Tokens\\n\",\"color\":\"dark_green\",\"bold\":true},{\"text\":\"Used for cosmetics and special purchases.\\n\\n\",\"color\":\"black\"},{\"text\":\"Neither is lost upon death.\",\"color\":\"dark_green\"}]}",
+                        "{\"text\":\"\",\"extra\":[{\"text\":\"Useful Commands\\n\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"!myMoney\\n\",\"color\":\"dark_blue\"},{\"text\":\"Check your finances.\\n\\n\",\"color\":\"black\"},{\"text\":\"!deposit\\n\",\"color\":\"dark_blue\"},{\"text\":\"Deposit held money.\\n\\n\",\"color\":\"black\"},{\"text\":\"!depositAll\\n\",\"color\":\"dark_blue\"},{\"text\":\"Deposit all physical money.\",\"color\":\"black\"}]}",
+                        "{\"text\":\"\",\"extra\":[{\"text\":\"Withdrawing Money\\n\\n\",\"color\":\"gold\",\"bold\":true},{\"text\":\"!withdraw 6g\\n\",\"color\":\"dark_blue\"},{\"text\":\"Withdraw six Grons.\\n\\n\",\"color\":\"black\"},{\"text\":\"!withdraw 1g 6\\n\",\"color\":\"dark_blue\"},{\"text\":\"Withdraw six 1G coins.\\n\\n\",\"color\":\"black\"},{\"text\":\"For more advice, visit Marek Vellan.\",\"color\":\"dark_gray\",\"italic\":true}]}"
+                    ],
+                    "author": "State Hotel Administration",
+                    "title": "Currency Guide",
+                    "resolved": 1b
+                },
+                "Damage": 0s
+            }
+        ]
+    },
+    "CompleteText": "Marek Vellan has explained the fundamentals of the Gramados economy and provided me with a starting allowance.
+
+I can return to his office whenever I need financial advice.",
+    "NextQuestTitle": "Counting My Coins"
+}

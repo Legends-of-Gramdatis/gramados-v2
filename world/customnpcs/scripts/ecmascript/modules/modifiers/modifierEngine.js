@@ -6,6 +6,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_item_ownership.js
 
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_loot_tables.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js');
 
 var API = Java.type('noppes.npcs.api.NpcAPI').Instance();
 
@@ -120,7 +121,15 @@ function modifier_admin_create(player, item, block) {
 function interact(event) {
     var player = event.player;
     var original = player.getMainhandItem();
+
     if (original.isEmpty() || original.getName() === 'customnpcs:npcscripter' || isCrateKey(original)) return;
+
+    var isModifier = is_modifier(original) || is_old_modifier(original);
+
+    if (isModifier && event.isCancelable()) {
+        event.setCanceled(true);
+    }
+
     if (getItemOwnerUUID(original) !== null && !isItemOwnedBy(original, player)) {
         if (is_modifier(original) || is_old_modifier(original)) tellPlayer(player, '&cThis modifier belongs to another player.');
         return;
@@ -128,7 +137,7 @@ function interact(event) {
     var trace = player.rayTraceBlock(5, true, false);
     var block = trace.getBlock();
     if (modifier_admin_create(player, original, block)) return;
-    if (!is_modifier(original) && !is_old_modifier(original)) return;
+    if (!isModifier) return;
     var item = update_old_modifier_to_new(original.copy(), player);
     item.setStackSize(1);
     var tag = item.getItemNbt().getCompound('tag');
@@ -179,8 +188,8 @@ function interact(event) {
     tellPlayer(player, '&aModifier activated: ' + get_modifier_display_name(entry.type, values));
     logToFile('modifiers', '[modifiers.use] player=' + player.getName() + ' effect=' + entry.type + ' parameters=' + JSON.stringify(values));
     modifier_play_sound(player, 'shot');
-    if (values.completeQuestId !== undefined && player.hasActiveQuest(values.completeQuestId)) {
-        player.finishQuest(values.completeQuestId);
+    if (values.completeQuestId !== undefined) {
+        complete_quest_objectives(player, values.completeQuestId);
     }
 }
 
