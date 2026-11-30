@@ -69,7 +69,7 @@
             ],
             "ScriptList": [
                 {
-                    "Line": "modules/onboardingv2/onboarding_main.js"
+                    "Line": "modules/trader/trader_gameplay_quest_player.js"
                 }
             ]
         },
@@ -79,7 +79,7 @@
             ],
             "ScriptList": [
                 {
-                    "Line": "modules/trader/trader_gameplay_quest_player.js"
+                    "Line": "modules/onboardingv2/onboarding_main.js"
                 }
             ]
         }
