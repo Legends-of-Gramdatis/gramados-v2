@@ -1879,10 +1879,10 @@
     },
     "immersiveengineering:metal:19": {
         "display_name": "Gold Grit",
-        "value": 3600,
+        "value": 45000,
         "ore_override": false,
         "ore": {
-            "gold": 0.02
+            "gold": 0.25
         }
     },
     "immersiveengineering:metal:2": {
