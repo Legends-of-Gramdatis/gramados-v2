@@ -26,7 +26,7 @@ function _christmas_itemSignature(itemStack) {
     var meta = itemStack.getItemDamage();
     var nbtRaw = itemStack.hasNbt() ? itemStack.getNbt() : null;
     var nbtKey = (nbtRaw && nbtRaw.toJsonString) ? nbtRaw.toJsonString() : '';
-    return id + '|' + meta + '|' + nbtKey;
+    return id + '|' + meta + '|' + nbtKey + '|' + itemStack.getStackSize();
 }
 
 function _christmas_recordDonation(player, itemStack) {
@@ -230,7 +230,9 @@ function interact(event) {
 }
 
 function _christmas_handleItemConfirmation(npc, player) {
-    var itemName = player.getMainhandItem().getName();
+    var itemStack = player.getMainhandItem();
+    var itemName = itemStack.getName();
+    var count = itemStack.getStackSize();
     var elfName = npc.getDisplay().getName() || 'Christmas Elf';
     var pname = player.getName();
     var now = Date.now();
@@ -242,7 +244,7 @@ function _christmas_handleItemConfirmation(npc, player) {
     }
     
     // Get display name for the item
-    var itemDisplayName = '&6&l' + (player.getMainhandItem().getDisplayName ? player.getMainhandItem().getDisplayName() : itemName) + '&r';
+    var itemDisplayName = '&6&l' + count + 'x ' + itemStack.getDisplayName() + '&r';
     
     // Track last interaction per player using storeddata
     var lastInteractionKey = 'lastInteraction_' + pname;
@@ -253,7 +255,7 @@ function _christmas_handleItemConfirmation(npc, player) {
     if (!lastInteraction || now - lastInteraction > MAX_DELAY_MS) {
         // First interaction - remember item and ask for confirmation
         npc.getStoreddata().put(lastInteractionKey, now);
-        npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(player.getMainhandItem()));
+        npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(itemStack));
         
         var firstMessages = [
             '&e&lOh!&r You want to give me ' + itemDisplayName + '? \u952A',
@@ -267,10 +269,10 @@ function _christmas_handleItemConfirmation(npc, player) {
         return;
     }
     
-    if (_christmas_itemSignature(player.getMainhandItem()) !== lastItem) {
+    if (_christmas_itemSignature(itemStack) !== lastItem) {
         // Different item offered - reset timer
         npc.getStoreddata().put(lastInteractionKey, now);
-        npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(player.getMainhandItem()));
+        npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(itemStack));
         
         var differentMessages = [
             '&c&lOh&r, you &echanged&r your mind to ' + itemDisplayName + '! \u952A',
@@ -291,18 +293,12 @@ function _christmas_handleItemConfirmation(npc, player) {
     ];
     npc.say(confirmMessages[Math.floor(Math.random() * confirmMessages.length)]);
     
-    // Take the item from player
-    var itemStack = player.getMainhandItem();
-    var donatedItem = itemStack.copy();
-    donatedItem.setStackSize(1);
+    // Record the full stack before removing it from the player's hand
+    _christmas_recordDonation(player, itemStack);
+    var emptyStack = itemStack.copy();
+    emptyStack.setStackSize(0);
+    player.setMainhandItem(emptyStack);
 
-    _christmas_recordDonation(player, donatedItem);
-
-    var itemStackClone = itemStack.copy();
-    itemStackClone.setStackSize(
-        itemStackClone.getStackSize() - 1
-    );
-    
     // Play acceptance effects
     _christmas_playAcceptEffects(npc);
     
@@ -310,9 +306,7 @@ function _christmas_handleItemConfirmation(npc, player) {
     npc.getStoreddata().remove(lastInteractionKey);
     npc.getStoreddata().remove(lastItemKey);
 
-    player.setMainhandItem(itemStackClone);
-    
-    logToFile('events', '[christmas] Elf ' + elfName + ' accepted item from ' + pname + ': ' + itemName);
+    logToFile('events', '[christmas] Elf ' + elfName + ' accepted item from ' + pname + ': ' + itemName + ' x' + count);
     return;
 
 }
