@@ -45,6 +45,7 @@ function loadPlayerEventData(eventId, player_name) {
  * @param {Object} data - The data to save.
  */
 function savePlayerEventData(event_name, player_name, data) {
+    reloadPlayerEventData();
     var canonicalEventId = nameToID(event_name);
 
     if (!playerEventData) {
@@ -132,29 +133,8 @@ function isAnyEventActive() {
     return false;
 }
 
-/**
- * Updates the list of players who have skipped events, clearing it for events that are no longer active.
- */
-function updateSkippersList() {
-    for (var i = 0; i < allEventConfig.events.length; i++) {
-        var eventConfig = allEventConfig.events[i];
-        if (!isDateBetween(
-            eventConfig.startDate.day,
-            eventConfig.startDate.month,
-            eventConfig.endDate.day,
-            eventConfig.endDate.month
-        )) {
-            // Event is not active, clear skippers list
-            if (playerEventData[eventConfig.id]) {
-                for (var playerName in playerEventData[eventConfig.id]) {
-                    if (playerEventData[eventConfig.id][playerName].skipped) {
-                        playerEventData[eventConfig.id][playerName].skipped = false;
-                    }
-                }
-                saveJson(playerEventData, PLAYER_EVENT_DATA);
-            }
-        }
-    }
+function reloadPlayerEventData() {
+    playerEventData = loadJson(PLAYER_EVENT_DATA) || {};
 }
 
 function loadPlayerSpecificEventData(player_name) {
@@ -162,7 +142,7 @@ function loadPlayerSpecificEventData(player_name) {
         return playerEventData.player_data[player_name];
     } else {
         return {
-            skipping_events: []
+            skipping_events: {}
         };
     }
 }
@@ -177,27 +157,31 @@ function savePlayerSpecificEventData(player_name, data) {
 }
 
 function hasPlayerSkippedEvent(player, eventID) {
-    var event_player_data = loadPlayerSpecificEventData(player.getName());
-    return includes(event_player_data.skipping_events, eventID);
+    var data = loadPlayerSpecificEventData(player.getName());
+    return data.skipping_events && data.skipping_events[nameToID(eventID)] === new Date().getFullYear();
 }
 
-function setPlayerSkippedEvent(player, EventName) {
-    var event_player_data = loadPlayerSpecificEventData(player.getName());
-    if (!includes(event_player_data.skipping_events, EventName)) {
-        event_player_data.skipping_events.push(EventName);
-        savePlayerSpecificEventData(player.getName(), event_player_data);
+function setPlayerSkippedEvent(player, eventID) {
+    reloadPlayerEventData();
+    var data = loadPlayerSpecificEventData(player.getName());
+    if (!data.skipping_events || Array.isArray(data.skipping_events)) {
+        data.skipping_events = {};
     }
+    data.skipping_events[nameToID(eventID)] = new Date().getFullYear();
+    savePlayerSpecificEventData(player.getName(), data);
 }
 
 function setPlayerParticipatingInEvent(player, eventID) {
-    var event_player_data = loadPlayerSpecificEventData(player.getName());
+    reloadPlayerEventData();
+    var data = loadPlayerSpecificEventData(player.getName());
     if (hasPlayerSkippedEvent(player, eventID)) {
-        array_remove(event_player_data.skipping_events, eventID);
-        savePlayerSpecificEventData(player.getName(), event_player_data);
+        delete data.skipping_events[nameToID(eventID)];
+        savePlayerSpecificEventData(player.getName(), data);
     }
 }
 
 function setShowSkipMessage(player, show) {
+    reloadPlayerEventData();
     show = (show.toLowerCase() === "true");
     var event_player_data = loadPlayerSpecificEventData(player.getName());
     event_player_data.show_skip_message = show;
