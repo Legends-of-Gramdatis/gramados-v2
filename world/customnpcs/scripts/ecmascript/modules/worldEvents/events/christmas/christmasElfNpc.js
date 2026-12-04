@@ -7,7 +7,6 @@ var CHRISTMAS_CFG_PATH = 'world/customnpcs/scripts/ecmascript/modules/worldEvent
 var OWNER_KEY = 'christmas_owner';
 var SELF_CFG = loadJson(CHRISTMAS_CFG_PATH);
 // Load timing configuration
-var ACCIDENTAL_DELAY_MS = SELF_CFG.accidentalDelayMs;
 var MAX_DELAY_MS = SELF_CFG.maxDelayMs;
 var DONATION_DATA_DIR = 'world/customnpcs/scripts/data_auto/christmas_elf_donations';
 
@@ -203,6 +202,8 @@ function interact(event) {
     // Check if player has empty main hand
     var mainhand = player.getMainhandItem();
     if (!mainhand || !mainhand.getName || mainhand.getName() === 'minecraft:air') {
+        npc.getStoreddata().remove('lastInteraction_' + player.getName());
+        npc.getStoreddata().remove('lastItem_' + player.getName());
         // Player has empty hand - elf asks for materials
         var elfName = npc.getDisplay().getName() || 'Christmas Elf';
         var emptyHandMessages = [
@@ -249,10 +250,10 @@ function _christmas_handleItemConfirmation(npc, player) {
     var lastInteraction = npc.getStoreddata().get(lastInteractionKey);
     var lastItem = npc.getStoreddata().get(lastItemKey);
     
-    if (!lastInteraction) {
+    if (!lastInteraction || now - lastInteraction > MAX_DELAY_MS) {
         // First interaction - remember item and ask for confirmation
         npc.getStoreddata().put(lastInteractionKey, now);
-        npc.getStoreddata().put(lastItemKey, itemName);
+        npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(player.getMainhandItem()));
         
         var firstMessages = [
             '&e&lOh!&r You want to give me ' + itemDisplayName + '? \u952A',
@@ -266,9 +267,7 @@ function _christmas_handleItemConfirmation(npc, player) {
         return;
     }
     
-    var timeSinceLastInteraction = now - lastInteraction;
-    
-    if (itemName !== lastItem) {
+    if (_christmas_itemSignature(player.getMainhandItem()) !== lastItem) {
         // Different item offered - reset timer
         npc.getStoreddata().put(lastInteractionKey, now);
         npc.getStoreddata().put(lastItemKey, itemName);
@@ -283,65 +282,37 @@ function _christmas_handleItemConfirmation(npc, player) {
         return;
     }
     
-        if (timeSinceLastInteraction < ACCIDENTAL_DELAY_MS) {
-        // Too fast - likely accidental double-click
-        var doubleClickMessages = [
-            '&c&lWhoa&r, &eeasy there&r with ' + itemDisplayName + '! \u9366',
-            '&e&lSlow down&r! Did you mean to click &c&ltwice&r on ' + itemDisplayName + '? \u9366',
-            '&b&lHold on&r, you clicked too &e&lfast&r! Be careful with ' + itemDisplayName + '! \u9366'
-        ];
-        npc.say(doubleClickMessages[Math.floor(Math.random() * doubleClickMessages.length)]);
-        logToFile('events', '[christmas] Elf ' + elfName + ' detected accidental double-click from ' + pname);
-        return;
-    }
+    // Within confirmation window - accept the item!
+    var confirmMessages = [
+        '&c&lThank you&r for ' + itemDisplayName + '! This will &ahelp&r! \u93E7',
+        '&e&lWonderful&r! I will &a&lcherish&r ' + itemDisplayName + '! \u93E7',
+        '&b&lPerfect&r! ' + itemDisplayName + ' is &eexactly&r what I &aneeded&r! \u93E7',
+        '&a&lExcellent&r! Your ' + itemDisplayName + ' is &c&lpriceless&r! \u93E7'
+    ];
+    npc.say(confirmMessages[Math.floor(Math.random() * confirmMessages.length)]);
     
-        if (timeSinceLastInteraction >= ACCIDENTAL_DELAY_MS && timeSinceLastInteraction <= MAX_DELAY_MS) {
-        // Within confirmation window - accept the item!
-        var confirmMessages = [
-            '&c&lThank you&r for ' + itemDisplayName + '! This will &ahelp&r! \u93E7',
-            '&e&lWonderful&r! I will &a&lcherish&r ' + itemDisplayName + '! \u93E7',
-            '&b&lPerfect&r! ' + itemDisplayName + ' is &eexactly&r what I &aneeded&r! \u93E7',
-            '&a&lExcellent&r! Your ' + itemDisplayName + ' is &c&lpriceless&r! \u93E7'
-        ];
-        npc.say(confirmMessages[Math.floor(Math.random() * confirmMessages.length)]);
-        
-        // Take the item from player
-        var itemStack = player.getMainhandItem();
-        var donatedItem = itemStack.copy();
-        donatedItem.setStackSize(1);
+    // Take the item from player
+    var itemStack = player.getMainhandItem();
+    var donatedItem = itemStack.copy();
+    donatedItem.setStackSize(1);
 
-        _christmas_recordDonation(player, donatedItem);
+    _christmas_recordDonation(player, donatedItem);
 
-        var itemStackClone = itemStack.copy();
-        itemStackClone.setStackSize(
-            itemStackClone.getStackSize() - 1
-        );
-        
-        // Play acceptance effects
-        _christmas_playAcceptEffects(npc);
-        
-        // Clear confirmation state
-        npc.getStoreddata().put(lastInteractionKey, null);
-        npc.getStoreddata().put(lastItemKey, null);
-
-        player.setMainhandItem(itemStackClone);
-        
-        logToFile('events', '[christmas] Elf ' + elfName + ' accepted item from ' + pname + ': ' + itemName);
-        return;
-    }
+    var itemStackClone = itemStack.copy();
+    itemStackClone.setStackSize(
+        itemStackClone.getStackSize() - 1
+    );
     
-        if (timeSinceLastInteraction > MAX_DELAY_MS) {
-        // Confirmation window expired - reset
-        npc.getStoreddata().put(lastInteractionKey, now);
-        npc.getStoreddata().put(lastItemKey, itemName);
-        
-        var expiredMessages = [
-            '&c&lOops&r, you took &etoo long&r with ' + itemDisplayName + '! Let\'s start &a&lfresh&r! \u952A',
-            '&e&lToo slow&r! Did you &cforget&r about ' + itemDisplayName + '? \u952A',
-            '&bThe &lmoment&r for ' + itemDisplayName + ' &apassed&r! Try again! \u952A'
-        ];
-        npc.say(expiredMessages[Math.floor(Math.random() * expiredMessages.length)]);
-        logToFile('events', '[christmas] Elf ' + elfName + ' confirmation window expired from ' + pname);
-        return;
-    }
+    // Play acceptance effects
+    _christmas_playAcceptEffects(npc);
+    
+    // Clear confirmation state
+    npc.getStoreddata().remove(lastInteractionKey);
+    npc.getStoreddata().remove(lastItemKey);
+
+    player.setMainhandItem(itemStackClone);
+    
+    logToFile('events', '[christmas] Elf ' + elfName + ' accepted item from ' + pname + ': ' + itemName);
+    return;
+
 }
