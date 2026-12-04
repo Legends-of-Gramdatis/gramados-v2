@@ -270,7 +270,7 @@ function _christmas_handleItemConfirmation(npc, player) {
     if (_christmas_itemSignature(player.getMainhandItem()) !== lastItem) {
         // Different item offered - reset timer
         npc.getStoreddata().put(lastInteractionKey, now);
-        npc.getStoreddata().put(lastItemKey, itemName);
+        npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(player.getMainhandItem()));
         
         var differentMessages = [
             '&c&lOh&r, you &echanged&r your mind to ' + itemDisplayName + '! \u952A',
