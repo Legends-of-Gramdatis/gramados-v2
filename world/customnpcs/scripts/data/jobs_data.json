@@ -1,84 +1,68 @@
 {
     "Region_Job_Limits": {
         "Allenis": {
-            "Advanced": 1,
-            "Prestige": 1,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 2
         },
         "Brackenholt_Isle": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Branwen": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Buxton": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Farmiston": {
-            "Advanced": 2,
-            "Prestige": 0,
-            "Starter": 1
+            "Starter": 1,
+            "Established": 2
         },
         "Foréval": {
-            "Advanced": 2,
-            "Prestige": 1,
-            "Starter": 3
+            "Starter": 3,
+            "Established": 3
         },
         "Glacilac": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Gladewind_Isle": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Gramados": {
             "Starter": 2,
-            "Advanced": 3,
-            "Prestige": 1
+            "Established": 4
         },
         "Greenfield": {
             "Starter": 1,
-            "Advanced": 2,
-            "Prestige": 1
+            "Established": 3
         },
         "Monsalac": {
             "Starter": 1,
-            "Advanced": 3,
-            "Prestige": 1
+            "Established": 4
         },
         "Oakridge_Vale": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Rivetshore": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Solterra": {
             "Starter": 1,
-            "Advanced": 3,
-            "Prestige": 1
+            "Established": 4
         },
         "Tulivar": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Verdanite": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         }
     },
     "Tags": {
