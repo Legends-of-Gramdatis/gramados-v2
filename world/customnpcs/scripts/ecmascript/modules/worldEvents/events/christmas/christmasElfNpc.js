@@ -306,9 +306,15 @@ function _christmas_handleItemConfirmation(npc, player) {
         
         // Take the item from player
         var itemStack = player.getMainhandItem();
-        _christmas_recordDonation(player, itemStack);
+        var donatedItem = itemStack.copy();
+        donatedItem.setStackSize(1);
+
+        _christmas_recordDonation(player, donatedItem);
+
         var itemStackClone = itemStack.copy();
-        itemStackClone.setStackSize(itemStackClone.getStackSize() - 1);
+        itemStackClone.setStackSize(
+            itemStackClone.getStackSize() - 1
+        );
         
         // Play acceptance effects
         _christmas_playAcceptEffects(npc);

@@ -73,7 +73,7 @@ function init(e) {
 
     updateSkippersList();
 
-    if (isEventActiveForPlayer("Christmas", player)) {
+    if (isEventActiveForPlayer("christmas", player)) {
         christmas_onPlayerJoin(player);
     }
 }
@@ -135,7 +135,7 @@ function tick(e) {
     }
     tick_counter++;
 
-    if (isEventActiveForPlayer("Christmas", player)) {
+    if (isEventActiveForPlayer("christmas", player)) {
         christmas_tickFollow(player);
     }
 }
@@ -165,7 +165,7 @@ function logout(e) {
     //     logToFile("events", logline);
     // }
 
-    if (isEventActiveForPlayer("Christmas", e.player)) {
+    if (isEventActiveForPlayer("christmas", e.player)) {
         christmas_onPlayerLogout(e.player);
     }
 }
