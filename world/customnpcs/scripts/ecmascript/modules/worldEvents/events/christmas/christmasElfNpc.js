@@ -9,7 +9,7 @@ var SELF_CFG = loadJson(CHRISTMAS_CFG_PATH);
 // Load timing configuration
 var ACCIDENTAL_DELAY_MS = SELF_CFG.accidentalDelayMs;
 var MAX_DELAY_MS = SELF_CFG.maxDelayMs;
-var DONATION_DATA_PATH = 'world/customnpcs/scripts/data_auto/christmas_elf_donations.json';
+var DONATION_DATA_DIR = 'world/customnpcs/scripts/data_auto/christmas_elf_donations';
 
 // Utility: sanitize Java/NBT JSON numeric suffixes (e.g., 0b, 1L, 2.0f) before JSON.parse
 function _sanitizeJavaJson(jsonString) {
@@ -31,12 +31,12 @@ function _christmas_itemSignature(itemStack) {
 }
 
 function _christmas_recordDonation(player, itemStack) {
-    var data = loadJson(DONATION_DATA_PATH);
+    var path = DONATION_DATA_DIR + '/' + player.getUUID() + '.json';
+    var data = checkFileExists(path) ? loadJson(path) : {};
     var pname = player.getName();
-    var playerEntry = data[pname] || { items: [] };
-    if (!playerEntry.items) {
-        playerEntry.items = [];
-    }
+    var year = String(new Date().getFullYear());
+    var playerEntry = data[year] || { items: [] };
+    playerEntry.name = pname;
     
     // Get incoming item properties
     var incomingId = itemStack.getName();
@@ -81,8 +81,9 @@ function _christmas_recordDonation(player, itemStack) {
     }
 
     playerEntry.items = items;
-    data[pname] = playerEntry;
-    saveJson(data, DONATION_DATA_PATH);
+    data[year] = playerEntry;
+    new java.io.File(DONATION_DATA_DIR).mkdirs();
+    saveJson(data, path);
 }
 
 function init(event) {
