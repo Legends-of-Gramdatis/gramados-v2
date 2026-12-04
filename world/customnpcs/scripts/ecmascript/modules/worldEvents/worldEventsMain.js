@@ -44,6 +44,7 @@ function init(e) {
     tick_counter = 101;
     var player = e.player;
     
+    reloadPlayerEventData();
     var activeEvents = getActiveEventList();
 
     if (activeEvents.length > 0) {
@@ -71,8 +72,6 @@ function init(e) {
         }
     }
 
-    updateSkippersList();
-
     if (isEventActiveForPlayer("christmas", player)) {
         christmas_onPlayerJoin(player);
     }
@@ -88,6 +87,10 @@ function tick(e) {
     
     if (tick_counter > max_tick_count) {
         tick_counter = 0;
+        reloadPlayerEventData();
+        if (!isEventActiveForPlayer("christmas", player)) {
+            _christmas_despawnNearbyElves(player.getWorld(), player.getPos(), player.getName(), 64);
+        }
         if (isAnyEventActive()) {
 
             var playerName = player.getName();
@@ -165,9 +168,7 @@ function logout(e) {
     //     logToFile("events", logline);
     // }
 
-    if (isEventActiveForPlayer("christmas", e.player)) {
-        christmas_onPlayerLogout(e.player);
-    }
+    christmas_onPlayerLogout(e.player);
 }
 
 /**
