@@ -150,7 +150,6 @@
             "JobName": "Concrete Factory Worker",
             "Region": "Gramados",
             "Title": "Gramados Concrete Factory Worker",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Gramados_GramadosCity_TroyenAvenue_1_GramadosConcreteFactory"
             ],
@@ -167,7 +166,6 @@
             "JobName": "Lumberjack",
             "Region": "Gramados",
             "Title": "Gramados Royal Lumberjack",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Gramados_PinorosForest_RoyalSawmill"
             ],
@@ -184,7 +182,6 @@
             "JobName": "Terracotta Factory Worker",
             "Region": "Gramados",
             "Title": "Gramados Terracotta Factory Worker",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Gramados_material_factory_terracotta"
             ],
@@ -247,7 +244,6 @@
             "JobName": "Lumberjack",
             "Region": "Greenfield",
             "Title": "Greenfield Lumberjack",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Greenfield_Springfild_TimberCreekSawmill"
             ],

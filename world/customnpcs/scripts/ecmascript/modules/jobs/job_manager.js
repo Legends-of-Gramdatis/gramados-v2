@@ -13,7 +13,6 @@ var tick_counter = 1;
 
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js");
-load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_currency.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_tracking.js");
@@ -64,10 +63,6 @@ function init(event) {
         }
     } catch (e) { /* no-op */ }
     update_job_access_json(event.player);
-
-    if (!event.player.getTimers().has(1)) {
-        event.player.getTimers().start(1, 20 * 60 * 60 * 24, true);
-    }
 }
 
 /**
@@ -116,15 +111,6 @@ function ensure_tag_joins_for_active_jobs(player) {
         }
     }
 }
-
-// function timer(event) {
-//     var salary = getAutopayAmountTotal(event.player);
-//     if (salary > 0) {
-//         addMoneyToCurrentPlayerPouch(event.player, salary);
-//         tellPlayer(event.player, "&a:check_mark: You have received your daily salary of " + getAmountCoin(salary) + "!");
-//         logToFile("economy", event.player.getName() + " received daily salary of " + getAmountCoin(salary) + ".");
-//     }
-// }
 
 /**
  * Creates a new player entry in the job data if it doesn't exist.
