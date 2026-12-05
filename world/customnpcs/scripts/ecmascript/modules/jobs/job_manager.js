@@ -35,6 +35,7 @@ function init(event) {
         saveJson(job_data, data_file_path);
     }
     update_job_entries(event.player);
+    update_job_type_json(event.player);
 
     // First handle removals/sanitization at login
     remove_jobs_on_permission_loss(event.player);   // remove jobs if region ownership/perms lost
@@ -62,7 +63,6 @@ function init(event) {
             }
         }
     } catch (e) { /* no-op */ }
-    update_job_type_json(event.player);
     update_job_access_json(event.player);
 
     if (!event.player.getTimers().has(1)) {
