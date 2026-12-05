@@ -144,31 +144,6 @@ function getJobIdsWithTag(tag) {
     return jobIds;
 }
 
-function getAutopayAmountForID(jobId) {
-    var cfg = loadJson(CONFIG_PATH);
-    if (!cfg || !cfg.Jobs) return 0;
-    for (var i = 0; i < cfg.Jobs.length; i++) {
-        var id = cfg.Jobs[i].JobID || cfg.Jobs[i].JobId;
-        if (id === jobId) {
-            return cfg.Jobs[i].AutoPay || 0; // Default to 0 if AutoPay is not defined
-        }
-    }
-    return 0;
-}
-
-function getAutopayAmountTotal(player) {
-    var total = 0;
-    var cfg = loadJson(CONFIG_PATH);
-    if (!cfg || !cfg.Jobs) return 0;
-    for (var i = 0; i < cfg.Jobs.length; i++) {
-        var id = cfg.Jobs[i].JobID || cfg.Jobs[i].JobId;
-        if (player.hasReadDialog(id)) {
-            total += getAutopayAmountForID(id);
-        }
-    }
-    return total;
-}
-
 function getAllJobs() {
     var cfg = loadJson(CONFIG_PATH);
     var job_list = [];

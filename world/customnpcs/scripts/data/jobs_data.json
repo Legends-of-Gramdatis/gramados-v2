@@ -1,84 +1,68 @@
 {
     "Region_Job_Limits": {
         "Allenis": {
-            "Advanced": 1,
-            "Prestige": 1,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 2
         },
         "Brackenholt_Isle": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Branwen": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Buxton": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Farmiston": {
-            "Advanced": 2,
-            "Prestige": 0,
-            "Starter": 1
+            "Starter": 1,
+            "Established": 2
         },
         "Foréval": {
-            "Advanced": 2,
-            "Prestige": 1,
-            "Starter": 3
+            "Starter": 3,
+            "Established": 3
         },
         "Glacilac": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Gladewind_Isle": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Gramados": {
             "Starter": 2,
-            "Advanced": 3,
-            "Prestige": 1
+            "Established": 4
         },
         "Greenfield": {
             "Starter": 1,
-            "Advanced": 2,
-            "Prestige": 1
+            "Established": 3
         },
         "Monsalac": {
             "Starter": 1,
-            "Advanced": 3,
-            "Prestige": 1
+            "Established": 4
         },
         "Oakridge_Vale": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Rivetshore": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Solterra": {
             "Starter": 1,
-            "Advanced": 3,
-            "Prestige": 1
+            "Established": 4
         },
         "Tulivar": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         },
         "Verdanite": {
-            "Advanced": 0,
-            "Prestige": 0,
-            "Starter": 0
+            "Starter": 0,
+            "Established": 0
         }
     },
     "Tags": {
@@ -96,8 +80,7 @@
             "JobID": 233,
             "JobLock": 234,
             "JobQuit": 426,
-            "Type": "Prestige",
-            "Qualification": "Prestige",
+            "Type": "Established",
             "JobName": "Brewer",
             "Region": "Allenis",
             "Title": "Allenis Vitage Wine Brewer",
@@ -121,8 +104,7 @@
             "JobID": 154,
             "JobLock": 155,
             "JobQuit": 437,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Farmer",
             "Region": "Farmiston",
             "Title": "Farmiston Mass Cereal Farmer",
@@ -145,8 +127,7 @@
             "JobID": 63,
             "JobLock": 64,
             "JobQuit": 443,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Farmiston",
             "Title": "Farmiston Mechanic",
@@ -166,11 +147,9 @@
             "JobLock": 55,
             "JobQuit": 436,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Concrete Factory Worker",
             "Region": "Gramados",
             "Title": "Gramados Concrete Factory Worker",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Gramados_GramadosCity_TroyenAvenue_1_GramadosConcreteFactory"
             ],
@@ -184,11 +163,9 @@
             "JobLock": 60,
             "JobQuit": 441,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Lumberjack",
             "Region": "Gramados",
             "Title": "Gramados Royal Lumberjack",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Gramados_PinorosForest_RoyalSawmill"
             ],
@@ -202,11 +179,9 @@
             "JobLock": 62,
             "JobQuit": 445,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Terracotta Factory Worker",
             "Region": "Gramados",
             "Title": "Gramados Terracotta Factory Worker",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Gramados_material_factory_terracotta"
             ],
@@ -219,8 +194,7 @@
             "JobID": 342,
             "JobLock": 343,
             "JobQuit": 438,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Farmer",
             "Region": "Gramados",
             "Title": "Gramados Citrus Farmer",
@@ -238,8 +212,7 @@
             "JobID": 66,
             "JobLock": 65,
             "JobQuit": 444,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Gramados",
             "Title": "Gramados Mechanic",
@@ -268,11 +241,9 @@
             "JobLock": 57,
             "JobQuit": 442,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Lumberjack",
             "Region": "Greenfield",
             "Title": "Greenfield Lumberjack",
-            "AutoPay": 20000,
             "Perms": [
                 "permission_regions.Greenfield_Springfild_TimberCreekSawmill"
             ],
@@ -285,8 +256,7 @@
             "JobID": 51,
             "JobLock": 53,
             "JobQuit": 439,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Farmer",
             "Region": "Greenfield",
             "Title": "Greenfield Organic Farmer",
@@ -316,8 +286,7 @@
             "JobID": 554,
             "JobLock": 555,
             "JobQuit": 556,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Greenfield",
             "Title": "Greenfield Mechanic",
@@ -334,8 +303,7 @@
             "JobID": 211,
             "JobLock": 212,
             "JobQuit": 440,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Farmer",
             "Region": "Monsalac",
             "Title": "Monsalac Milk & Cheese Farmer",
@@ -362,8 +330,7 @@
             "JobID": 583,
             "JobLock": 584,
             "JobQuit": 585,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Monsalac",
             "Title": "Monsalac Mechanic",
@@ -381,7 +348,6 @@
             "JobLock": 418,
             "JobQuit": 429,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Fisherman",
             "Region": "Solterra",
             "Title": "Solterra Fisherman",
@@ -395,8 +361,7 @@
             "JobID": 661,
             "JobLock": 662,
             "JobQuit": 663,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Fisherman",
             "Region": "Foréval",
             "Title": "Foréval Fisherman",
@@ -416,7 +381,6 @@
             "JobLock": 415,
             "JobQuit": 430,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Lumberjack",
             "Region": "Solterra",
             "Title": "Solterra Lumberjack",
@@ -429,7 +393,6 @@
             "JobLock": 425,
             "JobQuit": 435,
             "Type": "Starter",
-            "Qualification": "Starter",
             "JobName": "Terracotta",
             "Region": "Solterra",
             "Title": "Solterra Pottery Crafter",
@@ -441,8 +404,7 @@
             "JobID": 408,
             "JobLock": 412,
             "JobQuit": 428,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Farmer",
             "Region": "Solterra",
             "Title": "Solterra Farmer",
@@ -457,8 +419,7 @@
             "JobID": 409,
             "JobLock": 413,
             "JobQuit": 431,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Solterra",
             "Title": "Solterra Mechanic",
@@ -476,8 +437,7 @@
             "JobID": 777,
             "JobLock": 778,
             "JobQuit": 779,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Ardessa",
             "Title": "Ardessa Mechanic",
@@ -493,8 +453,7 @@
             "JobID": 664,
             "JobLock": 665,
             "JobQuit": 666,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Mechanic",
             "Region": "Foréval",
             "Title": "Foréval Mechanic",
@@ -511,8 +470,7 @@
             "JobID": 422,
             "JobLock": 423,
             "JobQuit": 434,
-            "Type": "Advanced",
-            "Qualification": "Advanced",
+            "Type": "Established",
             "JobName": "Stonemasson",
             "Region": "Solterra",
             "Title": "Solterra Stonemasson",
@@ -524,8 +482,7 @@
             "JobID": 416,
             "JobLock": 417,
             "JobQuit": 427,
-            "Type": "Prestige",
-            "Qualification": "Prestige",
+            "Type": "Established",
             "JobName": "Brewer",
             "Region": "Solterra",
             "Title": "Solterra Wine Brewer",
@@ -541,8 +498,7 @@
             "JobID": 420,
             "JobLock": 421,
             "JobQuit": 432,
-            "Type": "Prestige",
-            "Qualification": "Prestige",
+            "Type": "Established",
             "JobName": "Musician",
             "Region": "Solterra",
             "Title": "Solterra Musician",
@@ -554,8 +510,7 @@
             "JobID": 410,
             "JobLock": 414,
             "JobQuit": 433,
-            "Type": "Prestige",
-            "Qualification": "Prestige",
+            "Type": "Established",
             "JobName": "Shopkeeper",
             "Region": "Solterra",
             "Title": "Solterra Shopkeeper",

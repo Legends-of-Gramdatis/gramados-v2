@@ -13,7 +13,6 @@ var tick_counter = 1;
 
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js");
-load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_currency.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_tracking.js");
@@ -35,6 +34,7 @@ function init(event) {
         saveJson(job_data, data_file_path);
     }
     update_job_entries(event.player);
+    update_job_type_json(event.player);
 
     // First handle removals/sanitization at login
     remove_jobs_on_permission_loss(event.player);   // remove jobs if region ownership/perms lost
@@ -62,12 +62,7 @@ function init(event) {
             }
         }
     } catch (e) { /* no-op */ }
-    update_job_type_json(event.player);
     update_job_access_json(event.player);
-
-    if (!event.player.getTimers().has(1)) {
-        event.player.getTimers().start(1, 20 * 60 * 60 * 24, true);
-    }
 }
 
 /**
@@ -116,15 +111,6 @@ function ensure_tag_joins_for_active_jobs(player) {
         }
     }
 }
-
-// function timer(event) {
-//     var salary = getAutopayAmountTotal(event.player);
-//     if (salary > 0) {
-//         addMoneyToCurrentPlayerPouch(event.player, salary);
-//         tellPlayer(event.player, "&a:check_mark: You have received your daily salary of " + getAmountCoin(salary) + "!");
-//         logToFile("economy", event.player.getName() + " received daily salary of " + getAmountCoin(salary) + ".");
-//     }
-// }
 
 /**
  * Creates a new player entry in the job data if it doesn't exist.
@@ -461,30 +447,20 @@ function get_jobs_by_type_in_region(player_uuid, region, job_type) {
  */
 function update_job_type_json(player) {
     var player_uuid = player.getUUID();
-
     var updated = false;
+    var categories = ["ActiveJobs", "JobHistory"];
 
-    // Check all active and history jobs
-    for (var job in job_data[player_uuid]["ActiveJobs"]) {
-        if (!job_data[player_uuid]["ActiveJobs"][job]["Type"]) {
-            for (var i = 0; i < job_config["Jobs"].length; i++) {
-                if (job_config["Jobs"][i]["JobID"] == job) {
-                    job_data[player_uuid]["ActiveJobs"][job]["Type"] = job_config["Jobs"][i]["Type"];
-                    tellPlayer(player, "&e:information_source: Updated job type for your job &b" + job_data[player_uuid]["ActiveJobs"][job]["JobName"] + " &eto " + job_config["Jobs"][i]["Type"] + ".");
-                    updated = true;
-                }
-            }
-        }
-    }
+    for (var c = 0; c < categories.length; c++) {
+        var jobs = job_data[player_uuid][categories[c]];
 
-    for (var job in job_data[player_uuid]["JobHistory"]) {
-        if (!job_data[player_uuid]["JobHistory"][job]["Type"]) {
-            for (var i = 0; i < job_config["Jobs"].length; i++) {
-                if (job_config["Jobs"][i]["JobID"] == job) {
-                    job_data[player_uuid]["JobHistory"][job]["Type"] = job_config["Jobs"][i]["Type"];
-                    tellPlayer(player, ":information_source:&e Updated job type for your past job &b" + job_data[player_uuid]["JobHistory"][job]["JobName"] + " &eto " + job_config["Jobs"][i]["Type"] + ".");
-                    updated = true;
-                }
+        for (var job_id in jobs) {
+            var job_def = getJobById(Number(job_id));
+
+            if (!job_def) continue;
+
+            if (jobs[job_id]["Type"] !== job_def["Type"]) {
+                jobs[job_id]["Type"] = job_def["Type"];
+                updated = true;
             }
         }
     }

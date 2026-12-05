@@ -4,7 +4,7 @@ This module implements a job system for the Gramados modded Minecraft RP server 
 
 ## Features
 
-- **Job Types**: Jobs are categorized into `Starter`, `Advanced`, and `Prestige` types.
+- **Job Types**: Jobs are categorized into `Starter` and `Established` types.
 - **Region-Specific Jobs**: Jobs are tied to specific regions, with limits on the number of active jobs per type in each region. Players gain eligibility by owning the region or being on its trusted list.
 - **Permissions Management**: Automatically assigns and removes permissions based on active jobs.
 - **Job History**: Tracks the history of jobs players have taken, including start and end times.
@@ -17,15 +17,11 @@ This module implements a job system for the Gramados modded Minecraft RP server 
    - Ideal for new players to earn their first income upon joining the server.
    - Examples: Lumberjack, Factory Worker.
 
-2. **Advanced Jobs**:
-   - Considered the "basic standard" job type.
-   - Require players to purchase infrastructure (e.g., a farm, repair shop, or factory) to unlock the job.
-   - Examples: Farmer, Mechanic.
+2. **Established Professions**:
+   - Generally require investment in a workplace, such as a farm, repair shop, factory, or wine domain.
+   - Eligible players can gain employment through ownership or trusted access to qualifying properties.
+   - Examples: Farmer, Mechanic, Wine Brewer.
 
-3. **Prestige Jobs**:
-   - Late-game job type requiring significant investment.
-   - Require players to remain active, as they involve maintaining reputation and upgrading workspaces.
-   - Examples: Owning a wine domain, upgrading vineyards, and producing a variety of wines, from standard bottles to high-quality vintage wines.
 
 ## Files
 
@@ -37,7 +33,7 @@ This module implements a job system for the Gramados modded Minecraft RP server 
 
 1. **Initialization**:
    - When a player joins, their data is initialized in `data_auto/jobs.json` if not already present.
-   - The system ensures all active jobs and job history entries are up-to-date.
+   - The system synchronizes active and historical job types with the static configuration before recruitment checks.
 
 2. **Job Assignment**:
    - Players can take on jobs by interacting with NPCs or dialogs.
@@ -48,7 +44,7 @@ This module implements a job system for the Gramados modded Minecraft RP server 
    - Permissions are removed when a player quits a job.
 
 4. **Job Quitting**:
-   - Players can quit jobs after working for a minimum duration (e.g., 24 in-game hours).
+   - Players can quit jobs after working for a minimum duration (e.g., 24 hours of server ticks at 20 TPS).
    - Quitting a job moves it to the player's job history.
 
 5. **Data Persistence**:
@@ -65,8 +61,7 @@ Region-specific job limits are defined in the `Region_Job_Limits` section of `da
 "Region_Job_Limits": {
     "Gramados": {
         "Starter": 2,
-        "Advanced": 3,
-        "Prestige": 1
+        "Established": 4
     }
 }
 ```
@@ -110,7 +105,7 @@ Jobs are defined in the `Jobs` array in `data/jobs_data.json`. Example:
 
 ## Notes on Trusted Access
 
-- Advanced and other auto-assigned jobs that require a region will be granted automatically if the player either owns the region or is listed in the region's `trusted` array.
+- Established Professions and other auto-assigned jobs that require a region will be granted automatically if the player either owns the region or is listed in the region's `trusted` array.
 - If a player loses ownership or is removed from the `trusted` list of all qualifying regions for a job, that job will be revoked automatically.
 - The dynamic `jobs.json` stores two extra fields when a job is granted via region access:
    - `Source`: e.g., `auto-region-owner`, `auto-region-trusted`, or `dialog-join`.

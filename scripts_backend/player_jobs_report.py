@@ -329,8 +329,8 @@ def calculate_player_views(data, config, tzinfo=None):
                 "used": used,
                 "remaining": remaining,
             })
-        # Keep a stable type order Starter, Advanced, Prestige if present
-        order = {"Starter": 0, "Advanced": 1, "Prestige": 2}
+        # Keep a stable type order Starter, Established if present
+        order = {"Starter": 0, "Established": 1}
         row["types"].sort(key=lambda x: order.get(x["type"], 99))
         region_capacity_rows.append(row)
 
@@ -401,7 +401,7 @@ def generate_markdown(report_data, output_path):
                 f.write(f"- **{v['name']}**\n")
                 for r in v["rows"]:
                     pieces = []
-                    order = {"Starter": 0, "Advanced": 1, "Prestige": 2}
+                    order = {"Starter": 0, "Established": 1}
                     for t in sorted(r["types"], key=lambda x: order.get(x["type"], 99)):
                         lim = t.get("limit")
                         cnt = t.get("count", 0)
@@ -464,8 +464,8 @@ def generate_markdown(report_data, output_path):
                 for r in sorted(p["limits_check"], key=lambda x: x["region"]):
                     f.write(f"  - {r['region']}: ")
                     pieces = []
-                    # Prefer Starter, Advanced, Prestige ordering
-                    order = {"Starter": 0, "Advanced": 1, "Prestige": 2}
+                    # Prefer Starter, Established ordering
+                    order = {"Starter": 0, "Established": 1}
                     for t in sorted(r["types"], key=lambda x: order.get(x["type"], 99)):
                         lim = t["limit"]
                         if lim is None:
