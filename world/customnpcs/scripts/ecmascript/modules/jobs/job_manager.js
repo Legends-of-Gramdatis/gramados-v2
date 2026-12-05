@@ -447,30 +447,20 @@ function get_jobs_by_type_in_region(player_uuid, region, job_type) {
  */
 function update_job_type_json(player) {
     var player_uuid = player.getUUID();
-
     var updated = false;
+    var categories = ["ActiveJobs", "JobHistory"];
 
-    // Check all active and history jobs
-    for (var job in job_data[player_uuid]["ActiveJobs"]) {
-        if (!job_data[player_uuid]["ActiveJobs"][job]["Type"]) {
-            for (var i = 0; i < job_config["Jobs"].length; i++) {
-                if (job_config["Jobs"][i]["JobID"] == job) {
-                    job_data[player_uuid]["ActiveJobs"][job]["Type"] = job_config["Jobs"][i]["Type"];
-                    tellPlayer(player, "&e:information_source: Updated job type for your job &b" + job_data[player_uuid]["ActiveJobs"][job]["JobName"] + " &eto " + job_config["Jobs"][i]["Type"] + ".");
-                    updated = true;
-                }
-            }
-        }
-    }
+    for (var c = 0; c < categories.length; c++) {
+        var jobs = job_data[player_uuid][categories[c]];
 
-    for (var job in job_data[player_uuid]["JobHistory"]) {
-        if (!job_data[player_uuid]["JobHistory"][job]["Type"]) {
-            for (var i = 0; i < job_config["Jobs"].length; i++) {
-                if (job_config["Jobs"][i]["JobID"] == job) {
-                    job_data[player_uuid]["JobHistory"][job]["Type"] = job_config["Jobs"][i]["Type"];
-                    tellPlayer(player, ":information_source:&e Updated job type for your past job &b" + job_data[player_uuid]["JobHistory"][job]["JobName"] + " &eto " + job_config["Jobs"][i]["Type"] + ".");
-                    updated = true;
-                }
+        for (var job_id in jobs) {
+            var job_def = getJobById(Number(job_id));
+
+            if (!job_def) continue;
+
+            if (jobs[job_id]["Type"] !== job_def["Type"]) {
+                jobs[job_id]["Type"] = job_def["Type"];
+                updated = true;
             }
         }
     }

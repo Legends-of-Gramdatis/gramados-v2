@@ -17,12 +17,11 @@ import sys
 from datetime import datetime
 from typing import Any, Dict, List, Tuple
 
-DEFAULT_PATH = "/home/mouette/gramados-v2/world/customnpcs/scripts/ecmascript/modules/jobs/config.json"
+DEFAULT_PATH = "/home/mouette/gramados-v2/world/customnpcs/scripts/data/jobs_data.json"
 
 TYPE_ORDER = {
     "Starter": 0,
-    "Advanced": 1,
-    "Prestige": 2,
+    "Established": 1,
 }
 
 
