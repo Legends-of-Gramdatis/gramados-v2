@@ -37,7 +37,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Excellent choice! You're now a Gramados Lumberjack. You can start chopping trees right away at the worksite.",
+    "DialogText": "I will process your registration as a Royal Lumberjack. Once confirmed, you can begin working at the forestry site in Pinoros Forest.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -54,7 +54,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1742494173510L,
+        "TimePast": 1796565277666L,
         "Time": 0L,
         "Subject": ""
     }
