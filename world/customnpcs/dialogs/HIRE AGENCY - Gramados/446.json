@@ -1,5 +1,5 @@
 {
-    "DialogShowWheel": 1b,
+    "DialogShowWheel": 0b,
     "AvailabilityQuestId": -1,
     "Options": [
         {
@@ -86,7 +86,7 @@ You must also hold a job for at least 24 hours before voluntarily leaving it, an
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796554509529L,
+        "TimePast": 1796560133566L,
         "Time": 0L,
         "Subject": ""
     }

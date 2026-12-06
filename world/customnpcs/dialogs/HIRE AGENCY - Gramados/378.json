@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 806,
                 "Title": "What Starter Jobs are available?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 813,
                 "Title": "What Established Professions are available?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -86,7 +86,7 @@ Which type of profession would you like to explore?",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796554667528L,
+        "TimePast": 1796560154267L,
         "Time": 0L,
         "Subject": ""
     }
