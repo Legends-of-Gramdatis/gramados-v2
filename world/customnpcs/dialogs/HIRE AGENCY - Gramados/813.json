@@ -26,7 +26,7 @@
             "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 825,
                 "Title": "How can I start an Established Profession?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -106,7 +106,7 @@ Unlike Starter Jobs, these professions require access to a suitable property rat
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796562981966L,
+        "TimePast": 1796566052766L,
         "Time": 0L,
         "Subject": ""
     }

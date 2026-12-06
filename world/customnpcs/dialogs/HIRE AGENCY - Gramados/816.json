@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 821,
                 "Title": "I would like to leave a Starter Job.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -96,7 +96,7 @@ Before joining a profession, you must have completed the workplace visit arrange
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796564267416L,
+        "TimePast": 1796566108317L,
         "Time": 0L,
         "Subject": ""
     }
