@@ -1,6 +1,6 @@
 {
     "DialogShowWheel": 0b,
-    "AvailabilityQuestId": 117,
+    "AvailabilityQuestId": -1,
     "Options": [
         {
             "OptionSlot": 0,
@@ -18,7 +18,7 @@
     "AvailabilityFactionStance": 0,
     "AvailabilityScoreboard2Value": 1,
     "DialogId": 370,
-    "AvailabilityQuest": 2,
+    "AvailabilityQuest": 0,
     "AvailabilityDialog4": 0,
     "AvailabilityScoreboardObjective": "",
     "AvailabilityDialog3": 0,
@@ -66,7 +66,7 @@ Before registering you for one of these positions, I will arrange a visit to its
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796562446017L,
+        "TimePast": 1796567007567L,
         "Time": 0L,
         "Subject": ""
     }

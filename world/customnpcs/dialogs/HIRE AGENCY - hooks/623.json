@@ -47,9 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "If one of these Starter Jobs interests you, your next stop is the Gramados Island Hiring Agency.
+    "DialogText": "If you are interested in working on Gramados Island, I recommend visiting the Gramados Island Hiring Agency.
 
-The Hiring Manager there can explain the three positions, arrange a tour of their worksites, and register you once you meet the necessary requirements. I have marked the agency as your next destination, so you can follow the location shown on your map.",
+The Hiring Manager can explain the employment regulations, introduce you to the available professions and arrange visits to Starter Job workplaces. I have marked the agency as your next destination.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -66,7 +66,7 @@ The Hiring Manager there can explain the three positions, arrange a tour of thei
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1788858492450L,
+        "TimePast": 1796568345218L,
         "Time": 0L,
         "Subject": ""
     }

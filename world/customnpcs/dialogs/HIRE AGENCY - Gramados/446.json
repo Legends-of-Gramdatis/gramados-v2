@@ -17,7 +17,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 445,
-                "Title": "I want to quit Gramados Terracotta Factory",
+                "Title": "Talk",
                 "DialogColor": 14737632,
                 "OptionType": 2
             }
@@ -27,7 +27,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 436,
-                "Title": "I want to quit Gramados Concrete Factory",
+                "Title": "Talk",
                 "DialogColor": 14737632,
                 "OptionType": 2
             }
@@ -86,7 +86,7 @@ You must also hold a job for at least 24 hours before voluntarily leaving it, an
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796562797667L,
+        "TimePast": 1796567362767L,
         "Time": 0L,
         "Subject": ""
     }

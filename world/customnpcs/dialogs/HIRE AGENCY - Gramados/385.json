@@ -36,7 +36,7 @@
             "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 378,
+                "Dialog": 816,
                 "Title": "I would like to join or leave Starter Jobs.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -46,7 +46,7 @@
             "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 378,
+                "Dialog": 825,
                 "Title": "How can I start an Established Profession?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -116,7 +116,7 @@ What can I do for you?",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796565970316L,
+        "TimePast": 1796567156566L,
         "Time": 0L,
         "Subject": ""
     }

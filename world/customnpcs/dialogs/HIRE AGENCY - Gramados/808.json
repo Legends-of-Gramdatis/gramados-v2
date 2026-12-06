@@ -28,7 +28,7 @@
     "AvailabilityQuest4": 0,
     "ModRev": 18,
     "DecreaseFaction1Points": 0b,
-    "DialogQuest": -1,
+    "DialogQuest": 191,
     "AvailabilityDialog2": 0,
     "OptionFactions1": -1,
     "AvailabilityDayTime": 0,
@@ -66,7 +66,7 @@ Once you have completed your visit, you can return here to register for the posi
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796560430667L,
+        "TimePast": 1796566676217L,
         "Time": 0L,
         "Subject": ""
     }

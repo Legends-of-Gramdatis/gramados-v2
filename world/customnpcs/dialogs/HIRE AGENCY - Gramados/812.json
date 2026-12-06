@@ -28,7 +28,7 @@
     "AvailabilityQuest4": 0,
     "ModRev": 18,
     "DecreaseFaction1Points": 0b,
-    "DialogQuest": -1,
+    "DialogQuest": 193,
     "AvailabilityDialog2": 0,
     "OptionFactions1": -1,
     "AvailabilityDayTime": 0,
@@ -66,7 +66,7 @@ I will provide you with its location so you can discover the workplace. Once you
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796560478166L,
+        "TimePast": 1796566710367L,
         "Time": 0L,
         "Subject": ""
     }

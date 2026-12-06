@@ -17,7 +17,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 54,
-                "Title": "I want to work at the Concrete Factory.",
+                "Title": "Talk",
                 "DialogColor": 14737632,
                 "OptionType": 2
             }
@@ -27,7 +27,37 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 61,
-                "Title": "I want to work at the Terracotta Factory.",
+                "Title": "Talk",
+                "DialogColor": 14737632,
+                "OptionType": 2
+            }
+        },
+        {
+            "OptionSlot": 3,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": -1,
+                "Title": "Talk",
+                "DialogColor": 14737632,
+                "OptionType": 2
+            }
+        },
+        {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": -1,
+                "Title": "Talk",
+                "DialogColor": 14737632,
+                "OptionType": 2
+            }
+        },
+        {
+            "OptionSlot": 5,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": -1,
+                "Title": "Talk",
                 "DialogColor": 14737632,
                 "OptionType": 2
             }
@@ -86,7 +116,7 @@ Unlike Starter Jobs, these professions are granted automatically when you acquir
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796562456967L,
+        "TimePast": 1796567019167L,
         "Time": 0L,
         "Subject": ""
     }

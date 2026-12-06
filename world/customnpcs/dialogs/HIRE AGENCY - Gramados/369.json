@@ -17,7 +17,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 371,
-                "Title": "I'm ready to get hired for a job.",
+                "Title": "Talk",
                 "DialogColor": 14737632,
                 "OptionType": 2
             }
@@ -27,7 +27,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 376,
-                "Title": "I want to quit my current job.",
+                "Title": "Talk",
                 "DialogColor": 14737632,
                 "OptionType": 2
             }
@@ -86,7 +86,7 @@ Before we look at specific professions, let me explain the different ways you ca
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796565957017L,
+        "TimePast": 1796566993967L,
         "Time": 0L,
         "Subject": ""
     }
