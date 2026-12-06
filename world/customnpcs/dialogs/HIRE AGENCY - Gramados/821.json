@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 821,
+                "Dialog": 822,
                 "Title": "I would like to leave the Concrete Factory.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 821,
+                "Dialog": 823,
                 "Title": "I would like to leave the Terracotta Factory.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 821,
+                "Dialog": 824,
                 "Title": "I would like to leave the Royal Sawmill.",
                 "DialogColor": 14737632,
                 "OptionType": 1
