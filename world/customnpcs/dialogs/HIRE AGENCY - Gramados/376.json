@@ -49,13 +49,13 @@
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
     "DialogTitle": "HA.0.3 - Founding Your Own Industry",
-    "AvailabilityDialog": 1,
+    "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
     "AvailabilityFactionId": -1,
     "AvailabilityFaction2Stance": 0,
     "DialogCommand": "",
-    "AvailabilityDialogId": 379,
+    "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
     "DialogText": "Not every business has to follow an existing profession. If you have the resources and a convincing business plan, you may be able to establish your own industry and introduce new products or services to the island's economy.
 
@@ -76,7 +76,7 @@ Such projects require individual arrangements and cannot simply be registered th
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796560129016L,
+        "TimePast": 1796562802317L,
         "Time": 0L,
         "Subject": ""
     }
