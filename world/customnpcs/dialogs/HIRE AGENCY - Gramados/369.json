@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 370,
-                "Title": "I'd like to take a tour of the worksites.",
+                "Title": "What types of employment are available?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -17,9 +17,9 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 371,
-                "Title": "I'm ready to get hired for a job.",
+                "Title": "Talk",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         },
         {
@@ -27,9 +27,9 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 376,
-                "Title": "I want to quit my current job.",
+                "Title": "Talk",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         }
     ],
@@ -58,20 +58,18 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "p0 - welcome",
-    "AvailabilityDialog": 1,
+    "DialogTitle": "HA.0 - welcome",
+    "AvailabilityDialog": 2,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
     "AvailabilityFactionId": -1,
     "AvailabilityFaction2Stance": 0,
     "DialogCommand": "",
-    "AvailabilityDialogId": 623,
+    "AvailabilityDialogId": 385,
     "OptionFaction2Points": 100,
-    "DialogText": "Welcome to the Gramados Island Hiring Agency! We help newcomers get started as Royal Lumberjacks, Concrete Factory Workers, or Terracotta Factory Workers.
-Before we proceed, here's what you can do:
-1. You can take a tour of the starter worksites to get a feel for the jobs available here.
-2. If you've completed the tour and have an available Starter Job slot, you can ask me to register you for a position.
-3. If you currently have a job on this island and want to switch, you can choose to quit your job. Just remember, you can only quit after holding the job for at least 1 real-life day.",
+    "DialogText": "Welcome to the Gramados Island Hiring Agency! Whether you are looking to earn your first income or establish your own business, I can help you understand the opportunities available on this island.
+
+Before we look at specific professions, let me explain the different ways you can enter the workforce.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -88,7 +86,7 @@ Before we proceed, here's what you can do:
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1788858405802L,
+        "TimePast": 1796566993967L,
         "Time": 0L,
         "Subject": ""
     }

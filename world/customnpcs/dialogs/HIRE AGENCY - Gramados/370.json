@@ -1,14 +1,24 @@
 {
     "DialogShowWheel": 0b,
-    "AvailabilityQuestId": 117,
+    "AvailabilityQuestId": -1,
     "Options": [
+        {
+            "OptionSlot": 0,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 371,
+                "Title": "What if I want to operate my own workplace?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        }
     ],
     "AvailabilityScoreboardType": 1,
     "DialogHideNPC": 0b,
     "AvailabilityFactionStance": 0,
     "AvailabilityScoreboard2Value": 1,
     "DialogId": 370,
-    "AvailabilityQuest": 2,
+    "AvailabilityQuest": 0,
     "AvailabilityDialog4": 0,
     "AvailabilityScoreboardObjective": "",
     "AvailabilityDialog3": 0,
@@ -18,7 +28,7 @@
     "AvailabilityQuest4": 0,
     "ModRev": 18,
     "DecreaseFaction1Points": 0b,
-    "DialogQuest": 117,
+    "DialogQuest": -1,
     "AvailabilityDialog2": 0,
     "OptionFactions1": -1,
     "AvailabilityDayTime": 0,
@@ -28,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "p1 - Tour of the Starter Worksites",
+    "DialogTitle": "HA.0.1 - Starter Jobs",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -37,7 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Great choice! Head to the Concrete Factory, the Terracotta Factory, and the Lumberjack's Worksite to check them out. Use the Dynmap if you need help finding a location. Once you've visited all three, come back here, and we'll get you started on your new career. Have fun exploring!",
+    "DialogText": "Starter Jobs allow you to begin working without having to purchase your own workplace. Here on Gramados Island, several factories and the Royal Sawmill provide the facilities you need to get started.
+
+Before registering you for one of these positions, I will arrange a visit to its workplace so you can understand what the job involves.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -54,7 +66,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1738801369213L,
+        "TimePast": 1796567007567L,
         "Time": 0L,
         "Subject": ""
     }

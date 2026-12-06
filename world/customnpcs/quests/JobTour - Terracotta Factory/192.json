@@ -1,13 +1,11 @@
 {
     "CompleterNpc": "Hiring Manager",
     "NextQuestId": 118,
-    "QuestLocation3": "",
     "RandomReward": 0b,
-    "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "Title": "Step 1: Concrete Factory",
-    "Text": "I’m heading to the Concrete Factory at -2071, 75, 138 to see how concrete production works. The Dynmap marker should help me locate it.",
+    "Title": "An Introduction to Terracotta",
+    "Text": "I would like to learn about working at the Gramados Terracotta Factory. I need to obtain the location of the workplace from the Hiring Manager.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -18,8 +16,14 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 810,
+            "Slot": 0
+        }
+    ],
     "ModRev": 18,
-    "Type": 3,
+    "Type": 1,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -28,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1731689189892L,
+        "TimePast": 1796562078816L,
         "Time": 0L,
         "Subject": ""
     },
@@ -36,7 +40,6 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I’ve reached the Concrete Factory. It’s an impressive operation! Time to move on to the next worksite.",
-    "NextQuestTitle": "Step 2: Terracotta Factory",
-    "QuestLocation": "Gramados Concrete Factory"
+    "CompleteText": "The Hiring Manager has provided me with the location of the Terracotta Factory. I am ready to visit the workplace.",
+    "NextQuestTitle": "At the Terracotta Factory"
 }

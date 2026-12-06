@@ -1,13 +1,11 @@
 {
     "CompleterNpc": "Hiring Manager",
-    "NextQuestId": 120,
-    "QuestLocation3": "",
+    "NextQuestId": 119,
     "RandomReward": 0b,
-    "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "Title": "Step 3: Lumberjack",
-    "Text": "The last stop on my tour is the Lumberjack’s Worksite at -1711, 99, 1002. I’ll follow the Dynmap marker to check it out.",
+    "Title": "An Introduction to Forestry",
+    "Text": "I would like to discover the work of a Royal Lumberjack. The Hiring Manager can direct me to the forestry worksite in Pinoros Forest.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -18,8 +16,14 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 812,
+            "Slot": 0
+        }
+    ],
     "ModRev": 18,
-    "Type": 3,
+    "Type": 1,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -28,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1731689379243L,
+        "TimePast": 1796561828518L,
         "Time": 0L,
         "Subject": ""
     },
@@ -36,7 +40,6 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I’m at the Lumberjack’s Worksite. The variety of trees here is impressive! I should return to the Hiring Manager to let them know I’ve completed the tour.",
-    "NextQuestTitle": "Step 4: Return to Hire Manager",
-    "QuestLocation": "Gramados Lumberjack"
+    "CompleteText": "I now have the location of the Royal Sawmill. I can head to Pinoros Forest to discover the lumberjack's workplace.",
+    "NextQuestTitle": "At the Royal Sawmill"
 }
