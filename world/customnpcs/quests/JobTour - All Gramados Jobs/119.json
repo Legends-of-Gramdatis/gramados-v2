@@ -1,0 +1,42 @@
+{
+    "CompleterNpc": "Hiring Manager",
+    "NextQuestId": 120,
+    "QuestLocation3": "",
+    "RandomReward": 0b,
+    "QuestLocation2": "",
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "At the Royal Sawmill",
+    "Text": "I need to visit the Royal Lumberjack worksite in Pinoros Forest. I can follow the waypoint provided by the Hiring Manager to discover where the island's timber is harvested.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 3,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1796561333067L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I have reached the Royal Lumberjack worksite. I now know where I would be working and can return to the Hiring Agency to discuss employment.",
+    "NextQuestTitle": "Back to the Hiring Agency",
+    "QuestLocation": "Gramados Lumberjack"
+}
