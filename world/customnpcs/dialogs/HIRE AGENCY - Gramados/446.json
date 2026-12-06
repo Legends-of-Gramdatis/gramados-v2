@@ -6,8 +6,8 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 441,
-                "Title": "I want to quit Gramados Lumberjack",
+                "Dialog": 385,
+                "Title": "Understood. What can you help me with?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -19,7 +19,7 @@
                 "Dialog": 445,
                 "Title": "I want to quit Gramados Terracotta Factory",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         },
         {
@@ -29,7 +29,7 @@
                 "Dialog": 436,
                 "Title": "I want to quit Gramados Concrete Factory",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         }
     ],
@@ -58,7 +58,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "p3.1 - Confirm Job Quitting",
+    "DialogTitle": "HA.0.4 - Employment Regulations",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -67,8 +67,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "What job do you wish to quit?
-(only possible if you have had that job for over 24h)",
+    "DialogText": "You may hold several professions at the same time, although each island has its own employment limits for Starter Jobs and Established Professions.
+
+You must also hold a job for at least 24 hours before voluntarily leaving it, and property-based employment requires you to maintain access to a suitable workplace.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -85,7 +86,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1738801750862L,
+        "TimePast": 1796554509529L,
         "Time": 0L,
         "Subject": ""
     }
