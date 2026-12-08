@@ -1,0 +1,42 @@
+{
+    "CompleterNpc": "Rufus Timberman",
+    "NextQuestId": 199,
+    "QuestLocation3": "",
+    "RandomReward": 0b,
+    "QuestLocation2": "",
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "The Lumberyard",
+    "Text": "I should visit the designated planting and harvesting area of the Royal Sawmill. This is where I would grow and harvest trees as a Royal Lumberjack.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 3,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1796769113903L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I have discovered the forestry worksite. I now know where I would be authorised to plant and harvest trees.",
+    "NextQuestTitle": "From Sapling to Timber",
+    "QuestLocation": ""
+}

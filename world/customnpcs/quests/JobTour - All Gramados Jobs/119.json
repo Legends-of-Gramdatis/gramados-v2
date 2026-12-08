@@ -1,13 +1,11 @@
 {
     "CompleterNpc": "Hiring Manager",
     "NextQuestId": 120,
-    "QuestLocation3": "",
     "RandomReward": 0b,
-    "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "Title": "At the Royal Sawmill",
-    "Text": "I need to visit the Royal Lumberjack worksite in Pinoros Forest. I can follow the waypoint provided by the Hiring Manager to discover where the island's timber is harvested.",
+    "Title": "Making a Living from the Forest",
+    "Text": "I should return to Rufus Timberman one last time. I still need to understand how timber is sold, how market prices change and how I could make forestry profitable.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -18,8 +16,14 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 844,
+            "Slot": 0
+        }
+    ],
     "ModRev": 18,
-    "Type": 3,
+    "Type": 1,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -28,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796561333067L,
+        "TimePast": 1796769428803L,
         "Time": 0L,
         "Subject": ""
     },
@@ -36,7 +40,8 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I have reached the Royal Lumberjack worksite. I now know where I would be working and can return to the Hiring Agency to discuss employment.",
-    "NextQuestTitle": "Back to the Hiring Agency",
-    "QuestLocation": "Gramados Lumberjack"
+    "CompleteText": "I have completed my visit to the Royal Sawmill. I understand how to grow and harvest trees, prepare timber deliveries and earn money through the market.
+
+I can now return to the Hiring Agency if I wish to become a Royal Lumberjack.",
+    "NextQuestTitle": "Back to the Hiring Agency"
 }
