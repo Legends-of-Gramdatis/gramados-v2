@@ -1,10 +1,9 @@
 {
     "CompleterNpc": "Rufus Timberman",
-    "NextQuestId": -1,
+    "NextQuestId": 119,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "IgnoreNBT": 0b,
     "Title": "The Timber Warehouse",
     "Text": "I should visit the Royal Sawmill warehouse near the trailer. This is where lumberjacks obtain crates, sell their timber and recycle leftover resources.",
     "QuestFactionPoints": {
@@ -18,7 +17,7 @@
     "RewardExp": 0,
     "QuestCommand": "",
     "ModRev": 18,
-    "Type": 0,
+    "Type": 3,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -31,16 +30,13 @@
         "Time": 0L,
         "Subject": ""
     },
-    "IgnoreDamage": 0b,
     "Rewards": {
         "NpcMiscInv": [
         ]
     },
-    "Items": {
-        "NpcMiscInv": [
-        ]
-    },
-    "LeaveItems": 0b,
     "CompleteText": "I have found the warehouse and its facilities. I now know where to bring the resources collected during my work.",
-    "NextQuestTitle": ""
+    "NextQuestTitle": "Making a Living from the Forest",
+    "QuestLocation": "",
+    "QuestLocation2": "",
+    "QuestLocation3": ""
 }
