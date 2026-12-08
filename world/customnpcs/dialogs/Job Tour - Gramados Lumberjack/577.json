@@ -6,16 +6,6 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 578,
-                "Title": "What do I do with shears?",
-                "DialogColor": 14737632,
-                "OptionType": 2
-            }
-        },
-        {
-            "OptionSlot": 4,
-            "Option": {
-                "DialogCommand": "",
                 "Dialog": 846,
                 "Title": "I have another question about equipment.",
                 "DialogColor": 14737632,
@@ -23,7 +13,7 @@
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,

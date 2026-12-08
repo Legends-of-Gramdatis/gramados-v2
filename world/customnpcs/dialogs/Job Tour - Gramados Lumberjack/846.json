@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 577,
                 "Title": "Where can I purchase tools?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 575,
                 "Title": "How do I obtain and use crates?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,14 +26,14 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 578,
                 "Title": "What can I do with leaves and leftover saplings?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 4,
+            "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
@@ -43,7 +43,7 @@
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,

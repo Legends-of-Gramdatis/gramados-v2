@@ -6,14 +6,14 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 847,
+                "Dialog": 850,
                 "Title": "How can I improve my profits further?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 4,
+            "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 847,
@@ -23,7 +23,7 @@
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,

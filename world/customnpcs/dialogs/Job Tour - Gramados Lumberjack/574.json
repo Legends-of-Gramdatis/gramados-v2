@@ -16,14 +16,14 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 574,
+                "Dialog": 848,
                 "Title": "How are timber prices determined?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 4,
+            "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 847,
@@ -33,7 +33,7 @@
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,

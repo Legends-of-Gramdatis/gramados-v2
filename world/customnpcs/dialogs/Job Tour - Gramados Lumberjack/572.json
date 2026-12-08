@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 578,
+                "Dialog": 573,
                 "Title": "Where can I plant my trees?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 579,
+                "Dialog": 576,
                 "Title": "Where can I obtain saplings?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 580,
+                "Dialog": 845,
                 "Title": "How should I harvest my trees?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -36,14 +36,14 @@
             "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 571,
                 "Title": "Can I ask about something else?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,

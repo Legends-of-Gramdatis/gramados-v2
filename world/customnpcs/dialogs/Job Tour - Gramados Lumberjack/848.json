@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 849,
                 "Title": "Would growing several species help?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,16 +16,6 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
-                "Title": "Talk",
-                "DialogColor": 14737632,
-                "OptionType": 1
-            }
-        },
-        {
-            "OptionSlot": 4,
-            "Option": {
-                "DialogCommand": "",
                 "Dialog": 847,
                 "Title": "I have another question about earnings.",
                 "DialogColor": 14737632,
@@ -33,7 +23,7 @@
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,

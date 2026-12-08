@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 847,
+                "Dialog": 574,
                 "Title": "How do I sell my timber?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 848,
                 "Title": "How are timber prices determined?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 849,
                 "Title": "How does the variety bonus work?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -36,7 +36,7 @@
             "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 850,
                 "Title": "How can I improve my profits?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -46,7 +46,7 @@
             "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 580,
                 "Title": "Can I sell planks instead of logs?",
                 "DialogColor": 14737632,
                 "OptionType": 1
