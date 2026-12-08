@@ -7,17 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "Talk",
-                "DialogColor": 14737632,
-                "OptionType": 1
-            }
-        },
-        {
-            "OptionSlot": 5,
-            "Option": {
-                "DialogCommand": "",
-                "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "Are there any other expenses I should consider?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -27,7 +17,7 @@
     "DialogHideNPC": 0b,
     "AvailabilityFactionStance": 0,
     "AvailabilityScoreboard2Value": 1,
-    "DialogId": 579,
+    "DialogId": 842,
     "AvailabilityQuest": 0,
     "AvailabilityDialog4": 0,
     "AvailabilityScoreboardObjective": "",
@@ -48,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Quads",
+    "DialogTitle": "RS.4.2 - The Variety Bonus",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,8 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "The little quads in the shack beside the office are free to use, to move faster around the property.
-Refuel them with a jerrycan - that’s your responsibility.",
+    "DialogText": "Try supplying several different kinds of timber rather than relying on a single species. Varied deliveries can earn you an additional bonus.
+
+Keep an eye on market prices and plan what you'll grow accordingly.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -75,7 +66,7 @@ Refuel them with a jerrycan - that’s your responsibility.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455544227L,
+        "TimePast": 1796767430005L,
         "Time": 0L,
         "Subject": ""
     }

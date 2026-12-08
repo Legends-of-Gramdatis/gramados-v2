@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "I'll go to the Hiring Agency first.",
+                "Title": "I'll speak with the Hiring Manager.",
                 "DialogColor": 14737632,
                 "OptionType": 0
             }
@@ -38,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "Not a Lumberjack Yet",
+    "DialogTitle": "RS.0 - Visiting the Royal Sawmill",
     "AvailabilityDialog": 2,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,10 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": 59,
     "OptionFaction2Points": 100,
-    "DialogText": "Hold on there, friend. You don’t look like you’re part of the Lumberjack Guild yet.
-If you want me to show you the ropes, you’ll need to get the Lumberjack job first.
+    "DialogText": "Welcome to the Royal Sawmill, friend! We grow and harvest timber here to supply the island.
 
-Head over to the Gramados Hiring Agency and sign up. Once you’re officially a lumberjack, come back here and I’ll teach you everything you need to know.",
+If you're interested in working with us, the Hiring Agency in Gramados City can arrange a proper visit.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -67,7 +66,7 @@ Head over to the Gramados Hiring Agency and sign up. Once you’re officially a 
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756454201728L,
+        "TimePast": 1796766753754L,
         "Time": 0L,
         "Subject": ""
     }

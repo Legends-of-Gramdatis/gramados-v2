@@ -7,7 +7,27 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 575,
-                "Title": "What crates can I use?",
+                "Title": "Where can I obtain crates?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 1,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 574,
+                "Title": "How are timber prices determined?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 847,
+                "Title": "I have another question about earnings.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -17,7 +37,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "ot it. Back to my questions.",
+                "Title": "I'd like to ask about something else.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -48,7 +68,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Sell Logs",
+    "DialogTitle": "RS.8.3.1 - Selling Timber",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,8 +77,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Take your logs in a crate to the warehouse, near the trailer.
-Speak to the Stock Manager while holding your crate, and he’ll sell its contents.",
+    "DialogText": "Fill your crates with logs and take them to the Stock Manager at the warehouse near the trailer.
+
+Speak to him while holding your crate to sell its contents through the timber market.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -75,7 +96,7 @@ Speak to the Stock Manager while holding your crate, and he’ll sell its conten
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455175778L,
+        "TimePast": 1796768256303L,
         "Time": 0L,
         "Subject": ""
     }

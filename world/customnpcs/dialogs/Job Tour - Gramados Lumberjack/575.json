@@ -3,11 +3,31 @@
     "AvailabilityQuestId": -1,
     "Options": [
         {
+            "OptionSlot": 0,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": -1,
+                "Title": "How do I sell the contents of my crates?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 846,
+                "Title": "I have another question about equipment.",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
             "OptionSlot": 5,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "I'd like to ask about something else.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -38,7 +58,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Crates for Logs",
+    "DialogTitle": "RS.8.2.2 - Obtaining and Using Crates",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,8 +67,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "At the warehouse near the trailer, the Crates Manager sells crates.
-You can place and pick them up anywhere - they keep their contents and are reusable for all jobs.",
+    "DialogText": "The Crates Manager at the warehouse near the trailer sells reusable crates. You can place them, fill them with your harvest and pick them up again without losing their contents.
+
+Keep your crates after selling their contents; you'll need them for future deliveries.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -65,7 +86,7 @@ You can place and pick them up anywhere - they keep their contents and are reusa
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455223277L,
+        "TimePast": 1796768038054L,
         "Time": 0L,
         "Subject": ""
     }

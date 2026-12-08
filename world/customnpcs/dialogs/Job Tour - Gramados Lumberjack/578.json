@@ -3,11 +3,21 @@
     "AvailabilityQuestId": -1,
     "Options": [
         {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 846,
+                "Title": "I have another question about equipment.",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
             "OptionSlot": 5,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "I'd like to ask about something else.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -38,7 +48,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Use Shears",
+    "DialogTitle": "RS.8.2.3 - Recycling Leaves and Saplings",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,8 +57,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Use shears to gather leaves from trees.
-You can sell the leaves and leftover saplings at the leaf recycling machine in the warehouse, near the trailer. Just right-click its sign.",
+    "DialogText": "Use shears to collect leaves while harvesting your trees, and keep any saplings you don't intend to replant.
+
+You can sell both through the recycling machine at the warehouse by interacting with its sign.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -65,7 +76,7 @@ You can sell the leaves and leftover saplings at the leaf recycling machine in t
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455490578L,
+        "TimePast": 1796768085605L,
         "Time": 0L,
         "Subject": ""
     }
