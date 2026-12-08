@@ -47,9 +47,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "You'll find our warehouse near the trailer. That's where we prepare crates, sell timber and recycle the leftovers from our harvests.
-
-Go and have a look before we discuss how you'll actually earn your money.",
+    "DialogText": "Next, head over to the warehouse. You'll recognise it by the trailer sticking out of its entrance.\n\nThat's where we prepare our deliveries, sell our timber and recycle leftover resources.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,

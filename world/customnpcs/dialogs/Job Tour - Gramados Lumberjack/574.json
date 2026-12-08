@@ -77,7 +77,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Fill your crates with logs and take them to the Stock Manager at the warehouse near the trailer.
+    "DialogText": "Fill your crates with logs and take them to the Stock Manager at the warehouse with the trailer sticking out of its entrance.
 
 Speak to him while holding your crate to sell its contents through the timber market.",
     "AvailabilityQuest4Id": -1,

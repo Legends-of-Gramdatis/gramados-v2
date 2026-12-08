@@ -5,7 +5,7 @@
     "QuestRepeat": 0,
     "QuestCompletion": 1,
     "Title": "The Timber Warehouse",
-    "Text": "I should visit the Royal Sawmill warehouse near the trailer. This is where lumberjacks obtain crates, sell their timber and recycle leftover resources.",
+    "Text": "I should visit the Royal Sawmill warehouse, which I can recognise by the trailer parked halfway inside. This is where lumberjacks obtain crates, sell their timber and recycle leftover resources.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,

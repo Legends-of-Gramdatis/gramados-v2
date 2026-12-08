@@ -67,7 +67,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "The Crates Manager at the warehouse near the trailer sells reusable crates. You can place them, fill them with your harvest and pick them up again without losing their contents.
+    "DialogText": "The Crates Manager at the warehouse with the trailer sticking out of its entrance sells reusable crates. You can place them, fill them with your harvest and pick them up again without losing their contents.
 
 Keep your crates after selling their contents; you'll need them for future deliveries.",
     "AvailabilityQuest4Id": -1,
