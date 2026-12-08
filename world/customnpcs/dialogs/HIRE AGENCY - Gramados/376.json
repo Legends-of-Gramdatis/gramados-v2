@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 446,
-                "Title": "Yes, I want to quit my job.",
+                "Title": "Are there any regulations I should know about?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -16,8 +16,8 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 378,
-                "Title": "No, I've changed my mind.",
+                "Dialog": 385,
+                "Title": "Thank you for the reminder.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -48,16 +48,18 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "p3 - Quit Your Job",
-    "AvailabilityDialog": 1,
+    "DialogTitle": "HA.0.3 - Founding Your Own Industry",
+    "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
     "AvailabilityFactionId": -1,
     "AvailabilityFaction2Stance": 0,
     "DialogCommand": "",
-    "AvailabilityDialogId": 379,
+    "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "So, you want to quit your current job? That's fine, but remember: you can only quit a job after working for at least 1 real-life day. Quitting your job will allow you to pick another starter job on this island. Are you sure you want to proceed?",
+    "DialogText": "Not every business has to follow an existing profession. If you have the resources and a convincing business plan, you may be able to establish your own industry and introduce new products or services to the island's economy.
+
+Such projects require individual arrangements and cannot simply be registered through this agency.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -74,7 +76,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1738801766162L,
+        "TimePast": 1796567026667L,
         "Time": 0L,
         "Subject": ""
     }

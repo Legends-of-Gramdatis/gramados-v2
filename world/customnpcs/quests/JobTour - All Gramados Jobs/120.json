@@ -1,13 +1,13 @@
 {
     "CompleterNpc": "Hiring Manager",
-    "NextQuestId": 119,
+    "NextQuestId": -1,
     "QuestLocation3": "",
     "RandomReward": 0b,
     "QuestLocation2": "",
-    "QuestRepeat": 0,
+    "QuestRepeat": 1,
     "QuestCompletion": 1,
-    "Title": "Step 2: Terracotta Factory",
-    "Text": "My next stop is the Terracotta Factory at -2082, 76, 83. I’ll use the Dynmap marker to guide me there and see what crafting terracotta involves.",
+    "Title": "Back to the Hiring Agency",
+    "Text": "I have visited one of the workplaces presented to me by the Hiring Manager. I should return to the Gramados Hiring Agency if I wish to register for employment or discuss other opportunities.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -28,7 +28,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1731689227192L,
+        "TimePast": 1796561320167L,
         "Time": 0L,
         "Subject": ""
     },
@@ -36,7 +36,7 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I’ve made it to the Terracotta Factory. The crafting process here looks interesting! Now for the final stop on the tour.",
-    "NextQuestTitle": "Step 3: Lumberjack",
-    "QuestLocation": "Gramados Terracotta Factory"
+    "CompleteText": "I have returned to the Hiring Agency. I can now apply for the Starter Jobs whose workplaces I have visited, or continue exploring other professions.",
+    "NextQuestTitle": "",
+    "QuestLocation": "Gramados Hiring Agency"
 }

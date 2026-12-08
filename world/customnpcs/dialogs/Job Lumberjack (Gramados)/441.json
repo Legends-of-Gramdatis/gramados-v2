@@ -37,7 +37,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": 59,
     "OptionFaction2Points": 100,
-    "DialogText": "@p, you have quit your job. You can now find another job if you wish so.",
+    "DialogText": "I will process your request to leave the Royal Sawmill.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -54,7 +54,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1738799140212L,
+        "TimePast": 1796565287467L,
         "Time": 0L,
         "Subject": ""
     }

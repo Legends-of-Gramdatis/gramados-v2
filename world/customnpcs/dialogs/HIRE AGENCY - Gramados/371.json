@@ -1,33 +1,13 @@
 {
-    "DialogShowWheel": 1b,
-    "AvailabilityQuestId": 120,
+    "DialogShowWheel": 0b,
+    "AvailabilityQuestId": -1,
     "Options": [
         {
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 59,
-                "Title": "I want to be a Lumberjack.",
-                "DialogColor": 14737632,
-                "OptionType": 1
-            }
-        },
-        {
-            "OptionSlot": 1,
-            "Option": {
-                "DialogCommand": "",
-                "Dialog": 54,
-                "Title": "I want to work at the Concrete Factory.",
-                "DialogColor": 14737632,
-                "OptionType": 1
-            }
-        },
-        {
-            "OptionSlot": 2,
-            "Option": {
-                "DialogCommand": "",
-                "Dialog": 61,
-                "Title": "I want to work at the Terracotta Factory.",
+                "Dialog": 376,
+                "Title": "What if I want to establish a different kind of business?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -38,7 +18,7 @@
     "AvailabilityFactionStance": 0,
     "AvailabilityScoreboard2Value": 1,
     "DialogId": 371,
-    "AvailabilityQuest": 1,
+    "AvailabilityQuest": 0,
     "AvailabilityDialog4": 0,
     "AvailabilityScoreboardObjective": "",
     "AvailabilityDialog3": 0,
@@ -58,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "p2 - Get Hired for a Job",
+    "DialogTitle": "HA.0.2 - Established Professions",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -67,7 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Now that you've seen what Gramados has to offer, it's time to get you hired! Select one of the jobs below, and I'll assign it to you immediately. Remember, you can only pick one starter job on this island, but you're free to take a different starter job on another island later.",
+    "DialogText": "Established Professions require access to a suitable workplace, such as a farm or a repair shop. They generally involve a greater investment, but give you more control over your equipment, production and business activities.
+
+Unlike Starter Jobs, these professions are granted automatically when you acquire access to an eligible property.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -84,7 +66,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1742494135610L,
+        "TimePast": 1796567019167L,
         "Time": 0L,
         "Subject": ""
     }

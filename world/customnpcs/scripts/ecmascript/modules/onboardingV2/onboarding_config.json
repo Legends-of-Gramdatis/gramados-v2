@@ -24,6 +24,24 @@
                 "set": "Junk Yards",
                 "marker": "marker_4"
             }
+        ],
+        "191": [
+            {
+                "set": "Factories",
+                "marker": "marker_2"
+            }
+        ],
+        "192": [
+            {
+                "set": "Factories",
+                "marker": "marker_3"
+            }
+        ],
+        "193": [
+            {
+                "set": "Sawmills",
+                "marker": "marker_1"
+            }
         ]
     },
     "legacyPhaseQuests": {

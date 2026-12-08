@@ -37,7 +37,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Hello @p, you are now a Gramados Terracotta Factory Worker. All related Wholesales have now been unlocked.",
+    "DialogText": "I will process your registration for the Gramados Terracotta Factory. Once confirmed, you will be authorized to use its facilities and associated trading services.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -54,7 +54,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1738781781500L,
+        "TimePast": 1796565256317L,
         "Time": 0L,
         "Subject": ""
     }

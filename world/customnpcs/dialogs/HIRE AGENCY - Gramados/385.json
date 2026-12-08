@@ -2,6 +2,66 @@
     "DialogShowWheel": 0b,
     "AvailabilityQuestId": -1,
     "Options": [
+        {
+            "OptionSlot": 0,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 370,
+                "Title": "Can you remind me of the different job types?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 1,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 446,
+                "Title": "Can you remind me of the employment regulations?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 2,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 378,
+                "Title": "What professions are available on this island?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 3,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 816,
+                "Title": "I would like to join or leave Starter Jobs.",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 825,
+                "Title": "How can I start an Established Profession?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 5,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": -1,
+                "Title": "That is all for now, thank you.",
+                "DialogColor": 14737632,
+                "OptionType": 0
+            }
+        }
     ],
     "AvailabilityScoreboardType": 1,
     "DialogHideNPC": 0b,
@@ -28,16 +88,18 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "p-1 - unavailable",
-    "AvailabilityDialog": 2,
+    "DialogTitle": "HA.1 - Hiring Agency Main Menu",
+    "AvailabilityDialog": 1,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
     "AvailabilityFactionId": -1,
     "AvailabilityFaction2Stance": 0,
     "DialogCommand": "",
-    "AvailabilityDialogId": 623,
+    "AvailabilityDialogId": 376,
     "OptionFaction2Points": 100,
-    "DialogText": "Hello! Before I can register you for work, speak with your local guide and review the Starter Jobs available on Gramados Island. Once the guide directs you here, I'll be able to help you choose a position.",
+    "DialogText": "Whether you are looking for a new profession, considering a change of employment or simply exploring your options on Gramados Island, I am here to help.
+
+What can I do for you?",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -54,7 +116,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1788858381451L,
+        "TimePast": 1796567156566L,
         "Time": 0L,
         "Subject": ""
     }
