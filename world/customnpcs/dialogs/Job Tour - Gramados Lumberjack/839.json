@@ -47,7 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Next, head over to the warehouse. You'll recognise it by the trailer sticking out of its entrance.\n\nThat's where we prepare our deliveries, sell our timber and recycle leftover resources.",
+    "DialogText": "Next, head over to the warehouse. You'll recognise it by the trailer sticking out of its entrance.
+
+That's where we prepare our deliveries, sell our timber and recycle leftover resources.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -64,7 +66,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796767318254L,
+        "TimePast": 1796849590307L,
         "Time": 0L,
         "Subject": ""
     }
