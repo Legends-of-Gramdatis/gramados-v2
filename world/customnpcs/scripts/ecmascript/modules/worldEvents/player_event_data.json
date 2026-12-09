@@ -288,7 +288,7 @@
             "elfDisabledUntil": 1766345648953
         },
         "xPeterTheBuilder": {
-            "elfDisabledUntil": 1796609827278
+            "elfDisabledUntil": 1796854638866
         }
     },
     "player_data": {
@@ -304,10 +304,8 @@
             ]
         },
         "SinaBloodsaw": {
-            "skipping_events": [
-                "april_fools"
-            ],
-            "show_skip_message": true
+            "skipping_events": {},
+            "show_skip_message": false
         },
         "Silverlight10111": {
             "skipping_events": [],
