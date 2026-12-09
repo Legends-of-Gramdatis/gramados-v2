@@ -1,0 +1,45 @@
+{
+    "CompleterNpc": "Rufus Timberman",
+    "NextQuestId": 200,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "From Sapling to Timber",
+    "Text": "I should return to Rufus Timberman to learn how trees are harvested and what can be done with the resources they produce.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 839,
+            "Slot": 0
+        }
+    ],
+    "ModRev": 18,
+    "Type": 1,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1796769180003L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I understand how trees are harvested and how leaves and surplus saplings can provide additional income. Rufus has directed me to the warehouse, where harvested resources are sold.",
+    "NextQuestTitle": "The Timber Warehouse"
+}

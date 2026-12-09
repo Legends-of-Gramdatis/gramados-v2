@@ -6,8 +6,8 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 576,
-                "Title": "Where can I plant saplings?",
+                "Dialog": 572,
+                "Title": "I'd like to know more about growing and harvesting trees.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -16,8 +16,8 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 574,
-                "Title": "How do I sell logs?",
+                "Dialog": 846,
+                "Title": "I have questions about equipment and supplies.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -26,8 +26,8 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 575,
-                "Title": "What crates can I use?",
+                "Dialog": 847,
+                "Title": "I'd like to understand how to earn more money.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -36,30 +36,10 @@
             "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 576,
-                "Title": "Where do I get saplings?",
+                "Dialog": -1,
+                "Title": "That's all for now, thanks.",
                 "DialogColor": 14737632,
-                "OptionType": 1
-            }
-        },
-        {
-            "OptionSlot": 4,
-            "Option": {
-                "DialogCommand": "",
-                "Dialog": 577,
-                "Title": "Where do I buy tools?",
-                "DialogColor": 14737632,
-                "OptionType": 1
-            }
-        },
-        {
-            "OptionSlot": 5,
-            "Option": {
-                "DialogCommand": "",
-                "Dialog": 572,
-                "Title": "[Other questions]",
-                "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 0
             }
         }
     ],
@@ -88,16 +68,16 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "Lumberjack Questions 1",
-    "AvailabilityDialog": 0,
+    "DialogTitle": "RS.8 - Royal Sawmill Repeat Hub",
+    "AvailabilityDialog": 1,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
     "AvailabilityFactionId": -1,
     "AvailabilityFaction2Stance": 0,
     "DialogCommand": "",
-    "AvailabilityDialogId": -1,
+    "AvailabilityDialogId": 59,
     "OptionFaction2Points": 100,
-    "DialogText": "Back again, eh? Ask me anything about your work as a lumberjack. I’ll keep it simple.",
+    "DialogText": "Back again, eh? Whether you're just getting started or looking to improve your earnings, I'm always happy to share a bit of advice.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -114,7 +94,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455642327L,
+        "TimePast": 1796850656705L,
         "Time": 0L,
         "Subject": ""
     }

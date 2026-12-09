@@ -6,20 +6,50 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
-                "Title": "Talk",
+                "Dialog": 577,
+                "Title": "Where can I purchase tools?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 1,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 575,
+                "Title": "How do I obtain and use crates?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 2,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 578,
+                "Title": "What can I do with leaves and leftover saplings?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "Can I ask about something else?",
                 "DialogColor": 14737632,
                 "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": -1,
+                "Title": "That's all for now, thanks.",
+                "DialogColor": 14737632,
+                "OptionType": 0
             }
         }
     ],
@@ -27,7 +57,7 @@
     "DialogHideNPC": 0b,
     "AvailabilityFactionStance": 0,
     "AvailabilityScoreboard2Value": 1,
-    "DialogId": 579,
+    "DialogId": 846,
     "AvailabilityQuest": 0,
     "AvailabilityDialog4": 0,
     "AvailabilityScoreboardObjective": "",
@@ -48,7 +78,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Quads",
+    "DialogTitle": "RS.8.2 - Equipment and Supplies",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,8 +87,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "The little quads in the shack beside the office are free to use, to move faster around the property.
-Refuel them with a jerrycan - that’s your responsibility.",
+    "DialogText": "Having the right equipment makes forestry a much easier job. You don't need anything particularly fancy to get started, though.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -75,7 +104,7 @@ Refuel them with a jerrycan - that’s your responsibility.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455544227L,
+        "TimePast": 1796767924855L,
         "Time": 0L,
         "Subject": ""
     }

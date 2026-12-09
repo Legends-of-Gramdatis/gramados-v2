@@ -6,18 +6,18 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 578,
-                "Title": "What do I do with shears?",
+                "Dialog": 846,
+                "Title": "I have another question about equipment.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "I'd like to ask about something else.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -48,7 +48,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Buy Tools",
+    "DialogTitle": "RS.8.2.1 - Lumberjack Equipment",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,8 +57,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "In the Lumberjack Office, talk to the Lumberjack Equipment seller.
-He’s got axes, shears, ladders, scaffolds - everything you need.",
+    "DialogText": "The equipment seller at the Lumberjack Office stocks axes, shears, ladders and scaffolding.
+
+Start with what you need, then invest in better equipment as your earnings grow.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -75,7 +76,7 @@ He’s got axes, shears, ladders, scaffolds - everything you need.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455438828L,
+        "TimePast": 1796767974505L,
         "Time": 0L,
         "Subject": ""
     }

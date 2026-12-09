@@ -3,11 +3,21 @@
     "AvailabilityQuestId": -1,
     "Options": [
         {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 847,
+                "Title": "I have another question about earnings.",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
             "OptionSlot": 5,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "I'd like to ask about something else.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -38,7 +48,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Planks",
+    "DialogTitle": "RS.8.3.5 - Logs and Processed Timber",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,8 +57,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Nope. Lumberjacks sell logs, not planks.
-Planks can’t even be crafted here, so don’t waste your time.",
+    "DialogText": "Our market purchases raw logs, not planks. The sawmill's lumberjacks are responsible for supplying timber rather than processing it into finished materials.
+
+You won't be able to craft planks at the worksite either.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -65,7 +76,7 @@ Planks can’t even be crafted here, so don’t waste your time.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455584327L,
+        "TimePast": 1796768522104L,
         "Time": 0L,
         "Subject": ""
     }

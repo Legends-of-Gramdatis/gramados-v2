@@ -6,8 +6,8 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 578,
-                "Title": "What do I do with shears?",
+                "Dialog": 573,
+                "Title": "Where can I plant my trees?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -16,8 +16,8 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 579,
-                "Title": "What are the quads for?",
+                "Dialog": 576,
+                "Title": "Where can I obtain saplings?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -26,18 +26,28 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 580,
-                "Title": "Can I make planks?",
+                "Dialog": 845,
+                "Title": "How should I harvest my trees?",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
         },
         {
-            "OptionSlot": 5,
+            "OptionSlot": 3,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 571,
+                "Title": "Can I ask about something else?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "That's all, thanks.",
+                "Title": "That's all for now, thanks.",
                 "DialogColor": 14737632,
                 "OptionType": 0
             }
@@ -68,7 +78,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "Lumberjack Questions 2",
+    "DialogTitle": "RS.8.1 - Growing and Harvesting Trees",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -77,7 +87,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "",
+    "DialogText": "Good forestry starts with knowing where and what to plant. A little preparation can save you plenty of trouble later.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -94,7 +104,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455677778L,
+        "TimePast": 1796767639655L,
         "Time": 0L,
         "Subject": ""
     }

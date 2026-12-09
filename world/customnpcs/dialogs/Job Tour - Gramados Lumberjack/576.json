@@ -7,7 +7,17 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 578,
-                "Title": "What do I do left over saplings?",
+                "Title": "What can I do with leftover saplings?",
+                "DialogColor": 14737632,
+                "OptionType": 1
+            }
+        },
+        {
+            "OptionSlot": 4,
+            "Option": {
+                "DialogCommand": "",
+                "Dialog": 572,
+                "Title": "I have another question about forestry.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -17,7 +27,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 571,
-                "Title": "Got it. Back to my questions.",
+                "Title": "I'd like to ask about something else.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -48,7 +58,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "qna Get Saplings",
+    "DialogTitle": "RS.8.1.2 - Obtaining Saplings",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,8 +67,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Head to the Lumberjack Office. The Sapling Manager sells the proper saplings.
-Remember: some trees need to be planted in 2x2 formations.",
+    "DialogText": "Speak to the Sapling Manager at the Lumberjack Office to purchase your saplings. Remember that some species require four saplings planted in a 2×2 formation.
+
+Growing different species will give you more options when selling your timber.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -75,7 +86,7 @@ Remember: some trees need to be planted in 2x2 formations.",
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1756455465827L,
+        "TimePast": 1796767778653L,
         "Time": 0L,
         "Subject": ""
     }

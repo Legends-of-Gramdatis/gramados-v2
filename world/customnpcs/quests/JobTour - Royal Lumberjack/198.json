@@ -1,11 +1,13 @@
 {
-    "CompleterNpc": "Hiring Manager",
-    "NextQuestId": 119,
+    "CompleterNpc": "Rufus Timberman",
+    "NextQuestId": 199,
+    "QuestLocation3": "",
     "RandomReward": 0b,
+    "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "Title": "An Introduction to Forestry",
-    "Text": "I would like to discover the work of a Royal Lumberjack. The Hiring Manager can direct me to the forestry worksite in Pinoros Forest.",
+    "Title": "The Lumberyard",
+    "Text": "I should visit the designated planting and harvesting area of the Royal Sawmill. This is where I would grow and harvest trees as a Royal Lumberjack.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -16,14 +18,8 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
-    "QuestDialogs": [
-        {
-            "Integer": 812,
-            "Slot": 0
-        }
-    ],
     "ModRev": 18,
-    "Type": 1,
+    "Type": 3,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -32,7 +28,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796561828518L,
+        "TimePast": 1796769113903L,
         "Time": 0L,
         "Subject": ""
     },
@@ -40,6 +36,7 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I now have the location of the Royal Sawmill. I can head to Pinoros Forest to discover the lumberjack's workplace.",
-    "NextQuestTitle": "At the Royal Sawmill"
+    "CompleteText": "I have discovered the forestry worksite. I now know where I would be authorised to plant and harvest trees.",
+    "NextQuestTitle": "From Sapling to Timber",
+    "QuestLocation": "Royal Sawmill - Lumberyard"
 }

@@ -1,0 +1,42 @@
+{
+    "CompleterNpc": "Rufus Timberman",
+    "NextQuestId": 195,
+    "QuestLocation3": "",
+    "RandomReward": 0b,
+    "QuestLocation2": "",
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "At the Royal Sawmill",
+    "Text": "I should head to the Royal Sawmill in Pinoros Forest. Rufus Timberman will be able to introduce me to the workplace and explain how forestry is organised.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 3,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1796769339255L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I have arrived at the Royal Sawmill. I should find Rufus Timberman to begin my visit.",
+    "NextQuestTitle": "Meet Rufus Timberman",
+    "QuestLocation": "Gramados Lumberjack"
+}
