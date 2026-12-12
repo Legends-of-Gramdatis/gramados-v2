@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 872,
                 "Title": "I have questions about materials and equipment.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 876,
                 "Title": "I need help operating the mixers.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 880,
                 "Title": "I'd like to understand the pipes and tanks.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -36,7 +36,7 @@
             "OptionSlot": 3,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 884,
                 "Title": "I need help filling or emptying barrels.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -46,7 +46,7 @@
             "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 888,
                 "Title": "I have questions about production and exports.",
                 "DialogColor": 14737632,
                 "OptionType": 1

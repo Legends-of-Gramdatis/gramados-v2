@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 878,
                 "Title": "What if the mixer isn't running?",
                 "DialogColor": 14737632,
                 "OptionType": 1

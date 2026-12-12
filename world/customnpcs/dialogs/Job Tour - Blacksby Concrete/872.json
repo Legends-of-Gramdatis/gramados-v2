@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 873,
                 "Title": "Where can I purchase raw materials?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 874,
                 "Title": "How do Stanley's special offers work?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 875,
                 "Title": "Where can I obtain equipment?",
                 "DialogColor": 14737632,
                 "OptionType": 1
