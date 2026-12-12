@@ -1,0 +1,42 @@
+{
+    "CompleterNpc": "Albert Fenwick",
+    "NextQuestId": 210,
+    "QuestLocation3": "",
+    "RandomReward": 0b,
+    "QuestLocation2": "",
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "Across the City",
+    "Text": "I need to travel to the Concrete Materials Wholesale using the waypoint Stanley provided. It's quite a distance from Blacksby Concrete, but I'll need to become familiar with the journey if I'm going to work at the factory.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 3,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1797096494163L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I have reached the Concrete Materials Wholesale. I should find Albert Fenwick, the merchant responsible for supplying concrete workers, and ask him about Stanley's parcel.",
+    "NextQuestTitle": "Something for Stanley",
+    "QuestLocation": "Concrete Materials Wholesale"
+}

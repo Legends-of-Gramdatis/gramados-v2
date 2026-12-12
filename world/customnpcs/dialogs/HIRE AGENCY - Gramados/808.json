@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "I will go and visit the Concrete Factory.",
+                "Title": "I'll head over to the factory.",
                 "DialogColor": 14737632,
                 "OptionType": 0
             }
@@ -38,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "HA.2.1.1.1 - Visiting the Concrete Factory",
+    "DialogTitle": "HA.2.1.1.1 - Visiting Blacksby Concrete",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,9 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Certainly! The factory is located on Troyen Avenue in Gramados City. I will provide you with its location so you can visit the premises and become familiar with the workplace.
+    "DialogText": "Blacksby Concrete is located on Troyen Avenue, here in Gramados City. I'll provide you with its location so you can meet the production supervisor and discover the installation.
 
-Once you have completed your visit, you can return here to register for the position.",
+Once you've completed your visit, you can return here to register for the position.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -66,7 +66,7 @@ Once you have completed your visit, you can return here to register for the posi
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796566676217L,
+        "TimePast": 1797089852745L,
         "Time": 0L,
         "Subject": ""
     }

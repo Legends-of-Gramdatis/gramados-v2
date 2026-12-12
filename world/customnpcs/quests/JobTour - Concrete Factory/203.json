@@ -4,7 +4,6 @@
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "IgnoreNBT": 0b,
     "Title": "A Place Among the Machines",
     "Text": "I should speak with Edwin Mortar, the production supervisor, to learn how the factory operates and what would be expected of me as a worker.",
     "QuestFactionPoints": {
@@ -17,8 +16,14 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 860,
+            "Slot": 0
+        }
+    ],
     "ModRev": 18,
-    "Type": 0,
+    "Type": 1,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -27,20 +32,14 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797071662379L,
+        "TimePast": 1797092321046L,
         "Time": 0L,
         "Subject": ""
     },
-    "IgnoreDamage": 0b,
     "Rewards": {
         "NpcMiscInv": [
         ]
     },
-    "Items": {
-        "NpcMiscInv": [
-        ]
-    },
-    "LeaveItems": 0b,
     "CompleteText": "I now understand the basic principles of concrete production. Edwin has invited me to explore the installation and see how everything fits together.",
     "NextQuestTitle": "A Network of Pipes"
 }
