@@ -1,6 +1,6 @@
 {
     "CompleterNpc": "Edwin Mortar",
-    "NextQuestId": -1,
+    "NextQuestId": 117,
     "QuestLocation3": "",
     "RandomReward": 0b,
     "QuestLocation2": "",
@@ -28,7 +28,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797071952077L,
+        "TimePast": 1797109839898L,
         "Time": 0L,
         "Subject": ""
     },
@@ -37,6 +37,6 @@
         ]
     },
     "CompleteText": "I have discovered the break room, where workers can sit down, prepare something to eat or get a drink. I should now return to Edwin's office to conclude my visit.",
-    "NextQuestTitle": "",
+    "NextQuestTitle": "Ready to Get Mixing",
     "QuestLocation": "Blacksby Concrete - Break Room"
 }

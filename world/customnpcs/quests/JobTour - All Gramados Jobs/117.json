@@ -1,9 +1,7 @@
 {
     "CompleterNpc": "Edwin Mortar",
     "NextQuestId": 120,
-    "QuestLocation3": "",
     "RandomReward": 0b,
-    "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
     "Title": "Ready to Get Mixing",
@@ -18,8 +16,14 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 870,
+            "Slot": 0
+        }
+    ],
     "ModRev": 18,
-    "Type": 3,
+    "Type": 1,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -28,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797072034528L,
+        "TimePast": 1797110040598L,
         "Time": 0L,
         "Subject": ""
     },
@@ -37,6 +41,5 @@
         ]
     },
     "CompleteText": "I have completed my visit to Blacksby Concrete. I may not understand every lever yet, but I know enough to get started and can learn the rest through experience.",
-    "NextQuestTitle": "Back to the Hiring Agency",
-    "QuestLocation": "Gramados Concrete Factory"
+    "NextQuestTitle": "Back to the Hiring Agency"
 }
