@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 860,
                 "Title": "Can I have a look at the installation?",
                 "DialogColor": 14737632,
                 "OptionType": 1

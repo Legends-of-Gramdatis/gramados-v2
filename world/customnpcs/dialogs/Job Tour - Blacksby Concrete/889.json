@@ -26,7 +26,7 @@
             "OptionSlot": 2,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 891,
                 "Title": "Which products should I sell?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -39,7 +39,7 @@
                 "Dialog": -1,
                 "Title": "Talk",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         },
         {
