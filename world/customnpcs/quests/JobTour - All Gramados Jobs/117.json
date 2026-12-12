@@ -1,13 +1,13 @@
 {
-    "CompleterNpc": "Hiring Manager",
+    "CompleterNpc": "Edwin Mortar",
     "NextQuestId": 120,
     "QuestLocation3": "",
     "RandomReward": 0b,
     "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "Title": "At the Concrete Factory",
-    "Text": "I need to visit the Gramados Concrete Factory on Troyen Avenue to discover my potential workplace. I can follow the waypoint provided by the Hiring Manager.",
+    "Title": "Ready to Get Mixing",
+    "Text": "I have explored the factory and met its export manager. I should return to Edwin Mortar to conclude my workplace presentation.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -28,7 +28,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796768683503L,
+        "TimePast": 1797072034528L,
         "Time": 0L,
         "Subject": ""
     },
@@ -36,7 +36,7 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I have reached the Concrete Factory and discovered where I would be working. I can now return to the Hiring Agency if I wish to register for this position.",
+    "CompleteText": "I have completed my visit to Blacksby Concrete. I may not understand every lever yet, but I know enough to get started and can learn the rest through experience.",
     "NextQuestTitle": "Back to the Hiring Agency",
     "QuestLocation": "Gramados Concrete Factory"
 }

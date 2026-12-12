@@ -1,11 +1,11 @@
 {
     "CompleterNpc": "Hiring Manager",
-    "NextQuestId": 117,
+    "NextQuestId": 202,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
     "Title": "An Introduction to Concrete",
-    "Text": "I would like to discover what working at the Gramados Concrete Factory involves. The Hiring Manager can provide me with the location of the workplace.",
+    "Text": "I would like to discover what working at Blacksby Concrete involves. The Hiring Manager can provide me with the location of the factory.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -32,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796768741303L,
+        "TimePast": 1797071653475L,
         "Time": 0L,
         "Subject": ""
     },
@@ -40,6 +40,6 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I now know where to find the Concrete Factory. I can follow the waypoint to visit the workplace.",
-    "NextQuestTitle": "At the Concrete Factory"
+    "CompleteText": "I now know where to find Blacksby Concrete. I can head to Troyen Avenue and meet the factory's production supervisor.",
+    "NextQuestTitle": "At the Gates of Blacksby"
 }
