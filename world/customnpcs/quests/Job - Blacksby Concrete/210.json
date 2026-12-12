@@ -17,6 +17,10 @@
     "RewardExp": 0,
     "QuestCommand": "",
     "QuestDialogs": [
+        {
+            "Integer": 901,
+            "Slot": 0
+        }
     ],
     "ModRev": 18,
     "Type": 1,
@@ -28,12 +32,27 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797096548264L,
+        "TimePast": 1797099121517L,
         "Time": 0L,
         "Subject": ""
     },
     "Rewards": {
         "NpcMiscInv": [
+            {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:satchel",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Name": "§rSealed Parcel"
+                    }
+                },
+                "Damage": 0s
+            }
         ]
     },
     "CompleteText": "I have met Albert and collected Stanley's parcel. I now know where to purchase the materials I need for concrete production.",

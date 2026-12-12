@@ -17,6 +17,10 @@
     "RewardExp": 0,
     "QuestCommand": "",
     "QuestDialogs": [
+        {
+            "Integer": 895,
+            "Slot": 0
+        }
     ],
     "ModRev": 18,
     "Type": 1,
@@ -28,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797097180863L,
+        "TimePast": 1797099146766L,
         "Time": 0L,
         "Subject": ""
     },

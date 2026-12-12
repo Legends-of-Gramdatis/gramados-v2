@@ -17,6 +17,10 @@
     "RewardExp": 0,
     "QuestCommand": "",
     "QuestDialogs": [
+        {
+            "Integer": 905,
+            "Slot": 0
+        }
     ],
     "ModRev": 18,
     "Type": 1,
@@ -28,12 +32,57 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797096648363L,
+        "TimePast": 1797099338670L,
         "Time": 0L,
         "Subject": ""
     },
     "Rewards": {
         "NpcMiscInv": [
+            {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:coin_stone",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Name": "§fClay Ball Offer (lvl 3)"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 1b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:coin_stone",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Name": "§fSand Offer (lvl 3)"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 2b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:coin_stone",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Name": "§fGravel Offer (lvl 3)"
+                    }
+                },
+                "Damage": 0s
+            }
         ]
     },
     "CompleteText": "Stanley has given me some particularly good offers on sand, gravel and clay. I can now purchase my first supplies at a reduced price and return to him whenever new offers become available.",

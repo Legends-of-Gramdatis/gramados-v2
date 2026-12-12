@@ -27,7 +27,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797096601868L,
+        "TimePast": 1797099201765L,
         "Time": 0L,
         "Subject": ""
     },
@@ -38,6 +38,21 @@
     },
     "Items": {
         "NpcMiscInv": [
+            {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:satchel",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Name": "§rSealed Parcel"
+                    }
+                },
+                "Damage": 0s
+            }
         ]
     },
     "LeaveItems": 0b,
