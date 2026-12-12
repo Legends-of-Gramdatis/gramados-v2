@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 808,
-                "Title": "Can I visit the factory?",
+                "Title": "I'd like to visit Blacksby Concrete.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -57,9 +57,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "The Gramados Concrete Factory supplies construction materials to the island's economy. Workers obtain raw materials, operate the factory's machinery and sell their finished products through its export market.
+    "DialogText": "Blacksby Concrete supplies construction materials to the island's economy. Workers obtain raw materials, operate the factory's machinery and sell their production through its export market.
 
-The factory provides the industrial equipment, leaving you responsible for sourcing materials and organizing your production.",
+The company provides the industrial equipment, leaving you responsible for organizing your own production.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -76,7 +76,7 @@ The factory provides the industrial equipment, leaving you responsible for sourc
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796565988266L,
+        "TimePast": 1797109079196L,
         "Time": 0L,
         "Subject": ""
     }

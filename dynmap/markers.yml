@@ -372,7 +372,7 @@ sets:
                 x: -874.0
                 y: 73.0
                 z: 188.0
-                label: Concrete Materials Wholesale (sell &amp; buy)
+                label: Concrete Materials Wholesale
             marker_4:
                 world: world
                 markup: false
@@ -4025,7 +4025,7 @@ sets:
                 x: -2071.0
                 y: 75.0
                 z: 137.0
-                label: Gramados Concrete Factory (starter job)
+                label: Blacksby Concrete
             marker_3:
                 world: world
                 markup: false
@@ -4033,7 +4033,7 @@ sets:
                 x: -2071.0
                 y: 77.0
                 z: 109.0
-                label: Gramados Terracotta Factory (starter job)
+                label: Gramados Terracotta Factory
             marker_4:
                 world: world
                 markup: false

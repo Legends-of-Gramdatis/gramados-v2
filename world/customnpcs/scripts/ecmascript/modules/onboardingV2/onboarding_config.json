@@ -42,6 +42,12 @@
                 "set": "Sawmills",
                 "marker": "marker_1"
             }
+        ],
+        "208": [
+            {
+                "set": "Wholesalers",
+                "marker": "marker_3"
+            }
         ]
     },
     "legacyPhaseQuests": {

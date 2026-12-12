@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 54,
-                "Title": "I would like to register as a Concrete Factory Worker.",
+                "Title": "I'd like to register for the position.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -48,7 +48,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "HA.3.1.1 - Joining the Concrete Factory",
+    "DialogTitle": "HA.3.1.1 - Joining Blacksby Concrete",
     "AvailabilityDialog": 2,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,7 +57,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": 54,
     "OptionFaction2Points": 100,
-    "DialogText": "You have visited the Gramados Concrete Factory and are eligible to apply for a position there. Registration will grant you access to the facilities and allow you to sell your production through the factory's export market.",
+    "DialogText": "You've completed your workplace presentation at Blacksby Concrete and are eligible to register as a Concrete Factory Worker. Registration will grant you access to the factory's facilities and export market.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -74,7 +74,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796564498567L,
+        "TimePast": 1797108756897L,
         "Time": 0L,
         "Subject": ""
     }
