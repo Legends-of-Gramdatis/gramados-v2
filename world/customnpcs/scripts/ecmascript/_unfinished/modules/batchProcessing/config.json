@@ -1,4 +1,46 @@
 {
     "Version": 1,
-    "Machines": {}
+    "DefaultMachineProfile": "terracotta_kiln",
+    "Recipes": {
+        "terracotta.bricks": {
+            "DisplayName": "Bricks",
+            "Input": {},
+            "FuelCost": 0,
+            "FiringTicks": 0,
+            "CoolingTicks": 0,
+            "Outputs": [],
+            "Rejects": []
+        },
+        "terracotta.hardened_clay": {
+            "DisplayName": "Hardened Clay",
+            "Input": {},
+            "FuelCost": 0,
+            "FiringTicks": 0,
+            "CoolingTicks": 0,
+            "Outputs": [],
+            "Rejects": []
+        },
+        "terracotta.tiles": {
+            "DisplayName": "Terracotta Tiles",
+            "Input": {},
+            "FuelCost": 0,
+            "FiringTicks": 0,
+            "CoolingTicks": 0,
+            "Outputs": [],
+            "Rejects": []
+        }
+    },
+    "MachineProfiles": {
+        "terracotta_kiln": {
+            "DisplayName": "Terracotta Kiln",
+            "Capacity": 0,
+            "AllowedRecipes": [
+                "terracotta.bricks",
+                "terracotta.hardened_clay",
+                "terracotta.tiles"
+            ],
+            "FuelItems": {},
+            "VisualStates": {}
+        }
+    }
 }
