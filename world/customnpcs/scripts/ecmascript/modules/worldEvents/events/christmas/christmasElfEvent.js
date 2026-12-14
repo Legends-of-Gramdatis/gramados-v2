@@ -167,6 +167,13 @@ function _christmas_respawnIfMissing(world, pos, playerName) {
             }
         }
         if (!hasElf) {
+            // The NPC script saves the cooldown separately; refresh before spawning a replacement.
+            reloadPlayerEventData();
+            eventData = loadPlayerEventData('Christmas', playerName);
+            if (eventData.elfDisabledUntil && Date.now() < eventData.elfDisabledUntil) {
+                return;
+            }
+
             var x = Math.floor(pos.getX());
             var y = Math.floor(pos.getY()) + 1;
             var z = Math.floor(pos.getZ());
