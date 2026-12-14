@@ -1,46 +1,81 @@
 {
-    "Version": 1,
-    "DefaultMachineProfile": "terracotta_kiln",
+    "SkinBaseUrl": "https://legends-of-gramdatis.com/gramados_skins/batch_processing/gramados_",
+    "TimerIntervalTicks": 100,
+    "FuelItems": [
+        {
+            "Item": "minecraft:coal",
+            "Damage": 0,
+            "Units": 1
+        },
+        {
+            "Item": "minecraft:charcoal",
+            "Damage": 0,
+            "Units": 1
+        },
+        {
+            "Item": "minecraft:coal_block",
+            "Damage": 0,
+            "Units": 10
+        }
+    ],
+    "FireLighters": [
+        {
+            "Item": "minecraft:flint_and_steel",
+            "DamagePerUse": 1,
+            "MaxDamage": 64
+        }
+    ],
+    "AdminItems": {
+        "machine_profile": {
+            "Item": "variedcommodities:ingot_bronze",
+            "Name": "&bSwitch Machine Profile",
+            "Description": "&8Cycles through this machine's available profiles."
+        }
+    },
     "Recipes": {
-        "terracotta.bricks": {
+        "terracotta_bricks": {
             "DisplayName": "Bricks",
-            "Input": {},
-            "FuelCost": 0,
-            "FiringTicks": 0,
-            "CoolingTicks": 0,
-            "Outputs": [],
-            "Rejects": []
+            "Input": {
+                "Item": "minecraft:clay_ball",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FuelUnits": 2,
+            "MaxBatches": 4,
+            "FiringTicks": 2400,
+            "CoolingTicks": 600,
+            "Output": {
+                "Item": "minecraft:brick",
+                "Damage": 0,
+                "Count": 16
+            }
         },
-        "terracotta.hardened_clay": {
+        "hardened_clay": {
             "DisplayName": "Hardened Clay",
-            "Input": {},
-            "FuelCost": 0,
-            "FiringTicks": 0,
-            "CoolingTicks": 0,
-            "Outputs": [],
-            "Rejects": []
-        },
-        "terracotta.tiles": {
-            "DisplayName": "Terracotta Tiles",
-            "Input": {},
-            "FuelCost": 0,
-            "FiringTicks": 0,
-            "CoolingTicks": 0,
-            "Outputs": [],
-            "Rejects": []
+            "Input": {
+                "Item": "minecraft:clay",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FuelUnits": 2,
+            "MaxBatches": 4,
+            "FiringTicks": 2400,
+            "CoolingTicks": 600,
+            "Output": {
+                "Item": "minecraft:hardened_clay",
+                "Damage": 0,
+                "Count": 16
+            }
         }
     },
     "MachineProfiles": {
         "terracotta_kiln": {
             "DisplayName": "Terracotta Kiln",
-            "Capacity": 0,
+            "FuelCapacity": 10,
             "AllowedRecipes": [
-                "terracotta.bricks",
-                "terracotta.hardened_clay",
-                "terracotta.tiles"
-            ],
-            "FuelItems": {},
-            "VisualStates": {}
+                "terracotta_bricks",
+                "hardened_clay"
+            ]
         }
     }
 }
