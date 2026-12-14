@@ -8079,5 +8079,47 @@
     },
     "mts:iv_tcp_v3_civil.trin_ropy_4door_root_firered_black:0": {
         "value": 2235000
+    },
+    "cookingforblockheads:cooking_table:0": {
+        "value": 20000
+    },
+    "cookingforblockheads:oven:0": {
+        "value": 20000
+    },
+    "cookingforblockheads:fridge:0": {
+        "value": 20000
+    },
+    "cookingforblockheads:sink:0": {
+        "value": 30000
+    },
+    "cookingforblockheads:counter:0": {
+        "value": 20000
+    },
+    "cookingforblockheads:cabinet:0": {
+        "value": 20000
+    },
+    "cookingforblockheads:corner:0": {
+        "value": 10000
+    },
+    "cookingforblockheads:toaster:0": {
+        "value": 2000
+    },
+    "cookingforblockheads:fruit_basket:0": {
+        "value": 1000
+    },
+    "cookingforblockheads:tool_rack:0": {
+        "value": 1000
+    },
+    "cookingforblockheads:spice_rack:0": {
+        "value": 1000
+    },
+    "cookingforblockheads:ice_unit:0": {
+        "value": 3000
+    },
+    "cookingforblockheads:preservation_chamber:0": {
+        "value": 3000
+    },
+    "cfm:range_hood:0": {
+        "value": 10000
     }
 }
