@@ -2,57 +2,359 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
 
 var BATCH_PROCESSING_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/_unfinished/modules/batchProcessing/config.json';
-var BATCH_PROCESSING_PROFILE_KEY = 'batch_processing_machine_profile';
 var BATCH_PROCESSING_CONFIG = loadJson(BATCH_PROCESSING_CONFIG_PATH);
 
+var PROFILE_KEY = 'batch_processing_machine_profile';
+var RECIPE_KEY = 'batch_processing_recipe';
+var BATCH_COUNT_KEY = 'batch_processing_batch_count';
+var FUEL_UNITS_KEY = 'batch_processing_fuel_units';
+var STATUS_KEY = 'batch_processing_status';
+var REMAINING_TICKS_KEY = 'batch_processing_remaining_ticks';
+var OUTPUT_COUNT_KEY = 'batch_processing_output_count';
+var OUTPUT_ITEM_KEY = 'batch_processing_output_item';
+var OUTPUT_DAMAGE_KEY = 'batch_processing_output_damage';
+
+var BATCH_TIMER_ID = 175;
+var BATCH_TIMER_TICKS = BATCH_PROCESSING_CONFIG.TimerIntervalTicks;
+var ADMIN_CARD_ID = 'mts:ivv.idcard_seagull';
+var EMPTY_RECIPE = 'empty';
+
 function init(event) {
-    batch_processing_initialize_profile(event.npc);
+    var npc = event.npc;
+    var storeddata = npc.getStoreddata();
+
+    if (!storeddata.has(PROFILE_KEY)) {
+        return;
+    }
+
+    batch_processing_update_skin(npc);
+
+    var status = String(storeddata.get(STATUS_KEY));
+    if (status == 'firing' || status == 'cooling') {
+        if (!npc.getTimers().has(BATCH_TIMER_ID)) {
+            npc.getTimers().start(BATCH_TIMER_ID, BATCH_TIMER_TICKS, true);
+        }
+    } else if (npc.getTimers().has(BATCH_TIMER_ID)) {
+        npc.getTimers().stop(BATCH_TIMER_ID);
+    }
 }
 
 function interact(event) {
     var npc = event.npc;
     var player = event.player;
+    var storeddata = npc.getStoreddata();
+    var offhand = player.getOffhandItem();
+    var heldItem = player.getMainhandItem();
 
-    batch_processing_initialize_profile(npc);
-
-    var profile = batch_processing_get_profile(npc);
-    if (!profile) {
-        tellPlayer(player, '&cThis machine has no valid profile. Please contact an administrator.');
+    if (offhand && !offhand.isEmpty() && offhand.getName() == ADMIN_CARD_ID) {
+        batch_processing_admin_interaction(npc, player, heldItem);
         return;
     }
 
-    tellPlayer(player, '&e' + profile.DisplayName + ' is not operational yet.');
+    if (!storeddata.has(PROFILE_KEY)) {
+        tellPlayer(player, '&cThis machine has not been configured. Please contact staff.');
+        return;
+    }
+
+    var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
+    var status = String(storeddata.get(STATUS_KEY));
+
+    if (!heldItem || heldItem.isEmpty()) {
+        if (status == 'ready') {
+            batch_processing_collect(npc, player);
+        } else {
+            batch_processing_show_status(player, profile, storeddata);
+        }
+        return;
+    }
+
+    if (status != 'idle') {
+        tellPlayer(player, '&eThis machine is currently ' + status + '.');
+        return;
+    }
+
+    var itemName = heldItem.getName();
+    var itemDamage = heldItem.getItemDamage();
+
+    for (var i = 0; i < BATCH_PROCESSING_CONFIG.FuelItems.length; i++) {
+        var fuel = BATCH_PROCESSING_CONFIG.FuelItems[i];
+        if (fuel.Item == itemName && fuel.Damage == itemDamage) {
+            batch_processing_add_fuel(npc, player, heldItem, profile, fuel);
+            return;
+        }
+    }
+
+    var recipeId = String(storeddata.get(RECIPE_KEY));
+    var inputRecipeId = null;
+
+    for (var i = 0; i < profile.AllowedRecipes.length; i++) {
+        var allowedRecipeId = profile.AllowedRecipes[i];
+        var recipe = BATCH_PROCESSING_CONFIG.Recipes[allowedRecipeId];
+        if (recipe.Input.Item == itemName && recipe.Input.Damage == itemDamage) {
+            inputRecipeId = allowedRecipeId;
+            break;
+        }
+    }
+
+    if (inputRecipeId != null) {
+        if (recipeId != EMPTY_RECIPE && inputRecipeId != recipeId) {
+            var selectedRecipe = BATCH_PROCESSING_CONFIG.Recipes[recipeId];
+            tellPlayer(player, '&cThis kiln already contains ' + selectedRecipe.DisplayName + '. Finish that firing before loading another recipe.');
+            return;
+        }
+
+        var recipe = BATCH_PROCESSING_CONFIG.Recipes[inputRecipeId];
+        var batches = Number(storeddata.get(BATCH_COUNT_KEY));
+
+        if (batches >= recipe.MaxBatches) {
+            tellPlayer(player, '&eThis kiln is full for that recipe.');
+            return;
+        }
+
+        if (heldItem.getStackSize() < recipe.Input.Count) {
+            tellPlayer(player, '&eI need ' + recipe.Input.Count + ' items to fill one batch.');
+            return;
+        }
+
+        batch_processing_remove_held(player, heldItem, recipe.Input.Count);
+        storeddata.put(RECIPE_KEY, inputRecipeId);
+        storeddata.put(BATCH_COUNT_KEY, batches + 1);
+        batch_processing_update_skin(npc);
+        tellPlayer(player, '&aLoaded one ' + recipe.DisplayName + ' batch. ' + (batches + 1) + '/' + recipe.MaxBatches + ' batches loaded.');
+        return;
+    }
+
+    for (var i = 0; i < BATCH_PROCESSING_CONFIG.FireLighters.length; i++) {
+        var fireLighter = BATCH_PROCESSING_CONFIG.FireLighters[i];
+        if (fireLighter.Item == itemName) {
+            batch_processing_ignite(npc, player, heldItem, fireLighter);
+            return;
+        }
+    }
+
+    tellPlayer(player, '&eI cannot use that item here.');
 }
 
-function batch_processing_initialize_profile(npc) {
-    if (!BATCH_PROCESSING_CONFIG || !BATCH_PROCESSING_CONFIG.MachineProfiles) {
-        return false;
+function timer(event) {
+    if (event.id != BATCH_TIMER_ID) {
+        return;
     }
 
+    var npc = event.npc;
     var storeddata = npc.getStoreddata();
-    if (storeddata.has(BATCH_PROCESSING_PROFILE_KEY)) {
-        return true;
+    var status = String(storeddata.get(STATUS_KEY));
+    var remainingTicks = Number(storeddata.get(REMAINING_TICKS_KEY)) - BATCH_TIMER_TICKS;
+
+    if (status == 'firing' && remainingTicks <= 0) {
+        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
+        storeddata.put(STATUS_KEY, 'cooling');
+        storeddata.put(REMAINING_TICKS_KEY, recipe.CoolingTicks);
+        batch_processing_update_skin(npc);
+        return;
     }
 
-    var profileId = BATCH_PROCESSING_CONFIG.DefaultMachineProfile;
-    if (!profileId || !BATCH_PROCESSING_CONFIG.MachineProfiles[profileId]) {
-        return false;
+    if (status == 'cooling' && remainingTicks <= 0) {
+        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
+        var batches = Number(storeddata.get(BATCH_COUNT_KEY));
+        storeddata.put(OUTPUT_ITEM_KEY, recipe.Output.Item);
+        storeddata.put(OUTPUT_DAMAGE_KEY, recipe.Output.Damage);
+        storeddata.put(OUTPUT_COUNT_KEY, recipe.Output.Count * batches);
+        storeddata.put(STATUS_KEY, 'ready');
+        storeddata.put(REMAINING_TICKS_KEY, 0);
+        npc.getTimers().stop(BATCH_TIMER_ID);
+        batch_processing_update_skin(npc);
+        return;
     }
 
-    storeddata.put(BATCH_PROCESSING_PROFILE_KEY, profileId);
-    return true;
+    storeddata.put(REMAINING_TICKS_KEY, remainingTicks);
 }
 
-function batch_processing_get_profile(npc) {
-    if (!BATCH_PROCESSING_CONFIG || !BATCH_PROCESSING_CONFIG.MachineProfiles) {
-        return null;
-    }
-
+function batch_processing_admin_interaction(npc, player, heldItem) {
     var storeddata = npc.getStoreddata();
-    if (!storeddata.has(BATCH_PROCESSING_PROFILE_KEY)) {
-        return null;
+    var configItem = BATCH_PROCESSING_CONFIG.AdminItems.machine_profile;
+
+    if (!heldItem || heldItem.isEmpty()) {
+        var item = player.getWorld().createItem(configItem.Item, 0, 1);
+        item.setCustomName(ccs(configItem.Name));
+        item.setLore([ccs(configItem.Description)]);
+        player.giveItem(item);
+        tellPlayer(player, '&eUse this item on the machine to cycle its profile. Use a barrier to clear the profile.');
+        return;
     }
 
-    var profileId = String(storeddata.get(BATCH_PROCESSING_PROFILE_KEY));
-    return BATCH_PROCESSING_CONFIG.MachineProfiles[profileId] || null;
+    if (heldItem.getName() == 'minecraft:barrier') {
+        if (storeddata.has(PROFILE_KEY)
+            && (String(storeddata.get(STATUS_KEY)) != 'idle'
+            || Number(storeddata.get(BATCH_COUNT_KEY)) > 0
+            || Number(storeddata.get(OUTPUT_COUNT_KEY)) > 0)) {
+            tellPlayer(player, '&cEmpty the machine before clearing its profile.');
+            return;
+        }
+
+        storeddata.remove(PROFILE_KEY);
+        tellPlayer(player, '&aCleared the machine profile. Machine contents were not changed.');
+        return;
+    }
+
+    if (heldItem.getName() != configItem.Item) {
+        tellPlayer(player, '&cThat item is not a machine configuration item.');
+        return;
+    }
+
+    if (storeddata.has(PROFILE_KEY)
+        && (String(storeddata.get(STATUS_KEY)) != 'idle'
+        || Number(storeddata.get(BATCH_COUNT_KEY)) > 0
+        || Number(storeddata.get(OUTPUT_COUNT_KEY)) > 0)) {
+        tellPlayer(player, '&cEmpty the machine before changing its profile.');
+        return;
+    }
+
+    var profileIds = Object.keys(BATCH_PROCESSING_CONFIG.MachineProfiles);
+    var currentProfile = storeddata.has(PROFILE_KEY) ? String(storeddata.get(PROFILE_KEY)) : null;
+    var currentIndex = currentProfile ? profileIds.indexOf(currentProfile) : -1;
+    var nextProfile = profileIds[(currentIndex + 1) % profileIds.length];
+
+    if (!storeddata.has(STATUS_KEY)) {
+        storeddata.put(RECIPE_KEY, EMPTY_RECIPE);
+        storeddata.put(BATCH_COUNT_KEY, 0);
+        storeddata.put(FUEL_UNITS_KEY, 0);
+        storeddata.put(STATUS_KEY, 'idle');
+        storeddata.put(REMAINING_TICKS_KEY, 0);
+        storeddata.put(OUTPUT_COUNT_KEY, 0);
+        storeddata.put(OUTPUT_ITEM_KEY, '');
+        storeddata.put(OUTPUT_DAMAGE_KEY, 0);
+    }
+
+    storeddata.put(PROFILE_KEY, nextProfile);
+    batch_processing_update_skin(npc);
+    tellPlayer(player, '&aMachine profile set to: &e' + BATCH_PROCESSING_CONFIG.MachineProfiles[nextProfile].DisplayName);
+}
+
+function batch_processing_update_skin(npc) {
+    var storeddata = npc.getStoreddata();
+    if (!storeddata.has(PROFILE_KEY)) {
+        return;
+    }
+
+    var recipeId = String(storeddata.get(RECIPE_KEY));
+    var batches = Number(storeddata.get(BATCH_COUNT_KEY));
+    var status = String(storeddata.get(STATUS_KEY));
+    var skinUrl = BATCH_PROCESSING_CONFIG.SkinBaseUrl + recipeId + '_' + batches + '_' + status + '.png';
+
+    if (npc.getDisplay().getSkinUrl() != skinUrl) {
+        npc.getDisplay().setSkinUrl(skinUrl);
+    }
+}
+
+function batch_processing_show_status(player, profile, storeddata) {
+    var recipeId = String(storeddata.get(RECIPE_KEY));
+    var batches = Number(storeddata.get(BATCH_COUNT_KEY));
+    var fuelUnits = Number(storeddata.get(FUEL_UNITS_KEY));
+    var status = String(storeddata.get(STATUS_KEY));
+
+    if (status == 'idle') {
+        var recipeText = recipeId == EMPTY_RECIPE
+            ? 'no recipe loaded'
+            : BATCH_PROCESSING_CONFIG.Recipes[recipeId].DisplayName + ' (' + batches + '/' + BATCH_PROCESSING_CONFIG.Recipes[recipeId].MaxBatches + ' batches)';
+        tellPlayer(player, '&e' + profile.DisplayName + ': ' + recipeText + ', ' + fuelUnits + '/' + profile.FuelCapacity + ' fuel units.');
+        return;
+    }
+
+    var secondsRemaining = Math.ceil(Number(storeddata.get(REMAINING_TICKS_KEY)) / 20);
+    tellPlayer(player, '&e' + profile.DisplayName + ' is ' + status + '. About ' + secondsRemaining + ' seconds remain.');
+}
+
+function batch_processing_add_fuel(npc, player, heldItem, profile, fuel) {
+    var storeddata = npc.getStoreddata();
+    var fuelUnits = Number(storeddata.get(FUEL_UNITS_KEY));
+    var freeCapacity = profile.FuelCapacity - fuelUnits;
+    var acceptedItems = Math.min(heldItem.getStackSize(), Math.floor(freeCapacity / fuel.Units));
+
+    if (acceptedItems <= 0) {
+        tellPlayer(player, '&eThe machine cannot hold more fuel of that type.');
+        return;
+    }
+
+    batch_processing_remove_held(player, heldItem, acceptedItems);
+    storeddata.put(FUEL_UNITS_KEY, fuelUnits + acceptedItems * fuel.Units);
+    tellPlayer(player, '&aAdded ' + acceptedItems * fuel.Units + ' fuel units.');
+}
+
+function batch_processing_remove_held(player, heldItem, amount) {
+    var remaining = heldItem.getStackSize() - amount;
+    if (remaining > 0) {
+        var remainder = heldItem.copy();
+        remainder.setStackSize(remaining);
+        player.setMainhandItem(remainder);
+    } else {
+        player.setMainhandItem(player.getWorld().createItem('minecraft:air', 0, 1));
+    }
+}
+
+function batch_processing_ignite(npc, player, heldItem, fireLighter) {
+    var storeddata = npc.getStoreddata();
+    var batches = Number(storeddata.get(BATCH_COUNT_KEY));
+
+    if (batches == 0) {
+        tellPlayer(player, '&eLoad at least one full batch before lighting the kiln.');
+        return;
+    }
+
+    var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
+    var requiredFuel = recipe.FuelUnits * batches;
+    var fuelUnits = Number(storeddata.get(FUEL_UNITS_KEY));
+
+    if (fuelUnits < requiredFuel) {
+        tellPlayer(player, '&cThis firing needs ' + requiredFuel + ' fuel units, but the kiln has ' + fuelUnits + '.');
+        return;
+    }
+
+    storeddata.put(FUEL_UNITS_KEY, fuelUnits - requiredFuel);
+    storeddata.put(STATUS_KEY, 'firing');
+    storeddata.put(REMAINING_TICKS_KEY, recipe.FiringTicks);
+
+    var damage = heldItem.getItemDamage() + fireLighter.DamagePerUse;
+    if (damage >= fireLighter.MaxDamage) {
+        player.setMainhandItem(player.getWorld().createItem('minecraft:air', 0, 1));
+    } else {
+        var fireLighterCopy = heldItem.copy();
+        fireLighterCopy.setItemDamage(damage);
+        player.setMainhandItem(fireLighterCopy);
+    }
+
+    if (!npc.getTimers().has(BATCH_TIMER_ID)) {
+        npc.getTimers().start(BATCH_TIMER_ID, BATCH_TIMER_TICKS, true);
+    }
+
+    batch_processing_update_skin(npc);
+    tellPlayer(player, '&6The kiln is firing ' + batches + ' batch(es) of ' + recipe.DisplayName + '.');
+}
+
+function batch_processing_collect(npc, player) {
+    var storeddata = npc.getStoreddata();
+    var outputCount = Number(storeddata.get(OUTPUT_COUNT_KEY));
+    var amount = Math.min(64, outputCount);
+    var output = npc.getWorld().createItem(
+        String(storeddata.get(OUTPUT_ITEM_KEY)),
+        Number(storeddata.get(OUTPUT_DAMAGE_KEY)),
+        amount
+    );
+
+    player.giveItem(output);
+    outputCount -= amount;
+    storeddata.put(OUTPUT_COUNT_KEY, outputCount);
+
+    if (outputCount <= 0) {
+        storeddata.put(RECIPE_KEY, EMPTY_RECIPE);
+        storeddata.put(BATCH_COUNT_KEY, 0);
+        storeddata.put(STATUS_KEY, 'idle');
+        storeddata.put(OUTPUT_ITEM_KEY, '');
+        storeddata.put(OUTPUT_DAMAGE_KEY, 0);
+    } else {
+        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
+        storeddata.put(BATCH_COUNT_KEY, Math.ceil(outputCount / recipe.Output.Count));
+    }
+
+    batch_processing_update_skin(npc);
+    tellPlayer(player, '&aCollected ' + amount + ' finished item(s).');
 }

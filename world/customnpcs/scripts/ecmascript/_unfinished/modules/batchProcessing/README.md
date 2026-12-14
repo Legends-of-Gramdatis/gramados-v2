@@ -1,23 +1,25 @@
 # Batch Processing Module
 
-This is the unfinished foundation for the reusable, GUI-less batch-processing system from [issue #175](https://github.com/Legends-of-Gramdatis/gramados-v2/issues/175). The first intended machine is a kiln; future uses may include other processing machines.
+This unfinished module provides a reusable, GUI-less batch machine for CustomNPCs. Its first profile is a terracotta kiln. A machine stores only its selected profile and runtime state; profiles and recipe definitions stay shared in `config.json`.
 
 ## Configuration
 
-- `Recipes` is the shared recipe catalog. Each recipe has its own ID and will define its input, fuel cost, processing durations, outputs, and optional rejects.
-- `MachineProfiles` defines machine settings and an `AllowedRecipes` list of recipe IDs. A profile can expose one recipe or several.
-- `DefaultMachineProfile` is assigned to an NPC the first time its script initializes.
-- The NPC stores the selected profile ID in its internal stored data under `batch_processing_machine_profile`. The profile definition remains in `config.json`, so multiple NPCs can use the same profile.
+- `MachineProfiles` defines each machine profile and its ordered `AllowedRecipes`.
+- Each entry in `Recipes` describes **one batch**: input item and count, output item and count, fuel units, maximum batches, firing time, and cooling time.
+- The first accepted input batch selects the recipe. A machine cannot mix recipe batches. Each interaction accepts exactly one complete batch and leaves the rest of the held stack with the player.
+- `FuelItems` maps item and damage values to fuel units. One coal or charcoal is 1 unit; a coal block is 10 units. The kiln holds up to 10 units.
+- `FireLighters` lists ignition items and their durability cost.
+- The kiln processes its full load in 2 minutes of firing and 30 seconds of cooling. It requires fuel for every loaded batch before ignition; those units are consumed when firing starts.
+- The repeating timer checks every 100 ticks (about 5 seconds at normal server TPS). Processing pauses while the NPC is unloaded and resumes from stored remaining ticks when it loads again.
+- Skin URLs follow `SkinBaseUrl + <recipe> + "_" + <batch_count> + "_" + <status> + ".png"`. An empty machine uses `empty_0_idle`; active statuses are `idle`, `firing`, `cooling`, and `ready`.
 
-The terracotta kiln profile currently references brick, hardened-clay, and tile recipes. Recipe contents, capacity, fuel values, durations, outputs, and visual states are placeholders; no production behavior is implemented yet.
+The starter kiln includes vanilla brick and hardened-clay recipes. Add further recipes by adding a complete one-batch definition and referencing its ID from a profile. No default profile is assigned: staff configure an NPC using the Seagull ID card in the offhand and the supplied profile item in the main hand. A barrier clears the profile without clearing machine contents; profile changes are refused while the machine has batches or output.
 
-## Current state
+## NPC behavior
 
-The NPC script loads the configuration, assigns the default profile if the NPC has none, and displays a placeholder interaction message. It does not yet load items, consume fuel, start batches, persist active batch state, or produce outputs.
-
-## Files
-
-- `config.json` contains the shared recipe catalog and machine profiles.
-- `batch_processing_npc.js` contains the initial CustomNPCs interaction script.
-
-Developed for the Gramados Minecraft RP server. Special thanks to the server community for their feedback and support.
+- No profile: initialization does nothing; player interaction asks staff to configure the machine.
+- Empty hand: show current status, or collect up to one stack of finished output when ready.
+- Fuel item: add as many whole items as fit the configured unit capacity.
+- Recipe input: accept one complete batch while idle, respecting the recipe limit and the no-mixing rule.
+- Firelighter: start only when the machine has batches and enough fuel for all of them.
+- Firing/cooling: advance on the timer while loaded and update the skin on state changes.
