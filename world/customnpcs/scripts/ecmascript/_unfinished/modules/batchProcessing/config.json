@@ -82,9 +82,9 @@
                 "hardened_clay"
             ],
             "Effects": {
-                "FrontOffset": 0.65,
-            "FlameFrontOffset": 1.65,
-            "FlameRadius": 1.25,
+                "ParticleOffsetX": 0,
+            "ParticleOffsetZ": 0,
+            "FlameSpread": 1.25,
                 "OpeningHeight": 1.05,
                 "VentHeight": 1.75,
                 "ParticleIntervalTicks": 20,
