@@ -428,7 +428,10 @@ function batch_processing_particles(npc, profile, effect) {
         world.spawnParticle(effects.FlameParticle, x, openingY, z, 0.1, 0.08, 0.1, 0.03, 12);
         world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.05, 0.05, 0.05, 0.02, 5);
     } else if (effect == 'firing') {
-        world.spawnParticle(effects.FlameParticle, x, openingY, z, 0.05, 0.04, 0.05, 0.01, 2);
+        var sideOffset = (Math.random() * 2 - 1) * effects.FlameRadius;
+        var flameX = npc.getX() - Math.sin(angle) * effects.FlameFrontOffset + Math.cos(angle) * sideOffset;
+        var flameZ = npc.getZ() + Math.cos(angle) * effects.FlameFrontOffset + Math.sin(angle) * sideOffset;
+        world.spawnParticle(effects.FlameParticle, flameX, openingY, flameZ, 0.15, 0.12, 0.15, 0.01, 6);
         world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.03, 0.05, 0.03, 0.01, 2);
     } else if (effect == 'cooling' || effect == 'ready') {
         world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.03, 0.05, 0.03, 0.01, effect == 'ready' ? 4 : 1);

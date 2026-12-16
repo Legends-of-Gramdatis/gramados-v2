@@ -31,4 +31,4 @@ Each machine profile defines its `Effects`. Sound IDs, volume and pitch are set 
 
 The particle timer runs during firing and cooling and stops when the machine is ready. It emits flames at the opening and smoke at the vent while firing. Cooling smoke is intermittent. Particle calls are skipped when no players are within 24 blocks.
 
-`FrontOffset` is the distance from the NPC along its facing direction in blocks. `OpeningHeight` and `VentHeight` are measured from the NPC's feet. Adjust these values to match the skin and NPC size. Keep the kiln's facing direction fixed in its NPC settings for the effects to stay aligned with the build.
+`FlameFrontOffset` places firing flames in front of the NPC in blocks. `FlameRadius` sets how far they spread to either side. `FrontOffset` places the other effects along the NPC's facing direction in blocks. `OpeningHeight` and `VentHeight` are measured from the NPC's feet. Adjust these values to match the skin and NPC size. Keep the kiln's facing direction fixed in its NPC settings for the effects to stay aligned with the build.
