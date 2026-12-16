@@ -15,6 +15,7 @@ var OUTPUT_ITEM_KEY = 'batch_processing_output_item';
 var OUTPUT_DAMAGE_KEY = 'batch_processing_output_damage';
 
 var BATCH_TIMER_ID = 175;
+var EFFECTS_TIMER_ID = 176;
 var BATCH_TIMER_TICKS = BATCH_PROCESSING_CONFIG.TimerIntervalTicks;
 var ADMIN_CARD_ID = 'mts:ivv.idcard_seagull';
 var EMPTY_RECIPE = 'empty';
@@ -34,8 +35,15 @@ function init(event) {
         if (!npc.getTimers().has(BATCH_TIMER_ID)) {
             npc.getTimers().start(BATCH_TIMER_ID, BATCH_TIMER_TICKS, true);
         }
-    } else if (npc.getTimers().has(BATCH_TIMER_ID)) {
-        npc.getTimers().stop(BATCH_TIMER_ID);
+        var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
+        batch_processing_start_effects(npc, profile);
+    } else {
+        if (npc.getTimers().has(BATCH_TIMER_ID)) {
+            npc.getTimers().stop(BATCH_TIMER_ID);
+        }
+        if (npc.getTimers().has(EFFECTS_TIMER_ID)) {
+            npc.getTimers().stop(EFFECTS_TIMER_ID);
+        }
     }
 }
 
@@ -61,7 +69,7 @@ function interact(event) {
 
     if (!heldItem || heldItem.isEmpty()) {
         if (status == 'ready') {
-            batch_processing_collect(npc, player);
+            batch_processing_collect(npc, player, profile);
         } else {
             batch_processing_show_status(player, profile, storeddata);
         }
@@ -120,6 +128,7 @@ function interact(event) {
         storeddata.put(RECIPE_KEY, inputRecipeId);
         storeddata.put(BATCH_COUNT_KEY, batches + 1);
         batch_processing_update_skin(npc);
+        batch_processing_play_sound(npc, profile, 'Input');
         tellPlayer(player, '&aLoaded one ' + recipe.DisplayName + ' batch. ' + (batches + 1) + '/' + recipe.MaxBatches + ' batches loaded.');
         return;
     }
@@ -127,7 +136,7 @@ function interact(event) {
     for (var i = 0; i < BATCH_PROCESSING_CONFIG.FireLighters.length; i++) {
         var fireLighter = BATCH_PROCESSING_CONFIG.FireLighters[i];
         if (fireLighter.Item == itemName) {
-            batch_processing_ignite(npc, player, heldItem, fireLighter);
+            batch_processing_ignite(npc, player, heldItem, fireLighter, profile);
             return;
         }
     }
@@ -136,6 +145,23 @@ function interact(event) {
 }
 
 function timer(event) {
+    if (event.id == EFFECTS_TIMER_ID) {
+        var npc = event.npc;
+        var storeddata = npc.getStoreddata();
+        var status = String(storeddata.get(STATUS_KEY));
+
+        if (status != 'firing' && status != 'cooling') {
+            npc.getTimers().stop(EFFECTS_TIMER_ID);
+            return;
+        }
+
+        var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
+        if (status == 'firing' || Math.random() < 0.5) {
+            batch_processing_particles(npc, profile, status);
+        }
+        return;
+    }
+
     if (event.id != BATCH_TIMER_ID) {
         return;
     }
@@ -144,12 +170,14 @@ function timer(event) {
     var storeddata = npc.getStoreddata();
     var status = String(storeddata.get(STATUS_KEY));
     var remainingTicks = Number(storeddata.get(REMAINING_TICKS_KEY)) - BATCH_TIMER_TICKS;
+    var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
 
     if (status == 'firing' && remainingTicks <= 0) {
         var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
         storeddata.put(STATUS_KEY, 'cooling');
         storeddata.put(REMAINING_TICKS_KEY, recipe.CoolingTicks);
         batch_processing_update_skin(npc);
+        batch_processing_play_sound(npc, profile, 'Cooling');
         return;
     }
 
@@ -162,11 +190,17 @@ function timer(event) {
         storeddata.put(STATUS_KEY, 'ready');
         storeddata.put(REMAINING_TICKS_KEY, 0);
         npc.getTimers().stop(BATCH_TIMER_ID);
+        npc.getTimers().stop(EFFECTS_TIMER_ID);
         batch_processing_update_skin(npc);
+        batch_processing_play_sound(npc, profile, 'Ready');
+        batch_processing_particles(npc, profile, 'ready');
         return;
     }
 
     storeddata.put(REMAINING_TICKS_KEY, remainingTicks);
+    if (status == 'firing' && Math.random() < 0.5) {
+        batch_processing_play_sound(npc, profile, 'Firing');
+    }
 }
 
 function batch_processing_admin_interaction(npc, player, heldItem) {
@@ -277,6 +311,7 @@ function batch_processing_add_fuel(npc, player, heldItem, profile, fuel) {
 
     batch_processing_remove_held(player, heldItem, acceptedItems);
     storeddata.put(FUEL_UNITS_KEY, fuelUnits + acceptedItems * fuel.Units);
+    batch_processing_play_sound(npc, profile, 'Fuel');
     tellPlayer(player, '&aAdded ' + acceptedItems * fuel.Units + ' fuel units.');
 }
 
@@ -291,11 +326,12 @@ function batch_processing_remove_held(player, heldItem, amount) {
     }
 }
 
-function batch_processing_ignite(npc, player, heldItem, fireLighter) {
+function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
     var storeddata = npc.getStoreddata();
     var batches = Number(storeddata.get(BATCH_COUNT_KEY));
 
     if (batches == 0) {
+        batch_processing_play_sound(npc, profile, 'Reject');
         tellPlayer(player, '&eLoad at least one full batch before lighting the kiln.');
         return;
     }
@@ -305,6 +341,7 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter) {
     var fuelUnits = Number(storeddata.get(FUEL_UNITS_KEY));
 
     if (fuelUnits < requiredFuel) {
+        batch_processing_play_sound(npc, profile, 'Reject');
         tellPlayer(player, '&cThis firing needs ' + requiredFuel + ' fuel units, but the kiln has ' + fuelUnits + '.');
         return;
     }
@@ -327,10 +364,13 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter) {
     }
 
     batch_processing_update_skin(npc);
+    batch_processing_start_effects(npc, profile);
+    batch_processing_play_sound(npc, profile, 'Ignite');
+    batch_processing_particles(npc, profile, 'ignite');
     tellPlayer(player, '&6The kiln is firing ' + batches + ' batch(es) of ' + recipe.DisplayName + '.');
 }
 
-function batch_processing_collect(npc, player) {
+function batch_processing_collect(npc, player, profile) {
     var storeddata = npc.getStoreddata();
     var outputCount = Number(storeddata.get(OUTPUT_COUNT_KEY));
     var amount = Math.min(64, outputCount);
@@ -356,5 +396,41 @@ function batch_processing_collect(npc, player) {
     }
 
     batch_processing_update_skin(npc);
+    batch_processing_play_sound(npc, profile, 'Collect');
     tellPlayer(player, '&aCollected ' + amount + ' finished item(s).');
+}
+
+function batch_processing_start_effects(npc, profile) {
+    if (!npc.getTimers().has(EFFECTS_TIMER_ID)) {
+        npc.getTimers().start(EFFECTS_TIMER_ID, profile.Effects.ParticleIntervalTicks, true);
+    }
+}
+
+function batch_processing_play_sound(npc, profile, soundName) {
+    var sound = profile.Effects.Sounds[soundName];
+    npc.getWorld().playSoundAt(npc.getPos(), sound.Id, sound.Volume, sound.Pitch);
+}
+
+function batch_processing_particles(npc, profile, effect) {
+    var world = npc.getWorld();
+    if (world.getNearbyEntities(npc.getPos(), 24, 1).length == 0) {
+        return;
+    }
+
+    var effects = profile.Effects;
+    var angle = npc.getRotation() * Math.PI / 180;
+    var x = npc.getX() - Math.sin(angle) * effects.FrontOffset;
+    var z = npc.getZ() + Math.cos(angle) * effects.FrontOffset;
+    var openingY = npc.getY() + effects.OpeningHeight;
+    var ventY = npc.getY() + effects.VentHeight;
+
+    if (effect == 'ignite') {
+        world.spawnParticle(effects.FlameParticle, x, openingY, z, 0.1, 0.08, 0.1, 0.03, 12);
+        world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.05, 0.05, 0.05, 0.02, 5);
+    } else if (effect == 'firing') {
+        world.spawnParticle(effects.FlameParticle, x, openingY, z, 0.05, 0.04, 0.05, 0.01, 2);
+        world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.03, 0.05, 0.03, 0.01, 2);
+    } else if (effect == 'cooling' || effect == 'ready') {
+        world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.03, 0.05, 0.03, 0.01, effect == 'ready' ? 4 : 1);
+    }
 }

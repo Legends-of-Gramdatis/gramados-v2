@@ -80,7 +80,57 @@
             "AllowedRecipes": [
                 "terracotta_bricks",
                 "hardened_clay"
-            ]
+            ],
+            "Effects": {
+                "FrontOffset": 0.65,
+                "OpeningHeight": 1.05,
+                "VentHeight": 1.75,
+                "ParticleIntervalTicks": 20,
+                "FlameParticle": "flame",
+                "SmokeParticle": "smoke",
+                "Sounds": {
+                    "Input": {
+                        "Id": "minecraft:block.gravel.place",
+                        "Volume": 0.6,
+                        "Pitch": 0.9
+                    },
+                    "Fuel": {
+                        "Id": "minecraft:block.stone.place",
+                        "Volume": 0.6,
+                        "Pitch": 0.8
+                    },
+                    "Ignite": {
+                        "Id": "minecraft:item.flintandsteel.use",
+                        "Volume": 0.9,
+                        "Pitch": 1
+                    },
+                    "Firing": {
+                        "Id": "minecraft:block.furnace.fire_crackle",
+                        "Volume": 0.6,
+                        "Pitch": 0.9
+                    },
+                    "Cooling": {
+                        "Id": "minecraft:block.fire.extinguish",
+                        "Volume": 0.5,
+                        "Pitch": 1
+                    },
+                    "Ready": {
+                        "Id": "minecraft:block.note.pling",
+                        "Volume": 0.6,
+                        "Pitch": 1.3
+                    },
+                    "Collect": {
+                        "Id": "minecraft:entity.item.pickup",
+                        "Volume": 0.6,
+                        "Pitch": 1
+                    },
+                    "Reject": {
+                        "Id": "minecraft:ui.button.click",
+                        "Volume": 0.4,
+                        "Pitch": 0.7
+                    }
+                }
+            }
         }
     }
 }

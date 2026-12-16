@@ -23,3 +23,12 @@ The starter kiln includes vanilla brick and hardened-clay recipes. Add further r
 - Recipe input: accept one complete batch while idle, respecting the recipe limit and the no-mixing rule.
 - Firelighter: start only when the machine has batches and enough fuel for all of them.
 - Firing/cooling: advance on the timer while loaded and update the skin on state changes.
+
+
+## Sound and particles
+
+Each machine profile defines its `Effects`. Sound IDs, volume and pitch are set per event in `Sounds`. The firing sound plays occasionally on the processing timer. Input, fuel, ignition, failed ignition, cooling, completion and collection have their own sounds.
+
+The particle timer runs during firing and cooling and stops when the machine is ready. It emits flames at the opening and smoke at the vent while firing. Cooling smoke is intermittent. Particle calls are skipped when no players are within 24 blocks.
+
+`FrontOffset` is the distance from the NPC along its facing direction in blocks. `OpeningHeight` and `VentHeight` are measured from the NPC's feet. Adjust these values to match the skin and NPC size. Keep the kiln's facing direction fixed in its NPC settings for the effects to stay aligned with the build.
