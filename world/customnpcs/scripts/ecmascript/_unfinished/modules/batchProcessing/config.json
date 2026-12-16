@@ -1,5 +1,5 @@
 {
-    "SkinBaseUrl": "https://legends-of-gramdatis.com/gramados_skins/batch_processing/gramados_",
+    "SkinBaseUrl": "https://legends-of-gramdatis.com/gramados_skins/batch_processing/kiln/gramados_",
     "TimerIntervalTicks": 100,
     "FuelItems": [
         {
@@ -21,6 +21,11 @@
     "FireLighters": [
         {
             "Item": "minecraft:flint_and_steel",
+            "DamagePerUse": 1,
+            "MaxDamage": 64
+        },
+        {
+            "Item": "variedcommodities:lighter",
             "DamagePerUse": 1,
             "MaxDamage": 64
         }
