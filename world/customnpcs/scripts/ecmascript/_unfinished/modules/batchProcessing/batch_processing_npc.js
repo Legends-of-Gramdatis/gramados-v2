@@ -273,7 +273,8 @@ function batch_processing_update_skin(npc) {
     var recipeId = String(storeddata.get(RECIPE_KEY));
     var batches = Number(storeddata.get(BATCH_COUNT_KEY));
     var status = String(storeddata.get(STATUS_KEY));
-    var skinUrl = BATCH_PROCESSING_CONFIG.SkinBaseUrl + recipeId + '_' + batches + '_' + status + '.png';
+    var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
+    var skinUrl = profile.SkinBaseUrl + recipeId + '_' + batches + '_' + status + '.png';
 
     if (npc.getDisplay().getSkinUrl() != skinUrl) {
         npc.getDisplay().setSkinUrl(skinUrl);

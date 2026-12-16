@@ -4,7 +4,7 @@ This unfinished module provides a reusable, GUI-less batch machine for CustomNPC
 
 ## Configuration
 
-- `MachineProfiles` defines each machine profile and its ordered `AllowedRecipes`.
+- `MachineProfiles` defines each machine profile, its `SkinBaseUrl`, and its ordered `AllowedRecipes`.
 - Each entry in `Recipes` describes **one batch**: input item and count, output item and count, fuel units, maximum batches, firing time, and cooling time.
 - The first accepted input batch selects the recipe. A machine cannot mix recipe batches. Each interaction accepts exactly one complete batch and leaves the rest of the held stack with the player.
 - `FuelItems` maps item and damage values to fuel units. One coal or charcoal is 1 unit; a coal block is 10 units. The kiln holds up to 10 units.

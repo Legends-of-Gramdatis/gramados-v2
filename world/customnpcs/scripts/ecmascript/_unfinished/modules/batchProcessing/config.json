@@ -1,5 +1,4 @@
 {
-    "SkinBaseUrl": "https://legends-of-gramdatis.com/gramados_skins/batch_processing/kiln/gramados_",
     "TimerIntervalTicks": 100,
     "FuelItems": [
         {
@@ -75,6 +74,7 @@
     },
     "MachineProfiles": {
         "terracotta_kiln": {
+            "SkinBaseUrl": "https://legends-of-gramdatis.com/gramados_skins/batch_processing/kiln/gramados_",
             "DisplayName": "Terracotta Kiln",
             "FuelCapacity": 10,
             "AllowedRecipes": [
