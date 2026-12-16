@@ -418,22 +418,19 @@ function batch_processing_particles(npc, profile, effect) {
     }
 
     var effects = profile.Effects;
-    var angle = npc.getRotation() * Math.PI / 180;
-    var x = npc.getX() - Math.sin(angle) * effects.FrontOffset;
-    var z = npc.getZ() + Math.cos(angle) * effects.FrontOffset;
-    var openingY = npc.getY() + effects.OpeningHeight;
-    var ventY = npc.getY() + effects.VentHeight;
+    var x = npc.getX() + effects.ParticleOffsetX;
+    var z = npc.getZ() + effects.ParticleOffsetZ;
+    var opening = x + ' ' + (npc.getY() + effects.OpeningHeight) + ' ' + z;
+    var vent = x + ' ' + (npc.getY() + effects.VentHeight) + ' ' + z;
 
     if (effect == 'ignite') {
-        world.spawnParticle(effects.FlameParticle, x, openingY, z, 0.1, 0.08, 0.1, 0.03, 12);
-        world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.05, 0.05, 0.05, 0.02, 5);
+        npc.executeCommand('/particle ' + effects.FlameParticle + ' ' + opening + ' 0.1 0.08 0.1 0.03 12 normal @a[r=24]');
+        npc.executeCommand('/particle ' + effects.SmokeParticle + ' ' + vent + ' 0.05 0.05 0.05 0.02 5 normal @a[r=24]');
     } else if (effect == 'firing') {
-        var sideOffset = (Math.random() * 2 - 1) * effects.FlameRadius;
-        var flameX = npc.getX() - Math.sin(angle) * effects.FlameFrontOffset + Math.cos(angle) * sideOffset;
-        var flameZ = npc.getZ() + Math.cos(angle) * effects.FlameFrontOffset + Math.sin(angle) * sideOffset;
-        world.spawnParticle(effects.FlameParticle, flameX, openingY, flameZ, 0.15, 0.12, 0.15, 0.01, 6);
-        world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.03, 0.05, 0.03, 0.01, 2);
+        npc.executeCommand('/particle ' + effects.FlameParticle + ' ' + opening + ' ' + effects.FlameSpread + ' 0.3 ' + effects.FlameSpread + ' 0.01 12 normal @a[r=24]');
+        npc.executeCommand('/particle ' + effects.SmokeParticle + ' ' + vent + ' 0.03 0.05 0.03 0.01 2 normal @a[r=24]');
     } else if (effect == 'cooling' || effect == 'ready') {
-        world.spawnParticle(effects.SmokeParticle, x, ventY, z, 0.03, 0.05, 0.03, 0.01, effect == 'ready' ? 4 : 1);
+        var count = effect == 'ready' ? 4 : 1;
+        npc.executeCommand('/particle ' + effects.SmokeParticle + ' ' + vent + ' 0.03 0.05 0.03 0.01 ' + count + ' normal @a[r=24]');
     }
 }
