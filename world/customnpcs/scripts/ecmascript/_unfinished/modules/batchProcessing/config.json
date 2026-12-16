@@ -83,8 +83,8 @@
             ],
             "Effects": {
                 "ParticleOffsetX": 0,
-            "ParticleOffsetZ": 0,
-            "FlameSpread": 1.25,
+                "ParticleOffsetZ": 0,
+                "FlameSpread": 1.25,
                 "OpeningHeight": 1.05,
                 "VentHeight": 1.75,
                 "ParticleIntervalTicks": 20,
