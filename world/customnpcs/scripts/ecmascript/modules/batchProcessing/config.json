@@ -1,0 +1,160 @@
+{
+    "TimerIntervalTicks": 100,
+    "FuelItems": [
+        {
+            "Item": "minecraft:coal",
+            "Damage": 0,
+            "Units": 1
+        },
+        {
+            "Item": "minecraft:charcoal",
+            "Damage": 0,
+            "Units": 1
+        },
+        {
+            "Item": "minecraft:coal_block",
+            "Damage": 0,
+            "Units": 10
+        }
+    ],
+    "FireLighters": [
+        {
+            "Item": "minecraft:flint_and_steel",
+            "DamagePerUse": 1,
+            "MaxDamage": 64
+        },
+        {
+            "Item": "variedcommodities:lighter",
+            "DamagePerUse": 1,
+            "MaxDamage": 64
+        }
+    ],
+    "AdminItems": {
+        "machine_profile": {
+            "Item": "variedcommodities:ingot_bronze",
+            "Name": "&bSwitch Machine Profile",
+            "Description": "&8Cycles through this machine's available profiles."
+        },
+        "machine_region": {
+            "Item": "minecraft:compass",
+            "Name": "&bLink Machine Region",
+            "Description": "&8Links the machine to its highest-priority region."
+        },
+        "machine_advance": {
+            "Item": "minecraft:blaze_rod",
+            "Name": "&bAdvance Machine Stage",
+            "Description": "&8Completes the current firing or cooling stage."
+        }
+    },
+    "Recipes": {
+        "terracotta_bricks": {
+            "DisplayName": "Bricks",
+            "Input": {
+                "Item": "minecraft:clay_ball",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FuelUnits": 2,
+            "MaxBatches": 4,
+            "FiringTicks": 2400,
+            "CoolingTicks": 600,
+            "Output": {
+                "Item": "minecraft:brick",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FailRate": 0,
+            "FailedOutput": {
+                "Item": "minecraft:brick",
+                "Damage": 0,
+                "Count": 16
+            }
+        },
+        "hardened_clay": {
+            "DisplayName": "Hardened Clay",
+            "Input": {
+                "Item": "minecraft:clay",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FuelUnits": 2,
+            "MaxBatches": 4,
+            "FiringTicks": 2400,
+            "CoolingTicks": 600,
+            "Output": {
+                "Item": "minecraft:hardened_clay",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FailRate": 0,
+            "FailedOutput": {
+                "Item": "minecraft:hardened_clay",
+                "Damage": 0,
+                "Count": 16
+            }
+        }
+    },
+    "MachineProfiles": {
+        "terracotta_kiln": {
+            "SkinBaseUrl": "https://legends-of-gramdatis.com/gramados_skins/batch_processing/kiln/gramados_",
+            "DisplayName": "Terracotta Kiln",
+            "FuelCapacity": 10,
+            "AllowedRecipes": [
+                "terracotta_bricks",
+                "hardened_clay"
+            ],
+            "Effects": {
+                "ParticleOffsetX": 0,
+                "ParticleOffsetZ": 0,
+                "FlameSpread": 1.25,
+                "OpeningHeight": 1.05,
+                "VentHeight": 1.75,
+                "ParticleIntervalTicks": 20,
+                "FlameParticle": "flame",
+                "SmokeParticle": "smoke",
+                "Sounds": {
+                    "Input": {
+                        "Id": "minecraft:block.gravel.place",
+                        "Volume": 0.6,
+                        "Pitch": 0.9
+                    },
+                    "Fuel": {
+                        "Id": "minecraft:block.stone.place",
+                        "Volume": 0.6,
+                        "Pitch": 0.8
+                    },
+                    "Ignite": {
+                        "Id": "minecraft:item.flintandsteel.use",
+                        "Volume": 0.9,
+                        "Pitch": 1
+                    },
+                    "Firing": {
+                        "Id": "minecraft:block.furnace.fire_crackle",
+                        "Volume": 0.6,
+                        "Pitch": 0.9
+                    },
+                    "Cooling": {
+                        "Id": "minecraft:block.fire.extinguish",
+                        "Volume": 0.5,
+                        "Pitch": 1
+                    },
+                    "Ready": {
+                        "Id": "minecraft:block.note.pling",
+                        "Volume": 0.6,
+                        "Pitch": 1.3
+                    },
+                    "Collect": {
+                        "Id": "minecraft:entity.item.pickup",
+                        "Volume": 0.6,
+                        "Pitch": 1
+                    },
+                    "Reject": {
+                        "Id": "minecraft:ui.button.click",
+                        "Volume": 0.4,
+                        "Pitch": 0.7
+                    }
+                }
+            }
+        }
+    }
+}
