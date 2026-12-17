@@ -1,6 +1,6 @@
 # Batch Processing Module
 
-This unfinished module provides a reusable, GUI-less batch machine for CustomNPCs. Its first profile is a terracotta kiln. A machine stores only its selected profile and runtime state; profiles and recipe definitions stay shared in `config.json`.
+This module provides a reusable, GUI-less batch machine for CustomNPCs. Its first profile is a terracotta kiln. A machine stores only its selected profile and runtime state; profiles and recipe definitions stay shared in `config.json`.
 
 ## Configuration
 

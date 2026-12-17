@@ -3,7 +3,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
 
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
 
-var BATCH_PROCESSING_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/_unfinished/modules/batchProcessing/config.json';
+var BATCH_PROCESSING_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/modules/batchProcessing/config.json';
 var BATCH_PROCESSING_CONFIG = loadJson(BATCH_PROCESSING_CONFIG_PATH);
 
 var REGION_KEY = 'batch_processing_region';
