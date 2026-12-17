@@ -34,6 +34,16 @@
             "Item": "variedcommodities:ingot_bronze",
             "Name": "&bSwitch Machine Profile",
             "Description": "&8Cycles through this machine's available profiles."
+        },
+        "machine_region": {
+            "Item": "minecraft:compass",
+            "Name": "&bLink Machine Region",
+            "Description": "&8Links the machine to its highest-priority region."
+        },
+        "machine_advance": {
+            "Item": "minecraft:blaze_rod",
+            "Name": "&bAdvance Machine Stage",
+            "Description": "&8Completes the current firing or cooling stage."
         }
     },
     "Recipes": {
@@ -52,6 +62,12 @@
                 "Item": "minecraft:brick",
                 "Damage": 0,
                 "Count": 16
+            },
+            "FailRate": 0,
+            "FailedOutput": {
+                "Item": "minecraft:brick",
+                "Damage": 0,
+                "Count": 16
             }
         },
         "hardened_clay": {
@@ -66,6 +82,12 @@
             "FiringTicks": 2400,
             "CoolingTicks": 600,
             "Output": {
+                "Item": "minecraft:hardened_clay",
+                "Damage": 0,
+                "Count": 16
+            },
+            "FailRate": 0,
+            "FailedOutput": {
                 "Item": "minecraft:hardened_clay",
                 "Damage": 0,
                 "Count": 16
