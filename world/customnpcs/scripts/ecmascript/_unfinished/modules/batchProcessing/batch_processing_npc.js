@@ -14,9 +14,6 @@ var BATCH_COUNT_KEY = 'batch_processing_batch_count';
 var FUEL_UNITS_KEY = 'batch_processing_fuel_units';
 var STATUS_KEY = 'batch_processing_status';
 var REMAINING_TICKS_KEY = 'batch_processing_remaining_ticks';
-var OUTPUT_COUNT_KEY = 'batch_processing_output_count';
-var OUTPUT_ITEM_KEY = 'batch_processing_output_item';
-var OUTPUT_DAMAGE_KEY = 'batch_processing_output_damage';
 
 var BATCH_TIMER_ID = 175;
 var EFFECTS_TIMER_ID = 176;
@@ -213,15 +210,12 @@ function batch_processing_advance(npc, profile) {
     } else if (status == 'cooling') {
         var outputs = [];
         var batches = Number(storeddata.get(BATCH_COUNT_KEY));
-        var outputCount = 0;
         for (var i = 0; i < batches; i++) {
             var result = Math.random() * 100 < recipe.FailRate.valueOf() ? recipe.FailedOutput : recipe.Output;
             outputs.push({ Item: result.Item, Damage: result.Damage, Count: result.Count });
-            outputCount += result.Count;
         }
 
         storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
-        storeddata.put(OUTPUT_COUNT_KEY, outputCount);
         storeddata.put(STATUS_KEY, 'ready');
         storeddata.put(REMAINING_TICKS_KEY, 0);
         npc.getTimers().stop(BATCH_TIMER_ID);
@@ -279,8 +273,7 @@ function batch_processing_admin_interaction(npc, player, heldItem) {
     if (heldItem.getName() == 'minecraft:barrier') {
         if (storeddata.has(PROFILE_KEY)
             && (String(storeddata.get(STATUS_KEY)) != 'idle'
-            || Number(storeddata.get(BATCH_COUNT_KEY)) > 0
-            || Number(storeddata.get(OUTPUT_COUNT_KEY)) > 0)) {
+            || Number(storeddata.get(BATCH_COUNT_KEY)) > 0)) {
             tellPlayer(player, '&cEmpty the machine before clearing its profile.');
             return;
         }
@@ -297,8 +290,7 @@ function batch_processing_admin_interaction(npc, player, heldItem) {
 
     if (storeddata.has(PROFILE_KEY)
         && (String(storeddata.get(STATUS_KEY)) != 'idle'
-        || Number(storeddata.get(BATCH_COUNT_KEY)) > 0
-        || Number(storeddata.get(OUTPUT_COUNT_KEY)) > 0)) {
+        || Number(storeddata.get(BATCH_COUNT_KEY)) > 0)) {
         tellPlayer(player, '&cEmpty the machine before changing its profile.');
         return;
     }
@@ -314,9 +306,6 @@ function batch_processing_admin_interaction(npc, player, heldItem) {
         storeddata.put(FUEL_UNITS_KEY, 0);
         storeddata.put(STATUS_KEY, 'idle');
         storeddata.put(REMAINING_TICKS_KEY, 0);
-        storeddata.put(OUTPUT_COUNT_KEY, 0);
-        storeddata.put(OUTPUT_ITEM_KEY, '');
-        storeddata.put(OUTPUT_DAMAGE_KEY, 0);
     }
 
     storeddata.put(PROFILE_KEY, nextProfile);
@@ -433,24 +422,7 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
 
 function batch_processing_collect(npc, player, profile) {
     var storeddata = npc.getStoreddata();
-    var outputs = [];
-
-    if (storeddata.has(OUTPUTS_KEY)) {
-        outputs = JSON.parse(String(storeddata.get(OUTPUTS_KEY)));
-    } else {
-        // Preserve output from machines that were already ready before this update.
-        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
-        var remaining = Number(storeddata.get(OUTPUT_COUNT_KEY));
-        while (remaining > 0) {
-            var count = Math.min(remaining, recipe.Output.Count);
-            outputs.push({
-                Item: String(storeddata.get(OUTPUT_ITEM_KEY)),
-                Damage: Number(storeddata.get(OUTPUT_DAMAGE_KEY)),
-                Count: count
-            });
-            remaining -= count;
-        }
-    }
+    var outputs = JSON.parse(String(storeddata.get(OUTPUTS_KEY)));
 
     var first = outputs[0];
     var output = npc.getWorld().createItem(first.Item, first.Damage, 1);
@@ -475,15 +447,12 @@ function batch_processing_collect(npc, player, profile) {
 
     output.setStackSize(amount);
     player.giveItem(output);
-    storeddata.put(OUTPUT_COUNT_KEY, Number(storeddata.get(OUTPUT_COUNT_KEY)) - amount);
 
     if (outputs.length == 0) {
         storeddata.remove(OUTPUTS_KEY);
         storeddata.put(RECIPE_KEY, EMPTY_RECIPE);
         storeddata.put(BATCH_COUNT_KEY, 0);
         storeddata.put(STATUS_KEY, 'idle');
-        storeddata.put(OUTPUT_ITEM_KEY, '');
-        storeddata.put(OUTPUT_DAMAGE_KEY, 0);
     } else {
         storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
         storeddata.put(BATCH_COUNT_KEY, outputs.length);
