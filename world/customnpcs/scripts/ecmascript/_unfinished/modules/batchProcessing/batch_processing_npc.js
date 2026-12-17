@@ -1,9 +1,13 @@
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
 
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
+
 var BATCH_PROCESSING_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/_unfinished/modules/batchProcessing/config.json';
 var BATCH_PROCESSING_CONFIG = loadJson(BATCH_PROCESSING_CONFIG_PATH);
 
+var REGION_KEY = 'batch_processing_region';
+var OUTPUTS_KEY = 'batch_processing_outputs';
 var PROFILE_KEY = 'batch_processing_machine_profile';
 var RECIPE_KEY = 'batch_processing_recipe';
 var BATCH_COUNT_KEY = 'batch_processing_batch_count';
@@ -61,6 +65,19 @@ function interact(event) {
 
     if (!storeddata.has(PROFILE_KEY)) {
         tellPlayer(player, '&cThis machine has not been configured. Please contact staff.');
+        return;
+    }
+
+    if (!storeddata.has(REGION_KEY)) {
+        tellPlayer(player, '&cThis machine has no linked region. Please contact staff.');
+        return;
+    }
+
+    var permissionId = 'regions.' + String(storeddata.get(REGION_KEY));
+    var permission = loadPermissionData(permissionId);
+    if (!permission || !permission.meta || !permission.meta._regionActive
+        || (!permission.meta._regionAllInteract && !playerHasPermission(player, permissionId))) {
+        tellPlayer(player, '&cYou do not have permission to use this machine.');
         return;
     }
 
@@ -172,28 +189,8 @@ function timer(event) {
     var remainingTicks = Number(storeddata.get(REMAINING_TICKS_KEY)) - BATCH_TIMER_TICKS;
     var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
 
-    if (status == 'firing' && remainingTicks <= 0) {
-        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
-        storeddata.put(STATUS_KEY, 'cooling');
-        storeddata.put(REMAINING_TICKS_KEY, recipe.CoolingTicks);
-        batch_processing_update_skin(npc);
-        batch_processing_play_sound(npc, profile, 'Cooling');
-        return;
-    }
-
-    if (status == 'cooling' && remainingTicks <= 0) {
-        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
-        var batches = Number(storeddata.get(BATCH_COUNT_KEY));
-        storeddata.put(OUTPUT_ITEM_KEY, recipe.Output.Item);
-        storeddata.put(OUTPUT_DAMAGE_KEY, recipe.Output.Damage);
-        storeddata.put(OUTPUT_COUNT_KEY, recipe.Output.Count * batches);
-        storeddata.put(STATUS_KEY, 'ready');
-        storeddata.put(REMAINING_TICKS_KEY, 0);
-        npc.getTimers().stop(BATCH_TIMER_ID);
-        npc.getTimers().stop(EFFECTS_TIMER_ID);
-        batch_processing_update_skin(npc);
-        batch_processing_play_sound(npc, profile, 'Ready');
-        batch_processing_particles(npc, profile, 'ready');
+    if ((status == 'firing' || status == 'cooling') && remainingTicks <= 0) {
+        batch_processing_advance(npc, profile);
         return;
     }
 
@@ -203,16 +200,79 @@ function timer(event) {
     }
 }
 
+function batch_processing_advance(npc, profile) {
+    var storeddata = npc.getStoreddata();
+    var status = String(storeddata.get(STATUS_KEY));
+    var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
+
+    if (status == 'firing') {
+        storeddata.put(STATUS_KEY, 'cooling');
+        storeddata.put(REMAINING_TICKS_KEY, recipe.CoolingTicks);
+        batch_processing_update_skin(npc);
+        batch_processing_play_sound(npc, profile, 'Cooling');
+    } else if (status == 'cooling') {
+        var outputs = [];
+        var batches = Number(storeddata.get(BATCH_COUNT_KEY));
+        var outputCount = 0;
+        for (var i = 0; i < batches; i++) {
+            var result = Math.random() * 100 < recipe.FailRate.valueOf() ? recipe.FailedOutput : recipe.Output;
+            outputs.push({ Item: result.Item, Damage: result.Damage, Count: result.Count });
+            outputCount += result.Count;
+        }
+
+        storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
+        storeddata.put(OUTPUT_COUNT_KEY, outputCount);
+        storeddata.put(STATUS_KEY, 'ready');
+        storeddata.put(REMAINING_TICKS_KEY, 0);
+        npc.getTimers().stop(BATCH_TIMER_ID);
+        npc.getTimers().stop(EFFECTS_TIMER_ID);
+        batch_processing_update_skin(npc);
+        batch_processing_play_sound(npc, profile, 'Ready');
+        batch_processing_particles(npc, profile, 'ready');
+    }
+}
+
 function batch_processing_admin_interaction(npc, player, heldItem) {
     var storeddata = npc.getStoreddata();
-    var configItem = BATCH_PROCESSING_CONFIG.AdminItems.machine_profile;
+    var adminItems = BATCH_PROCESSING_CONFIG.AdminItems;
+    var configItem = adminItems.machine_profile;
 
     if (!heldItem || heldItem.isEmpty()) {
-        var item = player.getWorld().createItem(configItem.Item, 0, 1);
-        item.setCustomName(ccs(configItem.Name));
-        item.setLore([ccs(configItem.Description)]);
-        player.giveItem(item);
-        tellPlayer(player, '&eUse this item on the machine to cycle its profile. Use a barrier to clear the profile.');
+        var keys = Object.keys(adminItems);
+        for (var i = 0; i < keys.length; i++) {
+            var tool = adminItems[keys[i]];
+            var item = player.getWorld().createItem(tool.Item, 0, 1);
+            item.setCustomName(ccs(tool.Name));
+            item.setLore([ccs(tool.Description)]);
+            player.giveItem(item);
+        }
+        tellPlayer(player, '&eGiven the machine configuration tools.');
+        return;
+    }
+
+    if (heldItem.getName() == adminItems.machine_region.Item) {
+        var region = getRegionAtEntity(npc);
+        if (!region) {
+            tellPlayer(player, '&cNo region found at this machine.');
+            return;
+        }
+
+        syncRegionPermission(region, loadRegionData(region));
+        storeddata.put(REGION_KEY, region);
+        tellPlayer(player, '&aMachine linked to region: &e' + region);
+        return;
+    }
+
+    if (heldItem.getName() == adminItems.machine_advance.Item) {
+        var status = String(storeddata.get(STATUS_KEY));
+        if (!storeddata.has(PROFILE_KEY) || (status != 'firing' && status != 'cooling')) {
+            tellPlayer(player, '&eThere is no active stage to advance.');
+            return;
+        }
+
+        var profile = BATCH_PROCESSING_CONFIG.MachineProfiles[String(storeddata.get(PROFILE_KEY))];
+        batch_processing_advance(npc, profile);
+        tellPlayer(player, '&aAdvanced the machine to its next stage.');
         return;
     }
 
@@ -373,27 +433,60 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
 
 function batch_processing_collect(npc, player, profile) {
     var storeddata = npc.getStoreddata();
-    var outputCount = Number(storeddata.get(OUTPUT_COUNT_KEY));
-    var amount = Math.min(64, outputCount);
-    var output = npc.getWorld().createItem(
-        String(storeddata.get(OUTPUT_ITEM_KEY)),
-        Number(storeddata.get(OUTPUT_DAMAGE_KEY)),
-        amount
-    );
+    var outputs = [];
 
+    if (storeddata.has(OUTPUTS_KEY)) {
+        outputs = JSON.parse(String(storeddata.get(OUTPUTS_KEY)));
+    } else {
+        // Preserve output from machines that were already ready before this update.
+        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
+        var remaining = Number(storeddata.get(OUTPUT_COUNT_KEY));
+        while (remaining > 0) {
+            var count = Math.min(remaining, recipe.Output.Count);
+            outputs.push({
+                Item: String(storeddata.get(OUTPUT_ITEM_KEY)),
+                Damage: Number(storeddata.get(OUTPUT_DAMAGE_KEY)),
+                Count: count
+            });
+            remaining -= count;
+        }
+    }
+
+    var first = outputs[0];
+    var output = npc.getWorld().createItem(first.Item, first.Damage, 1);
+    var stackSize = output.getMaxStackSize();
+    var amount = 0;
+    for (var i = 0; i < outputs.length && amount < stackSize;) {
+        var result = outputs[i];
+        if (result.Item != first.Item || result.Damage != first.Damage) {
+            i++;
+            continue;
+        }
+
+        var count = Math.min(stackSize - amount, result.Count);
+        amount += count;
+        result.Count -= count;
+        if (result.Count == 0) {
+            outputs.splice(i, 1);
+        } else {
+            i++;
+        }
+    }
+
+    output.setStackSize(amount);
     player.giveItem(output);
-    outputCount -= amount;
-    storeddata.put(OUTPUT_COUNT_KEY, outputCount);
+    storeddata.put(OUTPUT_COUNT_KEY, Number(storeddata.get(OUTPUT_COUNT_KEY)) - amount);
 
-    if (outputCount <= 0) {
+    if (outputs.length == 0) {
+        storeddata.remove(OUTPUTS_KEY);
         storeddata.put(RECIPE_KEY, EMPTY_RECIPE);
         storeddata.put(BATCH_COUNT_KEY, 0);
         storeddata.put(STATUS_KEY, 'idle');
         storeddata.put(OUTPUT_ITEM_KEY, '');
         storeddata.put(OUTPUT_DAMAGE_KEY, 0);
     } else {
-        var recipe = BATCH_PROCESSING_CONFIG.Recipes[String(storeddata.get(RECIPE_KEY))];
-        storeddata.put(BATCH_COUNT_KEY, Math.ceil(outputCount / recipe.Output.Count));
+        storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
+        storeddata.put(BATCH_COUNT_KEY, outputs.length);
     }
 
     batch_processing_update_skin(npc);
