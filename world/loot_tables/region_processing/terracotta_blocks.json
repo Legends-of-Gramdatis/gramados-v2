@@ -1,11 +1,11 @@
 {
     "pools": [
         {
-            "rolls": 1,
+            "rolls": 4,
             "entries": [
                 {
-                    "type": "item",
-                    "name": "minecraft:clay",
+                    "type": "loot_table",
+                    "path": "batch_processing/terracotta_bricks_input.json",
                     "weight": 1
                 }
             ]

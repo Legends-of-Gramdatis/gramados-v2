@@ -5,7 +5,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "path": "region_processing/unfired_brick.json",
+                    "path": "batch_processing/terracotta_bricks_input.json",
                     "weight": 1
                 }
             ]
