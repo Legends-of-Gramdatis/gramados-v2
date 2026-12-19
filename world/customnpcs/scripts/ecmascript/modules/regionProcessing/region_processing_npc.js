@@ -79,15 +79,43 @@ function interact(event) {
         return;
     }
 
-    var paths = [];
-    for (var i = 0; i < positions.length; i++) paths.push(recipe.OutputLootTable);
-    var pull = prepareLootTablePulls(paths, player);
-    if (!commitLootTablePull(pull)) throw new Error('Failed to commit region processing loot.');
-
     for (var i = 0; i < positions.length; i++) {
         var pos = positions[i];
+        var pull = prepareLootTablePull(recipe.OutputLootTable, player);
+        if (!commitLootTablePull(pull)) throw new Error('Failed to commit region processing loot.');
+
         world.setBlock(pos[0], pos[1], pos[2], 'minecraft:air', 0);
+        npc.executeCommand('/particle blockcrack ' + (pos[0] + 0.5) + ' ' + (pos[1] + 0.5) + ' ' + (pos[2] + 0.5)
+            + ' 0.3 0.3 0.3 0.1 12 normal @a ' + (recipe.Input.ParticleBlockId | (recipe.Input.Damage << 12)));
+
+        var grouped = {};
+        for (var j = 0; j < pull.loot.length; j++) {
+            var entry = pull.loot[j];
+            var count = entry.count;
+            entry.count = 1;
+            var key = JSON.stringify(entry);
+            if (!grouped[key]) grouped[key] = { item: entry, count: 0 };
+            grouped[key].count += count;
+        }
+        var keys = Object.keys(grouped);
+        for (var j = 0; j < keys.length; j++) {
+            var result = grouped[keys[j]];
+            var item = generateItemStackFromLootEntry(result.item, world, player);
+            var remaining = result.count;
+            while (remaining > 0) {
+                var stack = item.copy();
+                var count = Math.min(item.getMaxStackSize(), remaining);
+                stack.setStackSize(count);
+                var drop = npc.dropItem(stack);
+                drop.setPosition(pos[0] + 0.5, pos[1] + 0.5, pos[2] + 0.5);
+                drop.setMotionX(0);
+                drop.setMotionY(0);
+                drop.setMotionZ(0);
+                remaining -= count;
+            }
+        }
     }
+
     var tool = held.copy();
     damage += positions.length * recipe.Tool.DamagePerBlock;
     if (damage >= recipe.Tool.MaxDamage) {
@@ -97,28 +125,6 @@ function interact(event) {
         player.setMainhandItem(tool);
     }
 
-    var grouped = {};
-    for (var i = 0; i < pull.loot.length; i++) {
-        var entry = pull.loot[i];
-        var count = entry.count;
-        entry.count = 1;
-        var key = JSON.stringify(entry);
-        if (!grouped[key]) grouped[key] = { item: entry, count: 0 };
-        grouped[key].count += count;
-    }
-    var keys = Object.keys(grouped);
-    for (var i = 0; i < keys.length; i++) {
-        var result = grouped[keys[i]];
-        var item = generateItemStackFromLootEntry(result.item, world, player);
-        var remaining = result.count;
-        while (remaining > 0) {
-            var stack = item.copy();
-            var count = Math.min(item.getMaxStackSize(), remaining);
-            stack.setStackSize(count);
-            if (!player.giveItem(stack)) player.dropItem(stack);
-            remaining -= count;
-        }
-    }
     tellPlayer(player, '&aProcessed ' + positions.length + ' block(s) into ' + recipe.DisplayName + '.');
 }
 

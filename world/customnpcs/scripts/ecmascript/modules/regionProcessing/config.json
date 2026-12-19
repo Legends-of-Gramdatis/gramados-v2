@@ -21,7 +21,8 @@
             },
             "Input": {
                 "Block": "minecraft:clay",
-                "Damage": 0
+                "Damage": 0,
+                "ParticleBlockId": 82
             },
             "OutputLootTable": "region_processing/terracotta_bricks.json"
         },
@@ -34,7 +35,8 @@
             },
             "Input": {
                 "Block": "minecraft:clay",
-                "Damage": 0
+                "Damage": 0,
+                "ParticleBlockId": 82
             },
             "OutputLootTable": "region_processing/terracotta_blocks.json"
         }
