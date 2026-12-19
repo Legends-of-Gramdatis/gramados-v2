@@ -65,7 +65,7 @@
             },
             "FailRate": 0,
             "FailedOutput": {
-                "Item": "minecraft:brick",
+                "Item": "minecraft:netherbrick",
                 "Damage": 0
             }
         },
