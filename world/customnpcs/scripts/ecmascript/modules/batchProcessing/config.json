@@ -15,6 +15,11 @@
             "Item": "minecraft:coal_block",
             "Damage": 0,
             "Units": 10
+        },
+        {
+            "Item": "forestry:charcoal",
+            "Damage": 0,
+            "Units": 10
         }
     ],
     "FireLighters": [
