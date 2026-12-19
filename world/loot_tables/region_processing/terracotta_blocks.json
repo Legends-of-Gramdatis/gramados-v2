@@ -5,7 +5,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "path": "batch_processing/terracotta_bricks_input.json",
+                    "path": "batch_processing/hardened_clay_input.json",
                     "weight": 1
                 }
             ]
