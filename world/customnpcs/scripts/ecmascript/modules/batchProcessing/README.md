@@ -5,7 +5,7 @@ This module provides a reusable, GUI-less batch machine for CustomNPCs. Its firs
 ## Configuration
 
 - `MachineProfiles` defines each machine profile, its `SkinBaseUrl`, and its ordered `AllowedRecipes`.
-- Each entry in `Recipes` describes **one batch**: input, output, failed output, failure percentage, fuel units, maximum batches, firing time, and cooling time. `FailRate` is a percentage from 0 to 100. Each batch rolls once when cooling finishes. `FailedOutput` has the same `Item`, `Damage`, and `Count` fields as `Output`.
+- Each entry in `Recipes` describes **one batch**: input, output, failed output, failure percentage, fuel units, maximum batches, firing time, and cooling time. `FailRate` is a percentage from 0 to 100. When cooling finishes, each output item rolls independently against `FailRate`. A failed roll produces one item specified by `FailedOutput.Item` and `FailedOutput.Damage` in place of one successful item. For example, 16 output items at 50% can yield 8 successful and 8 failed items, with the actual split varying per batch.
 - The first accepted input batch selects the recipe. A machine cannot mix recipe batches. Each interaction accepts exactly one complete batch and leaves the rest of the held stack with the player.
 - `FuelItems` maps item and damage values to fuel units. One coal or charcoal is 1 unit; a coal block is 10 units. The kiln holds up to 10 units.
 - `FireLighters` lists ignition items and their durability cost.
@@ -24,12 +24,12 @@ Staff receive all configured tools by interacting with an empty main hand and th
 - Fuel item: add as many whole items as fit the configured unit capacity.
 - Recipe input: accept one complete batch while idle, respecting the recipe limit and the no-mixing rule.
 - Firelighter: start only when the machine has batches and enough fuel for all of them.
-- Firing/cooling: advance on the timer while loaded and update the skin on state changes. Results are saved per batch when cooling completes. Collection combines matching outputs up to one stack per interaction.
+- Firing/cooling: advance on the timer while loaded and update the skin on state changes. Results are saved per batch when cooling completes. Collection combines matching items up to their stack limit and tracks each batch until all of its items have been collected.
 
 
 ## Sound and particles
 
-Each machine profile defines its `Effects`. Sound IDs, volume and pitch are set per event in `Sounds`. The firing sound plays occasionally on the processing timer. Input, fuel, ignition, failed ignition, cooling, completion and collection have their own sounds.
+`Sounds` contains shared interaction and stage sounds. A machine profile selects a reusable `EffectPresets` entry using `FiringEffect`. The preset defines particle settings and the firing sound, which plays occasionally on the processing timer.
 
 The particle timer runs during firing and cooling and stops when the machine is ready. It emits flames at the opening and smoke at the vent while firing. Cooling smoke is intermittent. Particle calls are skipped when no players are within 24 blocks.
 

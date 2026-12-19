@@ -142,7 +142,7 @@ function interact(event) {
         storeddata.put(RECIPE_KEY, inputRecipeId);
         storeddata.put(BATCH_COUNT_KEY, batches + 1);
         batch_processing_update_skin(npc);
-        batch_processing_play_sound(npc, profile, 'Input');
+        batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Input);
         tellPlayer(player, '&aLoaded one ' + recipe.DisplayName + ' batch. ' + (batches + 1) + '/' + recipe.MaxBatches + ' batches loaded.');
         return;
     }
@@ -193,7 +193,7 @@ function timer(event) {
 
     storeddata.put(REMAINING_TICKS_KEY, remainingTicks);
     if (status == 'firing' && Math.random() < 0.5) {
-        batch_processing_play_sound(npc, profile, 'Firing');
+        batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.EffectPresets[profile.FiringEffect].Sound);
     }
 }
 
@@ -206,13 +206,27 @@ function batch_processing_advance(npc, profile) {
         storeddata.put(STATUS_KEY, 'cooling');
         storeddata.put(REMAINING_TICKS_KEY, recipe.CoolingTicks);
         batch_processing_update_skin(npc);
-        batch_processing_play_sound(npc, profile, 'Cooling');
+        batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Cooling);
     } else if (status == 'cooling') {
         var outputs = [];
         var batches = Number(storeddata.get(BATCH_COUNT_KEY));
         for (var i = 0; i < batches; i++) {
-            var result = Math.random() * 100 < recipe.FailRate.valueOf() ? recipe.FailedOutput : recipe.Output;
-            outputs.push({ Item: result.Item, Damage: result.Damage, Count: result.Count });
+            var failed = 0;
+            for (var item = 0; item < recipe.Output.Count; item++) {
+                if (Math.random() * 100 < recipe.FailRate.valueOf()) {
+                    failed++;
+                }
+            }
+
+            var batchOutput = [];
+            var succeeded = recipe.Output.Count - failed;
+            if (succeeded > 0) {
+                batchOutput.push({ Item: recipe.Output.Item, Damage: recipe.Output.Damage, Count: succeeded });
+            }
+            if (failed > 0) {
+                batchOutput.push({ Item: recipe.FailedOutput.Item, Damage: recipe.FailedOutput.Damage, Count: failed });
+            }
+            outputs.push(batchOutput);
         }
 
         storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
@@ -221,7 +235,7 @@ function batch_processing_advance(npc, profile) {
         npc.getTimers().stop(BATCH_TIMER_ID);
         npc.getTimers().stop(EFFECTS_TIMER_ID);
         batch_processing_update_skin(npc);
-        batch_processing_play_sound(npc, profile, 'Ready');
+        batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Ready);
         batch_processing_particles(npc, profile, 'ready');
     }
 }
@@ -361,7 +375,7 @@ function batch_processing_add_fuel(npc, player, heldItem, profile, fuel) {
 
     batch_processing_remove_held(player, heldItem, acceptedItems);
     storeddata.put(FUEL_UNITS_KEY, fuelUnits + acceptedItems * fuel.Units);
-    batch_processing_play_sound(npc, profile, 'Fuel');
+    batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Fuel);
     tellPlayer(player, '&aAdded ' + acceptedItems * fuel.Units + ' fuel units.');
 }
 
@@ -381,7 +395,7 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
     var batches = Number(storeddata.get(BATCH_COUNT_KEY));
 
     if (batches == 0) {
-        batch_processing_play_sound(npc, profile, 'Reject');
+        batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Reject);
         tellPlayer(player, '&eLoad at least one full batch before lighting the kiln.');
         return;
     }
@@ -391,7 +405,7 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
     var fuelUnits = Number(storeddata.get(FUEL_UNITS_KEY));
 
     if (fuelUnits < requiredFuel) {
-        batch_processing_play_sound(npc, profile, 'Reject');
+        batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Reject);
         tellPlayer(player, '&cThis firing needs ' + requiredFuel + ' fuel units, but the kiln has ' + fuelUnits + '.');
         return;
     }
@@ -415,7 +429,7 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
 
     batch_processing_update_skin(npc);
     batch_processing_start_effects(npc, profile);
-    batch_processing_play_sound(npc, profile, 'Ignite');
+    batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Ignite);
     batch_processing_particles(npc, profile, 'ignite');
     tellPlayer(player, '&6The kiln is firing ' + batches + ' batch(es) of ' + recipe.DisplayName + '.');
 }
@@ -424,21 +438,30 @@ function batch_processing_collect(npc, player, profile) {
     var storeddata = npc.getStoreddata();
     var outputs = JSON.parse(String(storeddata.get(OUTPUTS_KEY)));
 
-    var first = outputs[0];
+    var first = outputs[0][0];
     var output = npc.getWorld().createItem(first.Item, first.Damage, 1);
     var stackSize = output.getMaxStackSize();
     var amount = 0;
     for (var i = 0; i < outputs.length && amount < stackSize;) {
-        var result = outputs[i];
-        if (result.Item != first.Item || result.Damage != first.Damage) {
-            i++;
-            continue;
+        var batch = outputs[i];
+        for (var j = 0; j < batch.length && amount < stackSize;) {
+            var result = batch[j];
+            if (result.Item != first.Item || result.Damage != first.Damage) {
+                j++;
+                continue;
+            }
+
+            var count = Math.min(stackSize - amount, result.Count);
+            amount += count;
+            result.Count -= count;
+            if (result.Count == 0) {
+                batch.splice(j, 1);
+            } else {
+                j++;
+            }
         }
 
-        var count = Math.min(stackSize - amount, result.Count);
-        amount += count;
-        result.Count -= count;
-        if (result.Count == 0) {
+        if (batch.length == 0) {
             outputs.splice(i, 1);
         } else {
             i++;
@@ -459,18 +482,17 @@ function batch_processing_collect(npc, player, profile) {
     }
 
     batch_processing_update_skin(npc);
-    batch_processing_play_sound(npc, profile, 'Collect');
+    batch_processing_play_sound(npc, BATCH_PROCESSING_CONFIG.Sounds.Collect);
     tellPlayer(player, '&aCollected ' + amount + ' finished item(s).');
 }
 
 function batch_processing_start_effects(npc, profile) {
     if (!npc.getTimers().has(EFFECTS_TIMER_ID)) {
-        npc.getTimers().start(EFFECTS_TIMER_ID, profile.Effects.ParticleIntervalTicks, true);
+        npc.getTimers().start(EFFECTS_TIMER_ID, BATCH_PROCESSING_CONFIG.EffectPresets[profile.FiringEffect].ParticleIntervalTicks, true);
     }
 }
 
-function batch_processing_play_sound(npc, profile, soundName) {
-    var sound = profile.Effects.Sounds[soundName];
+function batch_processing_play_sound(npc, sound) {
     npc.getWorld().playSoundAt(npc.getPos(), sound.Id, sound.Volume, sound.Pitch);
 }
 
@@ -480,7 +502,7 @@ function batch_processing_particles(npc, profile, effect) {
         return;
     }
 
-    var effects = profile.Effects;
+    var effects = BATCH_PROCESSING_CONFIG.EffectPresets[profile.FiringEffect];
     var x = npc.getX() + effects.ParticleOffsetX;
     var z = npc.getZ() + effects.ParticleOffsetZ;
     var opening = x + ' ' + (npc.getY() + effects.OpeningHeight) + ' ' + z;
