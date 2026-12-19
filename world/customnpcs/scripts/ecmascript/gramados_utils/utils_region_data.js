@@ -122,6 +122,8 @@ function syncRegionPermission(region, regionData) {
 
     perm.players = players;
     perm.meta._regionManagedPlayers = nextManaged;
+    perm.meta._regionActive = regionData != null;
+    perm.meta._regionAllInteract = regionData != null && regionData.allInteract === true;
     perm.updated = now;
 
     return savePermissionData(permissionId, perm);

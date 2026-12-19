@@ -2,6 +2,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_maths.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
+load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_general.js");
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_modifier_items.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_item_ownership.js');
 
@@ -29,7 +30,10 @@ function _prepareLootTablePull(
         fullPath = "world/loot_tables/" + fullPath;
     }
 
-    var lootTableJson = loadJson(fullPath);
+    if (context.tables[fullPath] === undefined) {
+        context.tables[fullPath] = loadJson(fullPath);
+    }
+    var lootTableJson = context.tables[fullPath];
 
     if (lootTableJson == null) {
         tellPlayer(
@@ -304,7 +308,7 @@ function prepareLootTablePull(lootTablePath, player) {
 
 // Share reservations across all tables before committing any stock.
 function prepareLootTablePulls(lootTablePaths, player) {
-    var context = {claims: [], reserved: {}};
+    var context = {claims: [], reserved: {}, tables: {}};
     var loot = [];
     for (var i = 0; i < lootTablePaths.length; i++) {
         var entries = _prepareLootTablePull(lootTablePaths[i], player, context);
@@ -491,7 +495,7 @@ function generateItemStackFromLootEntry(entry, world, player) {
  * @returns {Object} - The modified item stack with the NBT data applied.
  */
 function setNbtToItemStack(itemstack, nbt, world) {
-    var item_nbt = itemstack.getItemNbt();
+    var item_nbt = itemstack.copy().getItemNbt();
     item_nbt.setCompound("tag", nbt);
     // tellPlayer(player, "&7Setting NBT: " + item_nbt.toJsonString());
     return world.createItemFromNbt(item_nbt);
@@ -549,60 +553,39 @@ function resolveRecursiveWeight(path, visited) {
  * @param {string} itemId - The ID of the item to check.
  * @returns {boolean} - True if the item is in the loot table, false otherwise.
  */
-function isItemInLootTable(lootTablePath, itemId, itemDamage) {
-    // if it doesn't start with "world/loot_tables/", add it
+function isItemInLootTable(lootTablePath, itemId, itemDamage, itemNbt) {
     if (!lootTablePath.startsWith("world/loot_tables/")) {
         lootTablePath = "world/loot_tables/" + lootTablePath;
     }
     var lootTable = loadJson(lootTablePath);
-    if (!lootTable || !lootTable.pools) {
-        return false;
-    }
+    if (!lootTable || !lootTable.pools) return false;
 
     for (var i = 0; i < lootTable.pools.length; i++) {
-        var pool = lootTable.pools[i];
-        if (pool.entries) {
-            for (var j = 0; j < pool.entries.length; j++) {
-                var entry = pool.entries[j];
-                if (entry.type === "loot_table" && entry.path) {
-                    if (isItemInLootTable(entry.path, itemId, itemDamage)) {
-                        return true;
+        var entries = lootTable.pools[i].entries;
+        for (var j = 0; j < entries.length; j++) {
+            var entry = entries[j];
+            if (entry.type === "loot_table" && entry.path) {
+                if (isItemInLootTable(entry.path, itemId, itemDamage, itemNbt)) return true;
+            } else if (entry.name === itemId) {
+                var damageMatches = itemDamage === undefined || itemDamage === null || Number(itemDamage) === 0;
+                var nbtMatches = true;
+                var functions = entry.functions || [];
+                for (var f = 0; f < functions.length; f++) {
+                    var func = functions[f];
+                    if (func.function === "set_data" && itemDamage !== undefined && itemDamage !== null) {
+                        var data = func.data;
+                        damageMatches = typeof data === "object"
+                            ? Number(itemDamage) >= Number(data.min) && Number(itemDamage) <= Number(data.max)
+                            : Number(itemDamage) === Number(data);
                     }
-                } else if (entry.name === itemId) {
-                    if (itemDamage === undefined || itemDamage === null) {
-                        return true;
-                    }
-
-                    var entryDamage = 0;
-                    if (entry.functions) {
-                        for (var f = 0; f < entry.functions.length; f++) {
-                            if (entry.functions[f].function === "set_data") {
-                                var dataValue = entry.functions[f].data;
-
-                                if (typeof dataValue === "object") {
-                                    if (
-                                        Number(itemDamage) >= Number(dataValue.min) &&
-                                        Number(itemDamage) <= Number(dataValue.max)
-                                    ) {
-                                        return true;
-                                    }
-                                } else {
-                                    entryDamage = Number(dataValue);
-                                }
-
-                                break;
-                            }
-                        }
-                    }
-
-                    if (entryDamage === Number(itemDamage)) {
-                        return true;
+                    if (func.function === "set_nbt" && itemNbt !== undefined) {
+                        nbtMatches = itemNbt != null && isNbtEqual(API.stringToNbt(func.tag), itemNbt);
                     }
                 }
+                if (damageMatches && nbtMatches) return true;
             }
         }
     }
-
     return false;
 }
 
