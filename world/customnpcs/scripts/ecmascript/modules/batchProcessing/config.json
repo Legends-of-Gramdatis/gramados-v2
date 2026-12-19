@@ -7,8 +7,8 @@
             "Units": 1
         },
         {
-            "Item": "minecraft:charcoal",
-            "Damage": 0,
+            "Item": "minecraft:coal",
+            "Damage": 1,
             "Units": 1
         },
         {
