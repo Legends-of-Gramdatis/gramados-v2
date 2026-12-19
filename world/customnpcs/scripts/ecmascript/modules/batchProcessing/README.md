@@ -5,7 +5,7 @@ This module provides a reusable, GUI-less batch machine for CustomNPCs. Its firs
 ## Configuration
 
 - `MachineProfiles` defines each machine profile, its `SkinBaseUrl`, and its ordered `AllowedRecipes`.
-- Each entry in `Recipes` describes **one batch**: input, output, failed output, failure percentage, fuel units, maximum batches, firing time, and cooling time. `FailRate` is a percentage from 0 to 100. When cooling finishes, each output item rolls independently against `FailRate`. A failed roll produces one item specified by `FailedOutput.Item` and `FailedOutput.Damage` in place of one successful item. For example, 16 output items at 50% can yield 8 successful and 8 failed items, with the actual split varying per batch.
+- Each entry in `Recipes` describes **one batch**: input, output, failed output, failure percentage, fuel units, maximum batches, firing time, and cooling time. `FailRate` is a percentage from 0 to 100. When cooling finishes, the failed count is `floor(batches × Output.Count × FailRate / 100)`. The remaining items succeed. `FailedOutput.Item` and `FailedOutput.Damage` identify the failed items. For example, 16 output items at 50% yield 8 successful and 8 failed items.
 - The first accepted input batch selects the recipe. A machine cannot mix recipe batches. Each interaction accepts exactly one complete batch and leaves the rest of the held stack with the player.
 - `FuelItems` maps item and damage values to fuel units. One coal or charcoal is 1 unit; a coal block is 10 units. The kiln holds up to 10 units.
 - `FireLighters` lists ignition items and their durability cost.
@@ -20,11 +20,11 @@ Staff receive all configured tools by interacting with an empty main hand and th
 ## NPC behavior
 
 - No profile: initialization does nothing; player interaction asks staff to configure the machine.
-- Empty hand: show current status, or collect up to one stack of finished output when ready.
+- Empty hand: show current status, or collect all successful and failed output when ready.
 - Fuel item: add as many whole items as fit the configured unit capacity.
 - Recipe input: accept one complete batch while idle, respecting the recipe limit and the no-mixing rule.
 - Firelighter: start only when the machine has batches and enough fuel for all of them.
-- Firing/cooling: advance on the timer while loaded and update the skin on state changes. Results are saved per batch when cooling completes. Collection combines matching items up to their stack limit and tracks each batch until all of its items have been collected.
+- Firing/cooling: advance on the timer while loaded and update the skin on state changes. The total successful and failed quantities are saved when cooling completes. One interaction collects the entire load, split into stacks according to each item's stack limit.
 
 
 ## Sound and particles

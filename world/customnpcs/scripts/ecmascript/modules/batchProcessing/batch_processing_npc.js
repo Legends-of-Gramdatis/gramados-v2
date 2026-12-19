@@ -208,25 +208,21 @@ function batch_processing_advance(npc, profile) {
         batch_processing_update_skin(npc);
         batch_processing_play_sound(npc, profile, 'Cooling');
     } else if (status == 'cooling') {
-        var outputs = [];
         var batches = Number(storeddata.get(BATCH_COUNT_KEY));
-        for (var i = 0; i < batches; i++) {
-            var failed = 0;
-            for (var item = 0; item < recipe.Output.Count; item++) {
-                if (Math.random() * 100 < recipe.FailRate.valueOf()) {
-                    failed++;
-                }
-            }
+        var total = batches * recipe.Output.Count;
+        var failed = Math.floor(total * recipe.FailRate / 100);
+        var succeeded = total - failed;
+        var outputs = [];
 
-            var batchOutput = [];
-            var succeeded = recipe.Output.Count - failed;
-            if (succeeded > 0) {
-                batchOutput.push({ Item: recipe.Output.Item, Damage: recipe.Output.Damage, Count: succeeded });
+        if (succeeded > 0) {
+            outputs.push({ Item: recipe.Output.Item, Damage: recipe.Output.Damage, Count: succeeded });
+        }
+        if (failed > 0) {
+            if (succeeded > 0 && recipe.Output.Item == recipe.FailedOutput.Item && recipe.Output.Damage == recipe.FailedOutput.Damage) {
+                outputs[0].Count += failed;
+            } else {
+                outputs.push({ Item: recipe.FailedOutput.Item, Damage: recipe.FailedOutput.Damage, Count: failed });
             }
-            if (failed > 0) {
-                batchOutput.push({ Item: recipe.FailedOutput.Item, Damage: recipe.FailedOutput.Damage, Count: failed });
-            }
-            outputs.push(batchOutput);
         }
 
         storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
@@ -438,48 +434,24 @@ function batch_processing_collect(npc, player, profile) {
     var storeddata = npc.getStoreddata();
     var outputs = JSON.parse(String(storeddata.get(OUTPUTS_KEY)));
 
-    var first = outputs[0][0];
-    var output = npc.getWorld().createItem(first.Item, first.Damage, 1);
-    var stackSize = output.getMaxStackSize();
     var amount = 0;
-    for (var i = 0; i < outputs.length && amount < stackSize;) {
-        var batch = outputs[i];
-        for (var j = 0; j < batch.length && amount < stackSize;) {
-            var result = batch[j];
-            if (result.Item != first.Item || result.Damage != first.Damage) {
-                j++;
-                continue;
-            }
+    for (var i = 0; i < outputs.length; i++) {
+        var result = outputs[i];
+        var stackSize = npc.getWorld().createItem(result.Item, result.Damage, 1).getMaxStackSize();
+        var remaining = result.Count;
+        amount += remaining;
 
-            var count = Math.min(stackSize - amount, result.Count);
-            amount += count;
-            result.Count -= count;
-            if (result.Count == 0) {
-                batch.splice(j, 1);
-            } else {
-                j++;
-            }
-        }
-
-        if (batch.length == 0) {
-            outputs.splice(i, 1);
-        } else {
-            i++;
+        while (remaining > 0) {
+            var count = Math.min(stackSize, remaining);
+            player.giveItem(npc.getWorld().createItem(result.Item, result.Damage, count));
+            remaining -= count;
         }
     }
 
-    output.setStackSize(amount);
-    player.giveItem(output);
-
-    if (outputs.length == 0) {
-        storeddata.remove(OUTPUTS_KEY);
-        storeddata.put(RECIPE_KEY, EMPTY_RECIPE);
-        storeddata.put(BATCH_COUNT_KEY, 0);
-        storeddata.put(STATUS_KEY, 'idle');
-    } else {
-        storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
-        storeddata.put(BATCH_COUNT_KEY, outputs.length);
-    }
+    storeddata.remove(OUTPUTS_KEY);
+    storeddata.put(RECIPE_KEY, EMPTY_RECIPE);
+    storeddata.put(BATCH_COUNT_KEY, 0);
+    storeddata.put(STATUS_KEY, 'idle');
 
     batch_processing_update_skin(npc);
     batch_processing_play_sound(npc, profile, 'Collect');
