@@ -46,6 +46,18 @@ function interact(event) {
     }
     var recipe = REGION_PROCESSING_CONFIG.Recipes[recipeId];
 
+    var tool = held.copy();
+    var damage = tool.getItemDamage();
+    var maxDamage = tool.getMaxItemDamage();
+    if (maxDamage <= 0) {
+        tellPlayer(player, '&cThis item has no durability.');
+        return;
+    }
+    if (damage >= maxDamage) {
+        player.setMainhandItem(npc.getWorld().createItem('minecraft:air', 0, 1));
+        return;
+    }
+
     var regionData = loadRegionData(region);
     var world = npc.getWorld();
     var positions = [];
@@ -73,9 +85,8 @@ function interact(event) {
         return;
     }
 
-    var tool = held.copy();
     var processed = 0;
-    for (var i = 0; i < positions.length && !tool.isEmpty(); i++) {
+    for (var i = 0; i < positions.length && damage < maxDamage; i++) {
         var pos = positions[i];
         var pull = prepareLootTablePull(recipe.OutputLootTable, player);
         if (!commitLootTablePull(pull)) throw new Error('Failed to commit region processing loot.');
@@ -110,11 +121,12 @@ function interact(event) {
                 remaining -= count;
             }
         }
-        tool.damageItem(recipe.Tool.DamagePerBlock, player);
+        damage += recipe.Tool.DamagePerBlock;
+        if (damage < maxDamage) tool.setItemDamage(damage);
         processed++;
     }
 
-    if (tool.isEmpty()) {
+    if (damage >= maxDamage) {
         player.setMainhandItem(world.createItem('minecraft:air', 0, 1));
     } else {
         player.setMainhandItem(tool);
