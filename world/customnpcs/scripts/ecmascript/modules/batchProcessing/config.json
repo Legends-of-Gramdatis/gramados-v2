@@ -101,48 +101,11 @@
                 "terracotta_bricks",
                 "hardened_clay"
             ],
-            "FiringEffect": "kiln_firing"
-        }
-    },
-    "Sounds": {
-        "Input": {
-            "Id": "minecraft:block.gravel.place",
-            "Volume": 0.6,
-            "Pitch": 0.9
-        },
-        "Fuel": {
-            "Id": "minecraft:block.stone.place",
-            "Volume": 0.6,
-            "Pitch": 0.8
-        },
-        "Ignite": {
-            "Id": "minecraft:item.flintandsteel.use",
-            "Volume": 0.9,
-            "Pitch": 1
-        },
-        "Cooling": {
-            "Id": "minecraft:block.fire.extinguish",
-            "Volume": 0.5,
-            "Pitch": 1
-        },
-        "Ready": {
-            "Id": "minecraft:block.note.pling",
-            "Volume": 0.6,
-            "Pitch": 1.3
-        },
-        "Collect": {
-            "Id": "minecraft:entity.item.pickup",
-            "Volume": 0.6,
-            "Pitch": 1
-        },
-        "Reject": {
-            "Id": "minecraft:ui.button.click",
-            "Volume": 0.4,
-            "Pitch": 0.7
+            "MachineEffects": "kiln"
         }
     },
     "EffectPresets": {
-        "kiln_firing": {
+        "kiln": {
             "ParticleOffsetX": 0,
             "ParticleOffsetZ": 0,
             "FlameSpread": 1.25,
@@ -151,10 +114,45 @@
             "ParticleIntervalTicks": 20,
             "FlameParticle": "flame",
             "SmokeParticle": "smoke",
-            "Sound": {
+            "Firing": {
                 "Id": "minecraft:block.furnace.fire_crackle",
                 "Volume": 0.6,
                 "Pitch": 0.9
+            },
+            "Input": {
+                "Id": "minecraft:block.gravel.place",
+                "Volume": 0.6,
+                "Pitch": 0.9
+            },
+            "Fuel": {
+                "Id": "minecraft:block.stone.place",
+                "Volume": 0.6,
+                "Pitch": 0.8
+            },
+            "Ignite": {
+                "Id": "minecraft:item.flintandsteel.use",
+                "Volume": 0.9,
+                "Pitch": 1
+            },
+            "Cooling": {
+                "Id": "minecraft:block.fire.extinguish",
+                "Volume": 0.5,
+                "Pitch": 1
+            },
+            "Ready": {
+                "Id": "minecraft:block.note.pling",
+                "Volume": 0.6,
+                "Pitch": 1.3
+            },
+            "Collect": {
+                "Id": "minecraft:entity.item.pickup",
+                "Volume": 0.6,
+                "Pitch": 1
+            },
+            "Reject": {
+                "Id": "minecraft:ui.button.click",
+                "Volume": 0.4,
+                "Pitch": 0.7
             }
         }
     }

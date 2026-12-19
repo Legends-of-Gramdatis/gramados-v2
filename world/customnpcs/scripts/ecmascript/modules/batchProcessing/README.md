@@ -29,7 +29,7 @@ Staff receive all configured tools by interacting with an empty main hand and th
 
 ## Sound and particles
 
-`Sounds` contains shared interaction and stage sounds. A machine profile selects a reusable `EffectPresets` entry using `FiringEffect`. The preset defines particle settings and the firing sound, which plays occasionally on the processing timer.
+A machine profile selects an `EffectPresets` entry using `MachineEffects`. Each preset contains particle settings and sounds for `Input`, `Fuel`, `Ignite`, `Firing`, `Cooling`, `Ready`, `Collect`, and `Reject`. The firing sound plays occasionally on the processing timer.
 
 The particle timer runs during firing and cooling and stops when the machine is ready. It emits flames at the opening and smoke at the vent while firing. Cooling smoke is intermittent. Particle calls are skipped when no players are within 24 blocks.
 
