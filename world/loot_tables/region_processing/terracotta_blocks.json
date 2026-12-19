@@ -18,7 +18,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "path": "region_processing/block_offcuts.json",
+                    "path": "region_processing/clay_offcuts.json",
                     "weight": 1
                 }
             ]
