@@ -2,6 +2,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
 
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_loot_tables.js');
 
 var BATCH_PROCESSING_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/modules/batchProcessing/config.json';
 var BATCH_PROCESSING_CONFIG = loadJson(BATCH_PROCESSING_CONFIG_PATH);
@@ -112,7 +113,7 @@ function interact(event) {
     for (var i = 0; i < profile.AllowedRecipes.length; i++) {
         var allowedRecipeId = profile.AllowedRecipes[i];
         var recipe = BATCH_PROCESSING_CONFIG.Recipes[allowedRecipeId];
-        if (recipe.Input.Item == itemName && recipe.Input.Damage == itemDamage) {
+        if (isItemInLootTable(recipe.InputLootTable, itemName, itemDamage, heldItem.getNbt())) {
             inputRecipeId = allowedRecipeId;
             break;
         }
@@ -133,12 +134,12 @@ function interact(event) {
             return;
         }
 
-        if (heldItem.getStackSize() < recipe.Input.Count) {
-            tellPlayer(player, '&eI need ' + recipe.Input.Count + ' items to fill one batch.');
+        if (heldItem.getStackSize() < recipe.BatchSize) {
+            tellPlayer(player, '&eI need ' + recipe.BatchSize + ' items to fill one batch.');
             return;
         }
 
-        batch_processing_remove_held(player, heldItem, recipe.Input.Count);
+        batch_processing_remove_held(player, heldItem, recipe.BatchSize);
         storeddata.put(RECIPE_KEY, inputRecipeId);
         storeddata.put(BATCH_COUNT_KEY, batches + 1);
         batch_processing_update_skin(npc);
@@ -209,21 +210,26 @@ function batch_processing_advance(npc, profile) {
         batch_processing_play_sound(npc, profile, 'Cooling');
     } else if (status == 'cooling') {
         var batches = Number(storeddata.get(BATCH_COUNT_KEY));
-        var total = batches * recipe.Output.Count;
-        var failed = Math.floor(total * recipe.FailRate / 100);
-        var succeeded = total - failed;
-        var outputs = [];
+        var paths = [];
+        for (var i = 0; i < batches * recipe.BatchSize; i++) {
+            paths.push(recipe.OutputLootTable);
+        }
 
-        if (succeeded > 0) {
-            outputs.push({ Item: recipe.Output.Item, Damage: recipe.Output.Damage, Count: succeeded });
+        var pull = prepareLootTablePulls(paths, null);
+        if (!commitLootTablePull(pull)) {
+            throw new Error('Failed to commit batch processing loot.');
         }
-        if (failed > 0) {
-            if (succeeded > 0 && recipe.Output.Item == recipe.FailedOutput.Item && recipe.Output.Damage == recipe.FailedOutput.Damage) {
-                outputs[0].Count += failed;
-            } else {
-                outputs.push({ Item: recipe.FailedOutput.Item, Damage: recipe.FailedOutput.Damage, Count: failed });
-            }
+
+        var grouped = {};
+        for (var i = 0; i < pull.loot.length; i++) {
+            var item = pull.loot[i];
+            var count = item.count;
+            item.count = 1;
+            var key = JSON.stringify(item);
+            if (!grouped[key]) grouped[key] = { item: item, count: 0 };
+            grouped[key].count += count;
         }
+        var outputs = Object.keys(grouped).map(function(key) { return grouped[key]; });
 
         storeddata.put(OUTPUTS_KEY, JSON.stringify(outputs));
         storeddata.put(STATUS_KEY, 'ready');
@@ -437,13 +443,16 @@ function batch_processing_collect(npc, player, profile) {
     var amount = 0;
     for (var i = 0; i < outputs.length; i++) {
         var result = outputs[i];
-        var stackSize = npc.getWorld().createItem(result.Item, result.Damage, 1).getMaxStackSize();
-        var remaining = result.Count;
+        var item = generateItemStackFromLootEntry(result.item, npc.getWorld(), player);
+        var stackSize = item.getMaxStackSize();
+        var remaining = result.count;
         amount += remaining;
 
         while (remaining > 0) {
             var count = Math.min(stackSize, remaining);
-            player.giveItem(npc.getWorld().createItem(result.Item, result.Damage, count));
+            var stack = item.copy();
+            stack.setStackSize(count);
+            player.giveItem(stack);
             remaining -= count;
         }
     }

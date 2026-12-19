@@ -49,47 +49,23 @@
     "Recipes": {
         "terracotta_bricks": {
             "DisplayName": "Bricks",
-            "Input": {
-                "Item": "minecraft:clay_ball",
-                "Damage": 0,
-                "Count": 16
-            },
             "FuelUnits": 2,
             "MaxBatches": 4,
             "FiringTicks": 2400,
             "CoolingTicks": 600,
-            "Output": {
-                "Item": "minecraft:brick",
-                "Damage": 0,
-                "Count": 16
-            },
-            "FailRate": 0,
-            "FailedOutput": {
-                "Item": "minecraft:netherbrick",
-                "Damage": 0
-            }
+            "BatchSize": 16,
+            "InputLootTable": "batch_processing/terracotta_bricks_input.json",
+            "OutputLootTable": "batch_processing/terracotta_bricks_output.json"
         },
         "hardened_clay": {
             "DisplayName": "Hardened Clay",
-            "Input": {
-                "Item": "minecraft:clay",
-                "Damage": 0,
-                "Count": 16
-            },
             "FuelUnits": 2,
             "MaxBatches": 4,
             "FiringTicks": 2400,
             "CoolingTicks": 600,
-            "Output": {
-                "Item": "minecraft:hardened_clay",
-                "Damage": 0,
-                "Count": 16
-            },
-            "FailRate": 0,
-            "FailedOutput": {
-                "Item": "minecraft:hardened_clay",
-                "Damage": 0
-            }
+            "BatchSize": 16,
+            "InputLootTable": "batch_processing/hardened_clay_input.json",
+            "OutputLootTable": "batch_processing/hardened_clay_output.json"
         }
     },
     "MachineProfiles": {
