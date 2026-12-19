@@ -437,15 +437,9 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
 }
 
 function batch_processing_give_item(player, item) {
-    var slots = player.getInventory().getItems();
-    for (var i = 0; i < slots.length; i++) {
-        if (!slots[i] || slots[i].isEmpty()) {
-            if (!player.giveItem(item)) player.dropItem(item);
-            return;
-        }
+    if (!player.giveItem(item)) {
+        player.dropItem(item);
     }
-
-    player.dropItem(item);
 }
 
 function batch_processing_collect(npc, player, profile) {
