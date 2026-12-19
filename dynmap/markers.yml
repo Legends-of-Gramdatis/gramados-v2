@@ -791,6 +791,14 @@ sets:
                 y: 72.0
                 z: 7208.0
                 label: Brisamar Restaurant
+            marker_26:
+                world: world
+                markup: false
+                icon: food&drink_food
+                x: 2378.0
+                y: 85.0
+                z: 7486.0
+                label: IDEA Café, Lexami
         lines: {
             }
         layerprio: 0
@@ -1134,6 +1142,14 @@ sets:
                 y: 73.0
                 z: 7968.0
                 label: Galena
+            marker_25:
+                world: world
+                markup: false
+                icon: civil_services_Civic_Building
+                x: 3103.0
+                y: 73.0
+                z: 7946.0
+                label: Lexami
         lines: {
             }
         layerprio: 0
@@ -1337,6 +1353,14 @@ sets:
                 y: 80.0
                 z: -2851.0
                 label: Furniture Shop
+            marker_15:
+                world: world
+                icon: shopping_shopping
+                markup: false
+                x: 2377.0
+                y: 85.0
+                z: 7480.0
+                label: IDEA Furniture, Lexami
         lines: {
             }
         layerprio: 0
@@ -2114,6 +2138,22 @@ sets:
                 y: 76.0
                 z: 5181.0
                 label: BalkanPetrol Charging Station
+            marker_45:
+                world: world
+                markup: false
+                icon: services_station_petrol
+                x: 2390.0
+                y: 85.0
+                z: 7493.0
+                label: Lexami Fuels
+            marker_46:
+                world: world
+                markup: false
+                icon: services_station_electric
+                x: 2384.0
+                y: 85.0
+                z: 7494.0
+                label: Lexami Charging Station
         lines: {
             }
         layerprio: 0
