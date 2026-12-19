@@ -1,7 +1,7 @@
 {
     "pools": [
         {
-            "rolls": 1,
+            "rolls": 4,
             "entries": [
                 {
                     "type": "loot_table",
