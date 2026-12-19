@@ -48,7 +48,6 @@ function interact(event) {
 
     var regionData = loadRegionData(region);
     var world = npc.getWorld();
-    var damage = held.getItemDamage();
     var positions = [];
     var seen = {};
     for (var i = 0; i < regionData.positions.length; i++) {
@@ -74,7 +73,9 @@ function interact(event) {
         return;
     }
 
-    for (var i = 0; i < positions.length; i++) {
+    var tool = held.copy();
+    var processed = 0;
+    for (var i = 0; i < positions.length && !tool.isEmpty(); i++) {
         var pos = positions[i];
         var pull = prepareLootTablePull(recipe.OutputLootTable, player);
         if (!commitLootTablePull(pull)) throw new Error('Failed to commit region processing loot.');
@@ -109,13 +110,17 @@ function interact(event) {
                 remaining -= count;
             }
         }
+        tool.damageItem(recipe.Tool.DamagePerBlock, player);
+        processed++;
     }
 
-    var tool = held.copy();
-    tool.setItemDamage(damage + positions.length * recipe.Tool.DamagePerBlock);
-    player.setMainhandItem(tool);
+    if (tool.isEmpty()) {
+        player.setMainhandItem(world.createItem('minecraft:air', 0, 1));
+    } else {
+        player.setMainhandItem(tool);
+    }
 
-    tellPlayer(player, '&aProcessed ' + positions.length + ' block(s) into ' + recipe.DisplayName + '.');
+    tellPlayer(player, '&aProcessed ' + processed + ' block(s) into ' + recipe.DisplayName + '.');
 }
 
 function region_processing_admin(npc, player, held) {
