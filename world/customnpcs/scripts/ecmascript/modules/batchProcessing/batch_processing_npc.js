@@ -113,7 +113,7 @@ function interact(event) {
     for (var i = 0; i < profile.AllowedRecipes.length; i++) {
         var allowedRecipeId = profile.AllowedRecipes[i];
         var recipe = BATCH_PROCESSING_CONFIG.Recipes[allowedRecipeId];
-        if (isItemInLootTable(recipe.InputLootTable, itemName, itemDamage, heldItem.getNbt())) {
+        if (isItemInLootTable(recipe.InputLootTable, itemName, itemDamage, heldItem.copy().getNbt())) {
             inputRecipeId = allowedRecipeId;
             break;
         }
@@ -254,7 +254,7 @@ function batch_processing_admin_interaction(npc, player, heldItem) {
             var item = player.getWorld().createItem(tool.Item, 0, 1);
             item.setCustomName(ccs(tool.Name));
             item.setLore([ccs(tool.Description)]);
-            player.giveItem(item);
+            batch_processing_give_item(player, item);
         }
         tellPlayer(player, '&eGiven the machine configuration tools.');
         return;
@@ -436,6 +436,18 @@ function batch_processing_ignite(npc, player, heldItem, fireLighter, profile) {
     tellPlayer(player, '&6The kiln is firing ' + batches + ' batch(es) of ' + recipe.DisplayName + '.');
 }
 
+function batch_processing_give_item(player, item) {
+    var slots = player.getInventory().getItems();
+    for (var i = 0; i < slots.length; i++) {
+        if (!slots[i] || slots[i].isEmpty()) {
+            if (!player.giveItem(item)) player.dropItem(item);
+            return;
+        }
+    }
+
+    player.dropItem(item);
+}
+
 function batch_processing_collect(npc, player, profile) {
     var storeddata = npc.getStoreddata();
     var outputs = JSON.parse(String(storeddata.get(OUTPUTS_KEY)));
@@ -452,7 +464,7 @@ function batch_processing_collect(npc, player, profile) {
             var count = Math.min(stackSize, remaining);
             var stack = item.copy();
             stack.setStackSize(count);
-            player.giveItem(stack);
+            batch_processing_give_item(player, stack);
             remaining -= count;
         }
     }

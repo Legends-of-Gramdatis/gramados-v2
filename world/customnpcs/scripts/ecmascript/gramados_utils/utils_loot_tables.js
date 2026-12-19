@@ -495,7 +495,7 @@ function generateItemStackFromLootEntry(entry, world, player) {
  * @returns {Object} - The modified item stack with the NBT data applied.
  */
 function setNbtToItemStack(itemstack, nbt, world) {
-    var item_nbt = itemstack.getItemNbt();
+    var item_nbt = itemstack.copy().getItemNbt();
     item_nbt.setCompound("tag", nbt);
     // tellPlayer(player, "&7Setting NBT: " + item_nbt.toJsonString());
     return world.createItemFromNbt(item_nbt);
