@@ -16,8 +16,7 @@
             "DisplayName": "Unfired Bricks",
             "Tool": {
                 "Item": "minecraft:wooden_hoe",
-                "DamagePerBlock": 1,
-                "MaxDamage": 59
+                "DamagePerBlock": 1
             },
             "Input": {
                 "Block": "minecraft:clay",
@@ -30,8 +29,7 @@
             "DisplayName": "Clay Blocks",
             "Tool": {
                 "Item": "minecraft:wooden_sword",
-                "DamagePerBlock": 1,
-                "MaxDamage": 59
+                "DamagePerBlock": 1
             },
             "Input": {
                 "Block": "minecraft:clay",

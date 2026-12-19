@@ -49,16 +49,15 @@ function interact(event) {
     var regionData = loadRegionData(region);
     var world = npc.getWorld();
     var damage = held.getItemDamage();
-    var limit = Math.floor((recipe.Tool.MaxDamage - damage) / recipe.Tool.DamagePerBlock);
     var positions = [];
     var seen = {};
-    for (var i = 0; i < regionData.positions.length && positions.length < limit; i++) {
+    for (var i = 0; i < regionData.positions.length; i++) {
         var box = regionData.positions[i];
         var a = box.xyz1;
         var b = box.xyz2;
-        for (var x = Math.min(a[0], b[0]); x <= Math.max(a[0], b[0]) && positions.length < limit; x++) {
-            for (var y = Math.min(a[1], b[1]); y <= Math.max(a[1], b[1]) && positions.length < limit; y++) {
-                for (var z = Math.min(a[2], b[2]); z <= Math.max(a[2], b[2]) && positions.length < limit; z++) {
+        for (var x = Math.min(a[0], b[0]); x <= Math.max(a[0], b[0]); x++) {
+            for (var y = Math.min(a[1], b[1]); y <= Math.max(a[1], b[1]); y++) {
+                for (var z = Math.min(a[2], b[2]); z <= Math.max(a[2], b[2]); z++) {
                     var key = x + ',' + y + ',' + z;
                     if (seen[key]) continue;
                     var block = world.getBlock(x, y, z);
@@ -71,7 +70,7 @@ function interact(event) {
         }
     }
     if (positions.length == 0) {
-        tellPlayer(player, '&eThere are no blocks to process, or this tool is worn out.');
+        tellPlayer(player, '&eThere are no blocks to process.');
         return;
     }
 
@@ -113,13 +112,8 @@ function interact(event) {
     }
 
     var tool = held.copy();
-    damage += positions.length * recipe.Tool.DamagePerBlock;
-    if (damage >= recipe.Tool.MaxDamage) {
-        player.setMainhandItem(world.createItem('minecraft:air', 0, 1));
-    } else {
-        tool.setItemDamage(damage);
-        player.setMainhandItem(tool);
-    }
+    tool.setItemDamage(damage + positions.length * recipe.Tool.DamagePerBlock);
+    player.setMainhandItem(tool);
 
     tellPlayer(player, '&aProcessed ' + positions.length + ' block(s) into ' + recipe.DisplayName + '.');
 }
