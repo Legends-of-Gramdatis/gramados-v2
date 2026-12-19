@@ -45,10 +45,6 @@ function interact(event) {
         return;
     }
     var recipe = REGION_PROCESSING_CONFIG.Recipes[recipeId];
-    if (held.getName() != recipe.Tool.Item) {
-        tellPlayer(player, '&cThis tool cannot be used in this yard.');
-        return;
-    }
 
     var regionData = loadRegionData(region);
     var world = npc.getWorld();
