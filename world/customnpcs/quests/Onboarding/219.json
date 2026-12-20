@@ -1,6 +1,6 @@
 {
     "CompleterNpc": "Edric Voss",
-    "NextQuestId": -1,
+    "NextQuestId": 220,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
@@ -41,5 +41,5 @@
         ]
     },
     "CompleteText": "Edric recommended visiting the Hiring Agency to discover the different professions available in Gramados. I should head there and see what opportunities await me.",
-    "NextQuestTitle": ""
+    "NextQuestTitle": "New Opportunities"
 }
