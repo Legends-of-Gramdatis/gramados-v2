@@ -87,5 +87,15 @@
             "completedQuestId": 190,
             "nextQuestId": 218
         }
-    ]
+    ],
+    "professionalProgress": {
+        "presentationQuestId": 221,
+        "employmentQuestId": 222,
+        "presentationCompletionQuestIds": [
+            117,
+            118,
+            119,
+            169
+        ]
+    }
 }

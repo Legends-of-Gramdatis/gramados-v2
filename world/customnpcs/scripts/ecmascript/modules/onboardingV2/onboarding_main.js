@@ -8,6 +8,9 @@ load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_state_
 
 load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_migration.js');
 
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js');
+
 var ONBOARDING_V2_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_config.json';
 
 function onboarding_continue_questline(player, config) {
@@ -89,5 +92,26 @@ function questTurnIn(event) {
                 event.player.getName() + ' ' +
                 JSON.stringify({text: waypoint}));
         }
+    }
+}
+
+// Reconcile persistent conditions after native quest chaining and job registration.
+// Player tick events are throttled; job data is read only while the employment objective is active.
+function tick(event) {
+    var player = event.player;
+    if (player.getWorld().getTotalTime() % 20 !== 0) return;
+    var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
+    var progress = config.professionalProgress;
+    if (!progress) return;
+    if (player.hasActiveQuest(progress.presentationQuestId)) {
+        for (var i = 0; i < progress.presentationCompletionQuestIds.length; i++) {
+            if (player.hasFinishedQuest(progress.presentationCompletionQuestIds[i])) {
+                complete_gameplay_quest(player, 'workplace_presentation_completed');
+                break;
+            }
+        }
+    }
+    if (player.hasActiveQuest(progress.employmentQuestId) && getPlayerActiveJobDefinitions(player).length > 0) {
+        complete_gameplay_quest(player, 'employment_confirmed');
     }
 }

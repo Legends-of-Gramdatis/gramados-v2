@@ -64,5 +64,20 @@
             "questId": 190,
             "objectiveIndex": 1
         }
+    ],
+    "workplace_presentation_completed": [
+        {
+            "questId": 221
+        }
+    ],
+    "employment_confirmed": [
+        {
+            "questId": 222
+        }
+    ],
+    "professional_goods_sold": [
+        {
+            "questId": 223
+        }
     ]
 }
