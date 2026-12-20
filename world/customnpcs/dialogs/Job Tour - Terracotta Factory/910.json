@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 911,
                 "Title": "What other supplies will I need?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -49,7 +49,7 @@
     "OptionFaction2Points": 100,
     "DialogText": "Our clay comes from the materials wholesale at the quarry, which also supplies Blacksby Concrete.
 
-You can purchase clay blocks and clay balls there, depending on what you're planning to manufacture.",
+You can purchase clay blocks there. If you need clay balls, you'll have to obtain them by processing clay yourself.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
