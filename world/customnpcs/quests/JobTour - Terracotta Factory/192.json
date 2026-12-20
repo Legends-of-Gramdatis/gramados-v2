@@ -1,11 +1,11 @@
 {
     "CompleterNpc": "Hiring Manager",
-    "NextQuestId": 118,
+    "NextQuestId": 213,
     "RandomReward": 0b,
     "QuestRepeat": 0,
     "QuestCompletion": 1,
     "Title": "An Introduction to Terracotta",
-    "Text": "I would like to learn about working at the Gramados Terracotta Factory. I need to obtain the location of the workplace from the Hiring Manager.",
+    "Text": "I would like to discover what working at the Gramados Terracotta Factory involves. The Hiring Manager can provide me with the location of the workplace.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -32,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796562078816L,
+        "TimePast": 1797783087928L,
         "Time": 0L,
         "Subject": ""
     },
@@ -40,6 +40,6 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "The Hiring Manager has provided me with the location of the Terracotta Factory. I am ready to visit the workplace.",
-    "NextQuestTitle": "At the Terracotta Factory"
+    "CompleteText": "I now know where to find the Terracotta Factory. I can follow the waypoint to visit the workplace and meet its representative.",
+    "NextQuestTitle": "Beneath the Three Chimneys"
 }

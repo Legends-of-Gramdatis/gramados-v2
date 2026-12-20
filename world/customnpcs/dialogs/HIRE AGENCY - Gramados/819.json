@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 61,
-                "Title": "I would like to register as a Terracotta Factory Worker.",
+                "Title": "I would like to become a Terracotta Factory Worker.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -57,7 +57,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": 61,
     "OptionFaction2Points": 100,
-    "DialogText": "You have visited the Gramados Terracotta Factory and are eligible to apply for a position there. Registration will give you access to the factory's facilities, suppliers and export market.",
+    "DialogText": "You've completed your visit to the Terracotta Factory and are now eligible to register for the position.
+
+Registration will grant you access to the production facilities and allow you to sell your finished products through the factory's export market.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -74,7 +76,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1797108744245L,
+        "TimePast": 1797782928924L,
         "Time": 0L,
         "Subject": ""
     }

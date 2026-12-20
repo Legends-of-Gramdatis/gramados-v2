@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 810,
-                "Title": "Can I visit the factory?",
+                "Title": "I would like to visit the Terracotta Factory.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -57,9 +57,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "The Gramados Terracotta Factory produces bricks, pots and other terracotta goods using clay, fuel and other materials.
+    "DialogText": "The Gramados Terracotta Factory manufactures construction materials for the island's economy. Workers prepare raw clay, operate industrial kilns and process their production into finished building materials.
 
-Workers can choose which products to manufacture and adapt their production to the materials available and the demands of the export market.",
+The factory provides the machinery, while workers are responsible for purchasing supplies and organizing their production.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -76,7 +76,7 @@ Workers can choose which products to manufacture and adapt their production to t
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796559732617L,
+        "TimePast": 1797782830827L,
         "Time": 0L,
         "Subject": ""
     }
