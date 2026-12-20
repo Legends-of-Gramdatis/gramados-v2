@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 946,
                 "Title": "How can I improve my profits?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 942,
                 "Title": "I have another question about finished products.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 5,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 925,
                 "Title": "I have another question.",
                 "DialogColor": 14737632,
                 "OptionType": 1
