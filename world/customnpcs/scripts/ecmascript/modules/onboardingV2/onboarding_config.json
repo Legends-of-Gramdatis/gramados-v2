@@ -48,6 +48,12 @@
                 "set": "Wholesalers",
                 "marker": "marker_3"
             }
+        ],
+        "219": [
+            {
+                "set": "Services",
+                "marker": "marker_24"
+            }
         ]
     },
     "legacyPhaseQuests": {
