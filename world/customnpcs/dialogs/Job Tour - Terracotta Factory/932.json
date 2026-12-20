@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 933,
                 "Title": "What should I do with the clay offcuts?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 936,
                 "Title": "How do I load the unfired bricks into a kiln?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -26,7 +26,7 @@
             "OptionSlot": 4,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 931,
                 "Title": "I have another question about clay preparation.",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -36,7 +36,7 @@
             "OptionSlot": 5,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 925,
                 "Title": "I have another question.",
                 "DialogColor": 14737632,
                 "OptionType": 1

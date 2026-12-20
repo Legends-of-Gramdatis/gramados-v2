@@ -19,7 +19,7 @@
                 "Dialog": -1,
                 "Title": "Talk",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         },
         {
@@ -67,7 +67,7 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Of course. I'll mark the materials wholesale on your map.
+    "DialogText": "The materials wholesale is listed on the island map. Look for Concrete Materials Wholesale.
 
 Look for Gerald Claybourne once you arrive there.",
     "AvailabilityQuest4Id": -1,

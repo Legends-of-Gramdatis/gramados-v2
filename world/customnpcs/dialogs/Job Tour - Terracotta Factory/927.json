@@ -6,7 +6,7 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 930,
                 "Title": "Could you show me where the wholesale is located?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -16,7 +16,7 @@
             "OptionSlot": 1,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": -1,
+                "Dialog": 934,
                 "Title": "What is the difference between clay blocks and clay balls?",
                 "DialogColor": 14737632,
                 "OptionType": 1
@@ -29,7 +29,7 @@
                 "Dialog": -1,
                 "Title": "Talk",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         },
         {
@@ -89,7 +89,7 @@
     "OptionFaction2Points": 100,
     "DialogText": "The materials wholesale at the quarry supplies both our factory and Blacksby Concrete. Gerald Claybourne handles the supplies intended for our workers.
 
-You can purchase the clay you'll need directly from him.",
+You can purchase clay blocks directly from him. Clay balls must be obtained by processing clay.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
