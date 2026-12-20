@@ -35,6 +35,7 @@ function onboarding_continue_questline(player, config) {
 function login(event) {
     var player = event.player;
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
+    onboarding_check_professional_progress(player, config);
     if (has_onboarding_v2_data(player)) {
         onboarding_continue_questline(player, config);
         return;
@@ -66,6 +67,7 @@ function login(event) {
 function questTurnIn(event) {
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
     var questId = event.quest.getId();
+    onboarding_check_professional_progress(event.player, config, questId);
 
     if (questId === config.hotelQuestId) {
         onboarding_complete_hotel_quest(event.player);
@@ -95,27 +97,13 @@ function questTurnIn(event) {
     }
 }
 
-// Reconcile persistent conditions after native quest chaining and job registration.
-// Player tick events are throttled; job data is read only while the employment objective is active.
-var onboardingProfessionalLastCheck = {};
-
-function logout(event) {
-    delete onboardingProfessionalLastCheck[String(event.player.getUUID())];
-}
-
-function tick(event) {
-    var player = event.player;
-    var uuid = String(player.getUUID());
-    var now = player.getWorld().getTotalTime();
-    var last = onboardingProfessionalLastCheck[uuid];
-    if (last !== undefined && now >= last && now - last < 20) return;
-    onboardingProfessionalLastCheck[uuid] = now;
-    var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
+function onboarding_check_professional_progress(player, config, completedQuestId) {
     var progress = config.professionalProgress;
     if (!progress) return;
     if (player.hasActiveQuest(progress.presentationQuestId)) {
         for (var i = 0; i < progress.presentationCompletionQuestIds.length; i++) {
-            if (player.hasFinishedQuest(progress.presentationCompletionQuestIds[i])) {
+            var id = progress.presentationCompletionQuestIds[i];
+            if (id === completedQuestId || player.hasFinishedQuest(id)) {
                 complete_gameplay_quest(player, 'workplace_presentation_completed');
                 break;
             }

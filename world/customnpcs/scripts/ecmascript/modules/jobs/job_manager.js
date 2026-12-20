@@ -13,6 +13,7 @@ var tick_counter = 1;
 
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js");
+load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_tracking.js");
@@ -661,6 +662,7 @@ function add_job_to_player(player, job, source) {
         var reasonGrant = source || "unspecified";
         logToFile("economy", player.getName() + " granted job '" + displayGrant + "' (ID:" + id + ") in " + job["Region"] + " [" + job["Type"] + "] via " + reasonGrant + ".");
     } catch (e) { /* no-op */ }
+    complete_gameplay_quest(player, "employment_confirmed");
     return true;
 }
 
