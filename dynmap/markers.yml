@@ -4070,9 +4070,9 @@ sets:
                 world: world
                 markup: false
                 icon: shopping_factory
-                x: -2071.0
-                y: 77.0
-                z: 109.0
+                x: -2080.0
+                y: 76.0
+                z: 101.0
                 label: Gramados Terracotta Factory
             marker_4:
                 world: world

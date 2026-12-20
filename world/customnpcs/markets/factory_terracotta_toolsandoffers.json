@@ -2,17 +2,53 @@
     "TraderCurrency": {
         "NpcMiscInv": [
             {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:money",
+                "Count": 3b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§e10G"
+                        ],
+                        "Name": "§2§lMoney§r"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 1b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:money",
+                "Count": 4b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§e10G"
+                        ],
+                        "Name": "§2§lMoney§r"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
                 "Slot": 3b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "variedcommodities:coin_iron",
+                "id": "variedcommodities:money",
                 "Count": 1b,
                 "tag": {
                     "display": {
                         "Lore": [
-                            "§e1G"
+                            "§e10G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -26,7 +62,7 @@
                     }
                 },
                 "id": "variedcommodities:money",
-                "Count": 1b,
+                "Count": 2b,
                 "tag": {
                     "display": {
                         "Lore": [
@@ -43,12 +79,12 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "variedcommodities:coin_iron",
+                "id": "variedcommodities:money",
                 "Count": 1b,
                 "tag": {
                     "display": {
                         "Lore": [
-                            "§e1G"
+                            "§e5G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -61,26 +97,8 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "variedcommodities:coin_iron",
-                "Count": 8b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e1G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 7b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
                 "id": "variedcommodities:money",
-                "Count": 8b,
+                "Count": 6b,
                 "tag": {
                     "display": {
                         "Lore": [
@@ -97,48 +115,12 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "variedcommodities:coin_iron",
-                "Count": 8b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e1G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 9b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:coin_iron",
-                "Count": 16b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e1G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 10b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
                 "id": "variedcommodities:money",
-                "Count": 16b,
+                "Count": 1b,
                 "tag": {
                     "display": {
                         "Lore": [
-                            "§e10G"
+                            "§e5G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -151,12 +133,12 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "variedcommodities:coin_iron",
-                "Count": 16b,
+                "id": "variedcommodities:money",
+                "Count": 1b,
                 "tag": {
                     "display": {
                         "Lore": [
-                            "§e1G"
+                            "§e5G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -170,13 +152,38 @@
     "TraderSold": {
         "NpcMiscInv": [
             {
+                "Slot": 0b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "minecraft:flint_and_steel",
+                "Count": 1b,
+                "Damage": 0s
+            },
+            {
+                "Slot": 1b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:orb",
+                "Count": 64b,
+                "tag": {
+                    "display": {
+                        "Name": "§fMortar"
+                    }
+                },
+                "Damage": 7s
+            },
+            {
                 "Slot": 3b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "minecraft:clay_ball",
-                "Count": 4b,
+                "id": "minecraft:coal",
+                "Count": 10b,
                 "Damage": 0s
             },
             {
@@ -185,19 +192,14 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "minecraft:clay",
-                "Count": 4b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 5b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
+                "id": "variedcommodities:orb",
+                "Count": 32b,
+                "tag": {
+                    "display": {
+                        "Name": "§fMortar"
                     }
                 },
-                "id": "minecraft:dirt",
-                "Count": 4b,
-                "Damage": 0s
+                "Damage": 7s
             },
             {
                 "Slot": 6b,
@@ -205,18 +207,8 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "minecraft:clay_ball",
-                "Count": 32b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 7b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "minecraft:clay",
-                "Count": 32b,
+                "id": "minecraft:coal",
+                "Count": 64b,
                 "Damage": 0s
             },
             {
@@ -225,28 +217,14 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "minecraft:dirt",
-                "Count": 32b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 9b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
+                "id": "minecraft:wooden_sword",
+                "Count": 1b,
+                "tag": {
+                    "region_processing_tool": "clay_blocks",
+                    "display": {
+                        "Name": "§bClay Blocks Tool"
                     }
                 },
-                "id": "minecraft:clay_ball",
-                "Count": 64b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 10b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "minecraft:clay",
-                "Count": 64b,
                 "Damage": 0s
             },
             {
@@ -255,8 +233,14 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "minecraft:dirt",
-                "Count": 64b,
+                "id": "minecraft:wooden_hoe",
+                "Count": 1b,
+                "tag": {
+                    "region_processing_tool": "unfired_bricks",
+                    "display": {
+                        "Name": "§bUnfired Bricks Tool"
+                    }
+                },
                 "Damage": 0s
             }
         ]
