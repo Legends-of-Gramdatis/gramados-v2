@@ -8,7 +8,7 @@
                     }
                 },
                 "id": "variedcommodities:money",
-                "Count": 2b,
+                "Count": 3b,
                 "tag": {
                     "display": {
                         "Lore": [
@@ -38,31 +38,13 @@
                 "Damage": 0s
             },
             {
-                "Slot": 2b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:money",
-                "Count": 1b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e10G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
                 "Slot": 3b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
                 },
                 "id": "variedcommodities:money",
-                "Count": 3b,
+                "Count": 1b,
                 "tag": {
                     "display": {
                         "Lore": [
@@ -93,6 +75,24 @@
             },
             {
                 "Slot": 5b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:money",
+                "Count": 1b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§e5G"
+                        ],
+                        "Name": "§2§lMoney§r"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 6b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
@@ -110,25 +110,7 @@
                 "Damage": 0s
             },
             {
-                "Slot": 6b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:money",
-                "Count": 4b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e10G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 10b,
+                "Slot": 8b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
@@ -146,7 +128,7 @@
                 "Damage": 0s
             },
             {
-                "Slot": 13b,
+                "Slot": 11b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
@@ -159,87 +141,6 @@
                             "§e5G"
                         ],
                         "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 15b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:money",
-                "Count": 3b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e10G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 16b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:money",
-                "Count": 1b,
-                "tag": {
-                    "display": {
-                        "Lore": [
-                            "§e5G"
-                        ],
-                        "Name": "§2§lMoney§r"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 18b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:coin_wood",
-                "Count": 1b,
-                "tag": {
-                    "display": {
-                        "Name": "§fClay Block Offer (lvl1)"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 21b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:coin_wood",
-                "Count": 1b,
-                "tag": {
-                    "display": {
-                        "Name": "§fClay Block Offer (lvl2)"
-                    }
-                },
-                "Damage": 0s
-            },
-            {
-                "Slot": 24b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "variedcommodities:coin_wood",
-                "Count": 1b,
-                "tag": {
-                    "display": {
-                        "Name": "§fClay Block Offer (lvl3)"
                     }
                 },
                 "Damage": 0s
@@ -256,8 +157,8 @@
                     "customnpcs:itemscripteddata": {
                     }
                 },
-                "id": "minecraft:clay",
-                "Count": 16b,
+                "id": "minecraft:flint_and_steel",
+                "Count": 1b,
                 "Damage": 0s
             },
             {
@@ -276,23 +177,13 @@
                 "Damage": 7s
             },
             {
-                "Slot": 2b,
+                "Slot": 3b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
                 },
                 "id": "minecraft:coal",
                 "Count": 10b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 3b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "minecraft:clay",
-                "Count": 32b,
                 "Damage": 0s
             },
             {
@@ -311,7 +202,7 @@
                 "Damage": 7s
             },
             {
-                "Slot": 5b,
+                "Slot": 6b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
@@ -321,17 +212,7 @@
                 "Damage": 0s
             },
             {
-                "Slot": 6b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "minecraft:clay",
-                "Count": 64b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 13b,
+                "Slot": 8b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
@@ -347,17 +228,7 @@
                 "Damage": 0s
             },
             {
-                "Slot": 15b,
-                "ForgeCaps": {
-                    "customnpcs:itemscripteddata": {
-                    }
-                },
-                "id": "minecraft:flint_and_steel",
-                "Count": 1b,
-                "Damage": 0s
-            },
-            {
-                "Slot": 16b,
+                "Slot": 11b,
                 "ForgeCaps": {
                     "customnpcs:itemscripteddata": {
                     }
