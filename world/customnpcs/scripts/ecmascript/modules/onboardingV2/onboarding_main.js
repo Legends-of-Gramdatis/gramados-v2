@@ -97,9 +97,19 @@ function questTurnIn(event) {
 
 // Reconcile persistent conditions after native quest chaining and job registration.
 // Player tick events are throttled; job data is read only while the employment objective is active.
+var onboardingProfessionalLastCheck = {};
+
+function logout(event) {
+    delete onboardingProfessionalLastCheck[String(event.player.getUUID())];
+}
+
 function tick(event) {
     var player = event.player;
-    if (player.getWorld().getTotalTime() % 20 !== 0) return;
+    var uuid = String(player.getUUID());
+    var now = player.getWorld().getTotalTime();
+    var last = onboardingProfessionalLastCheck[uuid];
+    if (last !== undefined && now >= last && now - last < 20) return;
+    onboardingProfessionalLastCheck[uuid] = now;
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
     var progress = config.professionalProgress;
     if (!progress) return;
