@@ -20,6 +20,16 @@
             "Item": "forestry:charcoal",
             "Damage": 0,
             "Units": 10
+        },
+        {
+            "Item": "immersiveengineering:material",
+            "Damage": 6,
+            "Units": 2
+        },
+        {
+            "Item": "immersiveengineering:stone_decoration",
+            "Damage": 3,
+            "Units": 20
         }
     ],
     "FireLighters": [
