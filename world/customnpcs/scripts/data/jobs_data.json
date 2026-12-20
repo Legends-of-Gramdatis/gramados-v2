@@ -183,7 +183,10 @@
             "Region": "Gramados",
             "Title": "Gramados Terracotta Factory Worker",
             "Perms": [
-                "permission_regions.Gramados_material_factory_terracotta"
+                "permission_regions.Gramados_material_factory_terracotta",
+                "permission_regions.Gramados_GramadosCity_RegrimoStreet_12_GramadosTerracotta_ProcessYard1",
+                "permission_regions.Gramados_GramadosCity_RegrimoStreet_12_GramadosTerracotta_ProcessYard2",
+                "permission_regions.Gramados_GramadosCity_RegrimoStreet_12_GramadosTerracotta_ProcessYard3"
             ],
             "MarketAccessDeniedText": "Terracotta deliveries must come directly from certified workers of the Gramados Terracotta Factory.",
             "Markets": [
