@@ -1,0 +1,42 @@
+{
+    "CompleterNpc": "Edric Voss",
+    "NextQuestId": 219,
+    "QuestLocation3": "",
+    "RandomReward": 0b,
+    "QuestLocation2": "",
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "A Job Well Done",
+    "Text": "Edric entrusted me with some of the hotel's renovation materials. Now that I've managed to sell them, I should return to the State Hotel and tell him how it went.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 3,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1797800603623L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've returned to the State Hotel. I should speak with Edric about my experience in the recycling district.",
+    "NextQuestTitle": "Making a Living",
+    "QuestLocation": "State Hotel loading bay"
+}
