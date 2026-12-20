@@ -16,7 +16,7 @@
     },
     "Gramados Industrial Terracotta": {
         "stock_multiplier": 1,
-        "stock_flexibility": 0,
+        "stock_flexibility": 1,
         "variety_bonus": 0.05
     },
     "Greenfield Farming": {
