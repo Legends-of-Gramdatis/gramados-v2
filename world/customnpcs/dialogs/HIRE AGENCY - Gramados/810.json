@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "I will go and visit the Terracotta Factory.",
+                "Title": "I'll head there now.",
                 "DialogColor": 14737632,
                 "OptionType": 0
             }
@@ -47,9 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Of course! The Terracotta Factory is located in Gramados City's industrial district, not far from the Concrete Factory.
+    "DialogText": "Certainly! I'll provide you with the location of the factory. Once there, speak with Arthur Clayford, the factory foreman.
 
-I will provide you with its location. Once you have visited the workplace, you can return here if you wish to register.",
+You can return here to register for the position once you've completed your visit.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -66,7 +66,7 @@ I will provide you with its location. Once you have visited the workplace, you c
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796566686067L,
+        "TimePast": 1797782884276L,
         "Time": 0L,
         "Subject": ""
     }

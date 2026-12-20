@@ -1,13 +1,11 @@
 {
-    "CompleterNpc": "Hiring Manager",
+    "CompleterNpc": "Bernard Whitmore",
     "NextQuestId": 120,
-    "QuestLocation3": "",
     "RandomReward": 0b,
-    "QuestLocation2": "",
     "QuestRepeat": 0,
     "QuestCompletion": 1,
-    "Title": "At the Terracotta Factory",
-    "Text": "I need to visit the Gramados Terracotta Factory to discover where terracotta goods are produced. I can follow the waypoint provided by the Hiring Manager.",
+    "Title": "Ready for Export",
+    "Text": "I need to speak with Bernard Whitmore at the factory's export department, near the loading area. He can explain how finished products are prepared for delivery and sold through the factory's market.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -18,8 +16,14 @@
     },
     "RewardExp": 0,
     "QuestCommand": "",
+    "QuestDialogs": [
+        {
+            "Integer": 924,
+            "Slot": 0
+        }
+    ],
     "ModRev": 18,
-    "Type": 3,
+    "Type": 1,
     "QuestMail": {
         "Sender": "",
         "BeenRead": 0b,
@@ -28,7 +32,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1796768682303L,
+        "TimePast": 1797784211976L,
         "Time": 0L,
         "Subject": ""
     },
@@ -36,7 +40,6 @@
         "NpcMiscInv": [
         ]
     },
-    "CompleteText": "I have reached the Terracotta Factory. I now know where I would be working if I decided to become a Terracotta Factory Worker.",
-    "NextQuestTitle": "Back to the Hiring Agency",
-    "QuestLocation": "Gramados Terracotta Factory"
+    "CompleteText": "I've discovered how the Terracotta Factory operates, from preparing raw clay to exporting finished construction materials. I can now return to the Hiring Agency if I wish to become a Terracotta Factory Worker.",
+    "NextQuestTitle": "Back to the Hiring Agency"
 }
