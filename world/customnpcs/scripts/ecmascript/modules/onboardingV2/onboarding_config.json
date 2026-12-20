@@ -48,6 +48,12 @@
                 "set": "Wholesalers",
                 "marker": "marker_3"
             }
+        ],
+        "219": [
+            {
+                "set": "Services",
+                "marker": "marker_24"
+            }
         ]
     },
     "legacyPhaseQuests": {
@@ -76,5 +82,20 @@
             190
         ]
     },
-    "questContinuations": []
+    "questContinuations": [
+        {
+            "completedQuestId": 190,
+            "nextQuestId": 218
+        }
+    ],
+    "professionalProgress": {
+        "presentationQuestId": 221,
+        "employmentQuestId": 222,
+        "presentationCompletionQuestIds": [
+            117,
+            118,
+            119,
+            169
+        ]
+    }
 }

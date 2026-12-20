@@ -1,0 +1,49 @@
+{
+    "CompleterNpc": "Hiring Manager",
+    "NextQuestId": 222,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "Learning a Trade",
+    "Text": "Before deciding how I want to earn a living, I should discover how one of Gramados' workplaces operates.
+
+The Hiring Manager can arrange visits to local factories and sawmills. I should choose a profession that interests me and complete its workplace presentation.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1797802349773L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've discovered how one of Gramados' workplaces operates, from obtaining supplies to selling finished products.
+
+I now have a better understanding of what working in a local industry involves. I can continue discovering other workplaces or decide which profession suits me.",
+    "NextQuestTitle": "A Working Citizen",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Complete a workplace presentation"
+        }
+    ]
+}

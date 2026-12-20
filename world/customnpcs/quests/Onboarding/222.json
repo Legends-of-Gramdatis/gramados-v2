@@ -1,0 +1,49 @@
+{
+    "CompleterNpc": "Hiring Manager",
+    "NextQuestId": 223,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "A Working Citizen",
+    "Text": "It's time to put what I've learned into practice. I can return to the Hiring Agency to register for one of the professions I've discovered.
+
+If I'm already employed, I can continue working in my current profession or consider a different one.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1797802437624L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I'm officially employed in Gramados. I now have the opportunity to earn a living through my profession.
+
+All that remains is to put my knowledge into practice and make a successful delivery.",
+    "NextQuestTitle": "The Fruits of My Labour",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Be registered for employment"
+        }
+    ]
+}

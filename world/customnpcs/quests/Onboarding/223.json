@@ -1,0 +1,53 @@
+{
+    "CompleterNpc": "Hiring Manager",
+    "NextQuestId": -1,
+    "RandomReward": 0b,
+    "QuestRepeat": 0,
+    "QuestCompletion": 1,
+    "Title": "The Fruits of My Labour",
+    "Text": "I should obtain the necessary supplies, produce some goods through my profession and prepare them for delivery.
+
+Once my production is ready, I should sell it through my workplace's export market and earn some money from my work.",
+    "QuestFactionPoints": {
+        "DecreaseFaction1Points": 0b,
+        "OptionFaction2Points": 100,
+        "OptionFactions1": -1,
+        "OptionFactions2": -1,
+        "OptionFaction1Points": 100,
+        "DecreaseFaction2Points": 0b
+    },
+    "RewardExp": 0,
+    "QuestCommand": "",
+    "ModRev": 18,
+    "Type": 5,
+    "QuestMail": {
+        "Sender": "",
+        "BeenRead": 0b,
+        "Message": {
+        },
+        "MailItems": [
+        ],
+        "MailQuest": -1,
+        "TimePast": 1797802508321L,
+        "Time": 0L,
+        "Subject": ""
+    },
+    "Rewards": {
+        "NpcMiscInv": [
+        ]
+    },
+    "CompleteText": "I've successfully sold the products of my own work and earned some money!
+
+Not so long ago, I was arriving in Gramados with little idea of where to go or what to do. Now I have somewhere to stay, a way to earn a living and a better understanding of how things work around here.
+
+There is still so much of Gramados I haven't seen. Other towns, unfamiliar landscapes, different professions and people I have yet to meet.
+
+Perhaps it's time I ventured a little further.",
+    "NextQuestTitle": "",
+    "QuestManual": [
+        {
+            "Value": 1,
+            "Slot": "Sell professional goods"
+        }
+    ]
+}

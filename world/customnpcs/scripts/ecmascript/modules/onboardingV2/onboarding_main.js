@@ -8,6 +8,9 @@ load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_state_
 
 load('world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_migration.js');
 
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js');
+
 var ONBOARDING_V2_CONFIG_PATH = 'world/customnpcs/scripts/ecmascript/modules/onboardingV2/onboarding_config.json';
 
 function onboarding_continue_questline(player, config) {
@@ -32,6 +35,7 @@ function onboarding_continue_questline(player, config) {
 function login(event) {
     var player = event.player;
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
+    onboarding_check_professional_progress(player, config);
     if (has_onboarding_v2_data(player)) {
         onboarding_continue_questline(player, config);
         return;
@@ -63,6 +67,7 @@ function login(event) {
 function questTurnIn(event) {
     var config = loadJson(ONBOARDING_V2_CONFIG_PATH);
     var questId = event.quest.getId();
+    onboarding_check_professional_progress(event.player, config, questId);
 
     if (questId === config.hotelQuestId) {
         onboarding_complete_hotel_quest(event.player);
@@ -89,5 +94,22 @@ function questTurnIn(event) {
                 event.player.getName() + ' ' +
                 JSON.stringify({text: waypoint}));
         }
+    }
+}
+
+function onboarding_check_professional_progress(player, config, completedQuestId) {
+    var progress = config.professionalProgress;
+    if (!progress) return;
+    if (player.hasActiveQuest(progress.presentationQuestId)) {
+        for (var i = 0; i < progress.presentationCompletionQuestIds.length; i++) {
+            var id = progress.presentationCompletionQuestIds[i];
+            if (id === completedQuestId || player.hasFinishedQuest(id)) {
+                complete_gameplay_quest(player, 'workplace_presentation_completed');
+                break;
+            }
+        }
+    }
+    if (player.hasActiveQuest(progress.employmentQuestId) && getPlayerActiveJobDefinitions(player).length > 0) {
+        complete_gameplay_quest(player, 'employment_confirmed');
     }
 }

@@ -388,3 +388,27 @@ function getRegionNameThatGrantedJob(player, jobId) {
     }
     return owned_regions;
 }
+
+// Current registered jobs, excluding historical jobs and tag-only dialogs.
+function getPlayerActiveJobDefinitions(player) {
+    var data = loadJson(JOBS_DATA_PATH);
+    var record = data && data[player.getUUID()];
+    var active = record && record.ActiveJobs;
+    var result = [];
+    if (!active) return result;
+    for (var key in active) {
+        var id = Number(active[key].JobID || key);
+        var job = getJobById(id);
+        if (job && player.hasReadDialog(id) &&
+            (!job.JobQuit || !player.hasReadDialog(job.JobQuit))) result.push(job);
+    }
+    return result;
+}
+
+function playerHasRegisteredJobForMarket(player, marketName) {
+    var jobs = getPlayerActiveJobDefinitions(player);
+    for (var i = 0; i < jobs.length; i++) {
+        if (jobs[i].Markets && jobs[i].Markets.indexOf(marketName) !== -1) return true;
+    }
+    return false;
+}

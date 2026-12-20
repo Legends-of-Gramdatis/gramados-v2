@@ -8,6 +8,8 @@ load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_emotes.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_modifiers.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js");
 
+load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js");
+
 // Data files
 var MARKET_DATA = "world/customnpcs/scripts/data_auto/markets.json";
 var MARKET_CONFIG = "world/customnpcs/scripts/data/market_config.json";
@@ -565,6 +567,10 @@ function completeDelivery(player, item, delivery, containerType) {
     }
 
     generateMoneyForPlayer(player.getWorld(), totalEarnings, player);
+
+    if (totalEarnings > 0 && playerHasRegisteredJobForMarket(player, activeMarketName)) {
+        complete_gameplay_quest(player, "professional_goods_sold");
+    }
 }
 
 /* -------------------------------------------------------------------------- */
