@@ -26,11 +26,11 @@
                     }
                 },
                 "id": "variedcommodities:money",
-                "Count": 2b,
+                "Count": 4b,
                 "tag": {
                     "display": {
                         "Lore": [
-                            "§e20G"
+                            "§e10G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -80,11 +80,11 @@
                     }
                 },
                 "id": "variedcommodities:money",
-                "Count": 1b,
+                "Count": 2b,
                 "tag": {
                     "display": {
                         "Lore": [
-                            "§e20G"
+                            "§e10G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -157,6 +157,24 @@
                     "display": {
                         "Lore": [
                             "§e5G"
+                        ],
+                        "Name": "§2§lMoney§r"
+                    }
+                },
+                "Damage": 0s
+            },
+            {
+                "Slot": 15b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "variedcommodities:money",
+                "Count": 3b,
+                "tag": {
+                    "display": {
+                        "Lore": [
+                            "§e10G"
                         ],
                         "Name": "§2§lMoney§r"
                     }
@@ -326,6 +344,16 @@
                         "Name": "§bClay Blocks Tool"
                     }
                 },
+                "Damage": 0s
+            },
+            {
+                "Slot": 15b,
+                "ForgeCaps": {
+                    "customnpcs:itemscripteddata": {
+                    }
+                },
+                "id": "minecraft:flint_and_steel",
+                "Count": 1b,
                 "Damage": 0s
             },
             {
