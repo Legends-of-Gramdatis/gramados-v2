@@ -1,0 +1,51 @@
+{
+    "AdminItems": {
+        "profile": {
+            "Item": "variedcommodities:ingot_bronze",
+            "Name": "&bSwitch Region Profile",
+            "Description": "&8Cycles through available processing profiles."
+        },
+        "region": {
+            "Item": "minecraft:compass",
+            "Name": "&bLink Processing Region",
+            "Description": "&8Links the slime to its highest-priority region."
+        }
+    },
+    "Recipes": {
+        "unfired_bricks": {
+            "DisplayName": "Unfired Bricks",
+            "Tool": {
+                "Item": "minecraft:wooden_hoe",
+                "DamagePerBlock": 1
+            },
+            "Input": {
+                "Block": "minecraft:clay",
+                "Damage": 0,
+                "ParticleBlockId": 82
+            },
+            "OutputLootTable": "region_processing/terracotta_bricks.json"
+        },
+        "clay_blocks": {
+            "DisplayName": "Clay Blocks",
+            "Tool": {
+                "Item": "minecraft:wooden_sword",
+                "DamagePerBlock": 1
+            },
+            "Input": {
+                "Block": "minecraft:clay",
+                "Damage": 0,
+                "ParticleBlockId": 82
+            },
+            "OutputLootTable": "region_processing/terracotta_blocks.json"
+        }
+    },
+    "RegionProfiles": {
+        "terracotta_shaping_yard": {
+            "DisplayName": "Terracotta Shaping Yard",
+            "AllowedRecipes": [
+                "unfired_bricks",
+                "clay_blocks"
+            ]
+        }
+    }
+}
