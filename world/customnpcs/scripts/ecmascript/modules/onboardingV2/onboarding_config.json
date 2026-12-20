@@ -76,5 +76,10 @@
             190
         ]
     },
-    "questContinuations": []
+    "questContinuations": [
+        {
+            "completedQuestId": 190,
+            "nextQuestId": 218
+        }
+    ]
 }
