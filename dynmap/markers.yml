@@ -163,6 +163,8 @@ icons:
         label: transport_airport
     transport_bus:
         label: transport_bus
+    transport_stop_bus:
+        label: transport_stop_bus
     transport_ferry:
         label: transport_ferry
     transport_metro:
@@ -175,6 +177,88 @@ icons:
         label: transport_train
 
 sets:
+    Bus Stops:
+        hide: true
+        minzoom: 0
+        circles: {}
+        deficon: transport_stop_bus
+        areas: {}
+        label: Bus Stops
+        markers:
+            R01_1:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -2043.0
+                y: 74.0
+                z: -523.0
+                label: Citrus Alley - R01
+            R01_2:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -2453.0
+                y: 97.0
+                z: 500.0
+                label: Blackrode Town Hall - R01
+            R01_3:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -2507.0
+                y: 97.0
+                z: 1159.0
+                label: South Peaks - R01
+            R01_4:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -2754.0
+                y: 95.0
+                z: 849.0
+                label: Petrolton - R01
+            R01_5:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -1923.0
+                y: 75.0
+                z: 275.0
+                label: Gramados City Town Hall - R01
+            R01_6:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -1051.0
+                y: 74.0
+                z: 183.0
+                label: Gramados East Industrial - R01
+            R01_7:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -615.0
+                y: 75.0
+                z: -392.0
+                label: Bay Villas - R01
+            R01_8:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: 540.0
+                y: 94.0
+                z: -227.0
+                label: Aurora Pillars Bridge - R01
+            R01_9:
+                world: world
+                markup: false
+                icon: transport_stop_bus
+                x: -620.0
+                y: 75.0
+                z: -411.0
+                label: Bay Villas - R01
+        lines: {}
+        layerprio: 0
     Tech Shops:
         minzoom: 4
         hide: false
@@ -4030,14 +4114,14 @@ sets:
                 y: 104.0
                 z: 1996.0
                 label: Greater Gramados Channel Intergalactic Spaceport
-            marker_11:
-                world: world
-                markup: false
-                icon: transport_bus
-                x: -3250.0
-                y: 73.0
-                z: -8283.0
-                label: Bus Stop
+            # marker_11:
+            #     world: world
+            #     markup: false
+            #     icon: transport_bus
+            #     x: -3250.0
+            #     y: 73.0
+            #     z: -8283.0
+            #     label: Bus Stop
         lines: {}
         layerprio: 0
     Factories:
