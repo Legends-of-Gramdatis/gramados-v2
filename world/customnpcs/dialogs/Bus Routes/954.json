@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "Sorry, i'll pay it.",
+                "Title": "My apologies, I'll pay it now.",
                 "DialogColor": 14737632,
                 "OptionType": 0
             }
@@ -38,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "Gramados Bus Unpayed",
+    "DialogTitle": "Outstanding Fare",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,7 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Sorry, but you still haven't payed your previous ticket.",
+    "DialogText": "Hold on a moment! You haven't paid for your ticket yet.
+
+I'll need to collect the 2G fare before you can continue your journey.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -64,7 +66,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1798278247217L,
+        "TimePast": 1798283473500L,
         "Time": 0L,
         "Subject": ""
     }

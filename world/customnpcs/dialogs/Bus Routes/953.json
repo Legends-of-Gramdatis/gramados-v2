@@ -7,7 +7,7 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": -1,
-                "Title": "Ok",
+                "Title": "I'll pay the fare.",
                 "DialogColor": 14737632,
                 "OptionType": 3
             }
@@ -38,7 +38,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "Gramados Bus Purchase",
+    "DialogTitle": "Purchase a Bus Ticket",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -47,7 +47,9 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "It's 2g please",
+    "DialogText": "Certainly! That'll be 2G for a single journey along this route.
+
+Once you've paid, you can choose your destination. If you're connecting to another bus service, you'll need to purchase a separate ticket there.",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -64,7 +66,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1798278120215L,
+        "TimePast": 1798283442822L,
         "Time": 0L,
         "Subject": ""
     }

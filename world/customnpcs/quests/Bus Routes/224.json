@@ -3,10 +3,10 @@
     "NextQuestId": -1,
     "RandomReward": 0b,
     "QuestRepeat": 1,
-    "QuestCompletion": 0,
+    "QuestCompletion": 1,
     "IgnoreNBT": 0b,
-    "Title": "Gramados Bus",
-    "Text": "I need to pay ticket",
+    "Title": "Ticket to Ride",
+    "Text": "I need to pay the bus attendant 2G for a ticket. Once I've paid, I'll be able to travel to any bus stop I've previously discovered along this route.",
     "QuestFactionPoints": {
         "DecreaseFaction1Points": 0b,
         "OptionFaction2Points": 100,
@@ -27,7 +27,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1798278964375L,
+        "TimePast": 1798283528998L,
         "Time": 0L,
         "Subject": ""
     },
@@ -59,6 +59,6 @@
         ]
     },
     "LeaveItems": 0b,
-    "CompleteText": "I payed ticket",
+    "CompleteText": "I've paid my fare. All that's left is to choose my destination.",
     "NextQuestTitle": ""
 }

@@ -6,8 +6,8 @@
             "OptionSlot": 0,
             "Option": {
                 "DialogCommand": "",
-                "Dialog": 954,
-                "Title": "I have payed ticket",
+                "Dialog": 953,
+                "Title": "I'd like to purchase a ticket.",
                 "DialogColor": 14737632,
                 "OptionType": 1
             }
@@ -17,9 +17,9 @@
             "Option": {
                 "DialogCommand": "",
                 "Dialog": 953,
-                "Title": "Purchase Ticket",
+                "Title": "Talk",
                 "DialogColor": 14737632,
-                "OptionType": 1
+                "OptionType": 2
             }
         }
     ],
@@ -48,7 +48,7 @@
     "AvailabilityScoreboardValue": 1,
     "DialogDisableEsc": 0b,
     "AvailabilityFaction": 0,
-    "DialogTitle": "Gramados Bus Test",
+    "DialogTitle": "Gramados Island Bus Service",
     "AvailabilityDialog": 0,
     "AvailabilityScoreboard2Type": 1,
     "AvailabilityFaction2": 0,
@@ -57,7 +57,11 @@
     "DialogCommand": "",
     "AvailabilityDialogId": -1,
     "OptionFaction2Points": 100,
-    "DialogText": "Test",
+    "DialogText": "Good day! Welcome aboard the Gramados Island bus service.
+
+We serve several destinations across the island. A single ticket costs 2G and allows you to travel to any stop along this route that you have previously visited.
+
+Where are you heading today?",
     "AvailabilityQuest4Id": -1,
     "AvailabilityQuest3Id": -1,
     "AvailabilityQuest2Id": -1,
@@ -74,7 +78,7 @@
         "MailItems": [
         ],
         "MailQuest": -1,
-        "TimePast": 1798278065970L,
+        "TimePast": 1798283413474L,
         "Time": 0L,
         "Subject": ""
     }
