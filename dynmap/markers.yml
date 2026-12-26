@@ -205,9 +205,9 @@ sets:
                 world: world
                 markup: false
                 icon: transport_stop_bus
-                x: -2507.0
+                x: -2529.0
                 y: 97.0
-                z: 1159.0
+                z: 1148.0
                 label: South Peaks - R01
             R01_4:
                 world: world
