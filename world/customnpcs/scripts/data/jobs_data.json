@@ -202,6 +202,9 @@
             "Region": "Gramados",
             "Title": "Gramados Citrus Farmer",
             "Perms": [],
+            "AutoAssignPerms": [
+                "region_Gramados_Coutryside_CitrusRoad_18_MandervaleOrchard_Farm"
+            ],
             "Tags": [
                 "Farmer",
                 "Farmer_Fruits"
