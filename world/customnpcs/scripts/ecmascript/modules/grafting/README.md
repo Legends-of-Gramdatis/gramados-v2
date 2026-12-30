@@ -17,7 +17,7 @@ The citrus nursery sells the Orchard Grafter for 30 G and each cutting for 2 G.
 
 ## Citrus farmer rewards
 
-Starting the Gramados Citrus Farmer job grants the Citrus Farmer badge and unlocks `:lemon:` in chat. The job script registers the badge in world data on its first grant. Current farmers receive it when the job scripts initialize.
+The Gramados Citrus Farmer job links to the in-game badge `CitrusFarmer`. Set it up with the standard `!badge` commands. New and current farmers receive the badge and its chat emote on recruitment or job initialization once the badge exists.
 
 - **First Graft** unlocks `:grafter:` on the first successful graft.
 - **Branching Out** unlocks `:grafter_proven:` and awards one Proven Orchard Grafter at 50 successful grafts.

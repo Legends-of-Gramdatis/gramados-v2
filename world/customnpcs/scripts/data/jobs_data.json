@@ -201,12 +201,7 @@
             "JobName": "Farmer",
             "Region": "Gramados",
             "Title": "Gramados Citrus Farmer",
-            "StartBadge": {
-                "Id": "CitrusFarmer",
-                "Name": "Citrus Farmer",
-                "Emote": "lemon",
-                "Description": "&eI tend the citrus groves of Gramados Island."
-            },
+            "StartBadge": "CitrusFarmer",
             "Perms": [],
             "AutoAssignPerms": [
                 "region_Gramados_Coutryside_CitrusRoad_18_MandervaleOrchard_Farm"

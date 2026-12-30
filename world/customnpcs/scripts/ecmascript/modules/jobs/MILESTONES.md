@@ -185,7 +185,7 @@ Example:
 
 ## Job start badges and existing players
 
-A job can define a `StartBadge` in `jobs_data.json`. Its `Id`, `Name`, `Emote` and `Description` define a hidden, non-purchasable badge. Recruitment and job initialization grant the badge and its chat emote together. This keeps the reward specific to the job even when several jobs share a progression key.
+Create the badge in-game with the standard `!badge` commands, then set the job's optional `StartBadge` in `jobs_data.json` to its ID. Recruitment and job initialization grant the existing badge and its icon as a chat emote. If the ID is missing from world data, the player receives neither reward. The job still starts normally.
 
 The job manager calls `recheckAllJobMilestones(player)` during initialization. Newly met milestones use their configured rewards. For milestones already paid out, this recheck only synchronizes `emote` and `emotes` rewards. It never repeats paid loot or money.
 

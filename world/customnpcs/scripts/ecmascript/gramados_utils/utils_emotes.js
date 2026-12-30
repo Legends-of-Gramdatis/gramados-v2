@@ -116,19 +116,11 @@ function grantBadgeAndEmotes(player, badge, emotes) {
     }
 }
 
-// CustomServerTools reads badge definitions separately from player ownership.
-function grantJobStartBadge(player, badge) {
-    var data = getWorldData();
-    var key = "badge_" + badge.Id;
-    if (data.get(key) == null) {
-        var now = new Date().getTime();
-        data.put(key, JSON.stringify({
-            created: now, updated: now,
-            displayName: badge.Name, emote: badge.Emote, desc: badge.Description,
-            color: "white", hidden: true, forSale: false, price: 0, currency: "credit"
-        }));
-    }
-    grantBadgeAndEmotes(player, badge.Id, [badge.Emote]);
+// Job badges are created in-game. Their icon also unlocks the chat emote.
+function grantJobStartBadge(player, badgeId) {
+    var raw = getWorldData().get("badge_" + badgeId);
+    if (raw == null) return;
+    grantBadgeAndEmotes(player, badgeId, [JSON.parse(raw).emote]);
 }
 
 function giveBadge(player, badge) {

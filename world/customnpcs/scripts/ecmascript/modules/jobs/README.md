@@ -84,6 +84,10 @@ Jobs are defined in the `Jobs` array in `data/jobs_data.json`. Example:
 }
 ```
 
+### Job start badges
+
+Create and configure the badge in-game with `!badge`. To link it to a job, add only the optional `StartBadge` ID to that job in `jobs_data.json`, for example `"StartBadge": "CitrusFarmer"`. The badge's in-game icon determines the chat emote. An unknown ID grants nothing.
+
 ## Adding New Jobs
 
 1. Add the job definition to the `Jobs` array in `data/jobs_data.json`.
