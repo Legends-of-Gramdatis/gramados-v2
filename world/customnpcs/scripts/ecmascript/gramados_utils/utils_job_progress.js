@@ -39,11 +39,8 @@ function _jobProgressCreatePlayerData(player) {
 function loadJobProgressData(player) {
     _jobProgressEnsureDataDir();
     var path = _jobProgressGetPlayerPath(player);
+    if (!checkFileExists(path)) return _jobProgressCreatePlayerData(player);
     var data = loadJson(path);
-
-    if (!data) {
-        data = _jobProgressCreatePlayerData(player);
-    }
 
     if (!data.Jobs) data.Jobs = {};
     if (!data.Tags) data.Tags = {};

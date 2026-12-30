@@ -1,0 +1,30 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "forestry:grafter",
+                    "weight": 1,
+                    "functions": [
+                        {
+                            "function": "set_nbt",
+                            "tag": "{orchard_grafter:1b,display:{Name:\"§rOrchard Grafter\",Lore:[\"§7Right-click a trunk with a cutting in your offhand.\"]}}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "path": "grafting/proven_grafter.json",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}
