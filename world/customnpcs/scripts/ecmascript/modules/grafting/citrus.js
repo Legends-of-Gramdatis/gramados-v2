@@ -11,26 +11,27 @@ function citrusFruitBlocks() {
     return CITRUS_SAPLINGS.map(function(id) { return trees[id].fruit_block.block; });
 }
 
-// Normalise a click anywhere on the straight trunk to its lowest log.
-function citrusBase(world, block, tree) {
+// Normalise a click anywhere on the straight trunk to its highest connected log.
+function citrusTrunkTop(world, block, tree) {
     if (block.getName() != tree.trunk || block.getMetadata() != tree.meta) return null;
     var pos = iposToPos(block.getPos());
-    while (pos.y > 0) {
-        var below = world.getBlock(pos.x, pos.y - 1, pos.z);
-        if (below.getName() != tree.trunk || below.getMetadata() != tree.meta) break;
-        pos.y--;
+    while (pos.y < 255) {
+        var above = world.getBlock(pos.x, pos.y + 1, pos.z);
+        if (above.getName() != tree.trunk || above.getMetadata() != tree.meta) break;
+        pos.y++;
     }
     return pos;
 }
 
 // A symmetric tree may match several rotations, but must give one set of blocks.
-function citrusMatch(world, base, offsets, fruits) {
+function citrusMatch(world, top, offsets, fruits) {
     var match = null;
     for (var turn = 0; turn < 4; turn++) {
         var points = [], source = null;
         for (var i = 0; i < offsets.length; i++) {
             var d = offsets[i];
-            var p = {x: base.x + d[0], y: base.y + d[1], z: base.z + d[2]};
+            var p = {x: top.x + d[0], y: top.y + d[1], z: top.z + d[2]};
+            if (p.y < 0 || p.y > 255) break;
             var block = world.getBlock(p.x, p.y, p.z);
             var id = String(block.getName());
             if (fruits.indexOf(id) < 0 || (source && source !== id)) break;
@@ -127,14 +128,17 @@ function graftCitrus(player, block, tool, cutting) {
     }
     var tree = loadJson(CITRUS_TREE_PATH);
     if (!tree) return;
-    var base = citrusBase(world, block, tree);
-    if (!base) return tellPlayer(player, '&eUse the grafter on the trunk.');
+    if (tree.anchor !== 'top_log') {
+        return tellPlayer(player, '&cStaff must re-record the citrus template using the top log.');
+    }
+    var top = citrusTrunkTop(world, block, tree);
+    if (!top) return tellPlayer(player, '&eUse the grafter on the trunk.');
     var fruits = citrusFruitBlocks();
     var target = fruits[CITRUS_SAPLINGS.indexOf(String(cutting.getName()))];
-    var match = citrusMatch(world, base, tree.offsets, fruits);
+    var match = citrusMatch(world, top, tree.offsets, fruits);
     if (!match) return tellPlayer(player, '&cUnable to identify one complete citrus tree.');
     if (target === match.source) return tellPlayer(player, '&eThis tree already grows that fruit.');
-    if (!citrusFieldAccess(player, [base, iposToPos(block.getPos())].concat(match.points))) {
+    if (!citrusFieldAccess(player, [top, iposToPos(block.getPos())].concat(match.points))) {
         return tellPlayer(player, '&cYou need access to the whole tree in one orchard field.');
     }
     if (!citrusReplace(world, match, target)) {
@@ -149,6 +153,6 @@ function graftCitrus(player, block, tool, cutting) {
         tool.setItemDamage(damage);
         player.setMainhandItem(tool);
     }
-    spawnGrowthParticles(world, base.x, base.y, base.z);
+    spawnGrowthParticles(world, top.x, top.y, top.z);
     tellPlayer(player, '&aGraft successful. The new fruit will grow naturally.');
 }
