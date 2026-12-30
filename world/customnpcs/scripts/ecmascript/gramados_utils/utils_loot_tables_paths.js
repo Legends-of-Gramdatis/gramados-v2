@@ -37,3 +37,6 @@ var _LOOTTABLE_MODIFIER_VEGETATION_ORB = "modifiers/modifiers_vegetation_orbs.js
 var _LOOTTABLE_MODIFIER_VEGETATION_CONSUMABLE = "modifiers/modifiers_vegetation_consumable.json"
 
 var _LOOTTABLE_MODIFIER_CRATE = "modifiers/modifier_crate.json";
+
+var _LOOTTABLE_ORCHARD_GRAFTERS = "grafting/grafters.json";
+var _LOOTTABLE_CITRUS_CUTTINGS = "grafting/citrus_cuttings.json";

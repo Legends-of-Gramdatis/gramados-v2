@@ -757,6 +757,14 @@ function isPlayerInRegion(player, regionName) {
     return false;
 }
 
+// Same interaction rules as CustomServerTools Region.can(..., "interact").
+function canPlayerInteractInRegion(player, region) {
+    var data = loadRegionData(region);
+    var name = String(player.getName());
+    return data.allInteract || data.owner === name || includes(data.trusted, name)
+        || playerHasPermission(player, 'regions.' + region);
+}
+
 function getRegionPriority(region) {
     var data = loadRegionData(region);
     var p = parseInt(data.priority, 10);
@@ -787,25 +795,24 @@ function getAllRegionsAtPosition(pos) {
  * @returns {string|null} The name of the region with the highest priority, or null if none found.
 */
 function getRegionAtPosition(pos) {
-    var region_names = getAllRegions();
-    var prior_region = null;
-    var prior_priority = -Infinity;
-    for (var i = 0; i < region_names.length; i++) {
-        var name = region_names[i];
-        var data = loadRegionData(name);
-        if (!data || !data.positions || !data.positions.length) continue;
-        for (var j = 0; j < data.positions.length; j++) {
-            var sub = data.positions[j];
-            if (isWithinAABB(pos, sub.xyz1, sub.xyz2)) {
-                var prio = getRegionPriority(name);
-                if (prio > prior_priority) {
-                    prior_priority = prio;
-                    prior_region = name;
-                }
-            }
+    var matches = getTopRegionsAtPosition(pos, getAllRegionEntries());
+    return matches.length ? matches[0].name : null;
+}
+
+// Reuse one region snapshot for multi-block actions. Keep ties in world-data order.
+function getTopRegionsAtPosition(pos, regions) {
+    var matches = [], priority = -Infinity;
+    for (var i = 0; i < regions.length; i++) {
+        var region = regions[i], data = region.data;
+        if (data.priority < priority) continue;
+        if (!data.positions.some(function(sub) { return isWithinAABB(pos, sub.xyz1, sub.xyz2); })) continue;
+        if (data.priority > priority) {
+            priority = data.priority;
+            matches = [];
         }
+        matches.push(region);
     }
-    return prior_region;
+    return matches;
 }
 
 function getRegionAtEntity(entity) {

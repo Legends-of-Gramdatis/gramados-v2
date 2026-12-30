@@ -1,14 +1,16 @@
-// Loaded by the modifiers player tab and the one-time tree recorder.
-// Both load utils_farm_fruits.js for the HarvestCraft mapping.
-var CITRUS_TREE_PATH = 'world/customnpcs/scripts/data/citrus_tree.json';
-var CITRUS_SAPLINGS = [
-    'harvestcraft:lemon_sapling', 'harvestcraft:lime_sapling',
-    'harvestcraft:orange_sapling', 'harvestcraft:grapefruit_sapling'
-];
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_loot_tables_paths.js');
 
-function citrusFruitBlocks() {
-    var trees = loadJson(SAPLING_TO_TREE_JSON_PATH);
-    return CITRUS_SAPLINGS.map(function(id) { return trees[id].fruit_block.block; });
+var CITRUS_TREE_PATH = 'world/customnpcs/scripts/data/citrus_tree.json';
+
+function citrusFruitBlocks(trees) {
+    var cuttings = loadJson('world/loot_tables/' + _LOOTTABLE_CITRUS_CUTTINGS);
+    var fruits = [];
+    cuttings.pools.forEach(function(pool) {
+        pool.entries.forEach(function(entry) {
+            fruits.push(trees[entry.name].fruit_block.block);
+        });
+    });
+    return fruits;
 }
 
 // Normalise a click anywhere on the straight trunk to its highest connected log.
@@ -36,7 +38,6 @@ function citrusMatch(world, top, offsets, fruits) {
             var id = String(block.getName());
             if (fruits.indexOf(id) < 0 || (source && source !== id)) break;
             source = id;
-            p.stage = block.getMetadata();
             points.push(p);
         }
         if (points.length && points.length === offsets.length) {
@@ -49,101 +50,47 @@ function citrusMatch(world, top, offsets, fruits) {
     return match;
 }
 
-// Resolve protection once per graft instead of reading every region for each fruit.
-// Every point must belong to a field in the same winning region. Reject ties.
 function citrusFieldAccess(player, points) {
-    var names = getAllRegions(), winners = [];
-    var xs = points.map(function(p) { return p.x; });
-    var zs = points.map(function(p) { return p.z; });
-    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
-    var minZ = Math.min.apply(null, zs), maxZ = Math.max.apply(null, zs);
-    for (var i = 0; i < names.length; i++) {
-        var region = loadRegionData(names[i]);
-        if (!region || !region.positions) continue;
-        var priority = Number(region.priority) || 0;
-        for (var k = 0; k < region.positions.length; k++) {
-            var sub = region.positions[k], a = sub.xyz1, b = sub.xyz2;
-            if (!a || !b) continue;
-            if (Math.max(a[0], b[0]) < minX || Math.min(a[0], b[0]) > maxX ||
-                Math.max(a[2], b[2]) < minZ || Math.min(a[2], b[2]) > maxZ) continue;
-            for (var j = 0; j < points.length; j++) {
-                if (!isWithinAABB(points[j], a, b)) continue;
-                var best = winners[j];
-                if (!best || priority > best.priority) {
-                    winners[j] = {priority: priority, region: region, field: sub.type === 'field'};
-                } else if (priority === best.priority) {
-                    if (region !== best.region) best.tied = true;
-                    else if (sub.type === 'field') best.field = true;
-                }
-            }
-        }
+    var regions = getAllRegionEntries();
+    var plot;
+    for (var i = 0; i < points.length; i++) {
+        var pos = points[i], matches = getTopRegionsAtPosition(pos, regions);
+        if (matches.length !== 1 || (plot && matches[0] !== plot)) return false;
+        plot = matches[0];
+        if (!plot.data.positions.some(function(sub) {
+            return sub.type === 'field' && isWithinAABB(pos, sub.xyz1, sub.xyz2);
+        })) return false;
     }
-    for (var n = 0; n < points.length; n++) {
-        if (!winners[n] || winners[n].tied || !winners[n].field || winners[n].region !== winners[0].region) return false;
-    }
-    var plot = winners[0].region, name = String(player.getName());
-    return !!plot.owner && (plot.owner === name || (plot.trusted || []).indexOf(name) !== -1);
-}
-
-function citrusReplace(world, match, target) {
-    var points = match.points;
-    try {
-        for (var i = 0; i < points.length; i++) {
-            var p = points[i];
-            world.setBlock(p.x, p.y, p.z, target, 0);
-        }
-        // CustomNPCs setBlock has no success return value.
-        for (var j = 0; j < points.length; j++) {
-            var q = points[j], block = world.getBlock(q.x, q.y, q.z);
-            if (block.getName() != target || block.getMetadata() !== 0) throw new Error('Fruit placement failed');
-        }
-        return true;
-    } catch (error) {
-        for (var k = 0; k < points.length; k++) {
-            var old = points[k];
-            world.setBlock(old.x, old.y, old.z, match.source, old.stage);
-        }
-        return false;
-    }
+    return canPlayerInteractInRegion(player, plot.name);
 }
 
 function isOrchardGrafter(item) {
-    if (item.isEmpty()) return false;
-    var id = String(item.getName());
-    return (id === 'forestry:grafter' || id === 'forestry:grafter_proven')
-        && item.copy().getNbt().getBoolean('orchard_grafter');
+    return !item.isEmpty() && item.copy().getNbt().getBoolean('orchard_grafter')
+        && isItemInLootTable(_LOOTTABLE_ORCHARD_GRAFTERS, String(item.getName()));
 }
 
 function isCitrusCutting(item) {
-    return !item.isEmpty() && CITRUS_SAPLINGS.indexOf(String(item.getName())) !== -1
-        && item.copy().getNbt().getBoolean('grafting_cutting');
+    return !item.isEmpty() && item.copy().getNbt().getBoolean('grafting_cutting')
+        && isItemInLootTable(_LOOTTABLE_CITRUS_CUTTINGS, String(item.getName()));
 }
 
 function graftCitrus(player, block, tool, cutting) {
     var world = player.getWorld();
     if (world.getDimension().getId() !== 0) return;
-    if (!checkFileExists(CITRUS_TREE_PATH)) {
-        tellPlayer(player, '&cThe citrus tree template has not been recorded yet.');
-        return;
-    }
     var tree = loadJson(CITRUS_TREE_PATH);
-    if (!tree) return;
-    if (tree.anchor !== 'top_log') {
-        return tellPlayer(player, '&cStaff must re-record the citrus template using the top log.');
-    }
     var top = citrusTrunkTop(world, block, tree);
     if (!top) return tellPlayer(player, '&eUse the grafter on the trunk.');
-    var fruits = citrusFruitBlocks();
-    var target = fruits[CITRUS_SAPLINGS.indexOf(String(cutting.getName()))];
-    var match = citrusMatch(world, top, tree.offsets, fruits);
+    var trees = loadJson(SAPLING_TO_TREE_JSON_PATH);
+    var target = trees[cutting.getName()].fruit_block.block;
+    var match = citrusMatch(world, top, tree.offsets, citrusFruitBlocks(trees));
     if (!match) return tellPlayer(player, '&cUnable to identify one complete citrus tree.');
     if (target === match.source) return tellPlayer(player, '&eThis tree already grows that fruit.');
     if (!citrusFieldAccess(player, [top, iposToPos(block.getPos())].concat(match.points))) {
         return tellPlayer(player, '&cYou need access to the whole tree in one orchard field.');
     }
-    if (!citrusReplace(world, match, target)) {
-        return tellPlayer(player, '&cGraft failed. No cutting or durability used.');
-    }
+    match.points.forEach(function(p) {
+        world.setBlock(p.x, p.y, p.z, target, 0);
+    });
     var remaining = cutting.getStackSize() - 1;
     if (remaining) cutting.setStackSize(remaining);
     player.setOffhandItem(remaining ? cutting : null);

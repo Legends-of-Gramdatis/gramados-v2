@@ -6,10 +6,6 @@ events.onPlayerRightClickBlock(function(event as PlayerInteractBlockEvent) {
 
     val held = event.item;
     if (isNull(held)) return;
-    val id = held.definition.id;
-    if (id != "harvestcraft:lemon_sapling" && id != "harvestcraft:lime_sapling"
-        && id != "harvestcraft:orange_sapling" && id != "harvestcraft:grapefruit_sapling") return;
-
     val tag = held.tag;
     if (isNull(tag)) return;
     val cutting = tag.grafting_cutting;

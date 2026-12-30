@@ -37,7 +37,7 @@ function interact(event) {
         var tree = {anchor: 'top_log', trunk: String(event.target.getName()), meta: event.target.getMetadata(), offsets: []};
         var top = citrusTrunkTop(world, event.target, tree);
         var a = selection.first, b = selection.last;
-        var fruits = citrusFruitBlocks();
+        var fruits = citrusFruitBlocks(loadJson(SAPLING_TO_TREE_JSON_PATH));
         if (!isWithinAABB(top, [a.x, 0, a.z], [b.x, 255, b.z]) || fruits.indexOf(tree.trunk) !== -1) {
             tellPlayer(player, '&cInvalid trunk. Start again with the first corner.');
             return;
