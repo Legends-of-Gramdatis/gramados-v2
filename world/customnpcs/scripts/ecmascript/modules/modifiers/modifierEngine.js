@@ -8,6 +8,8 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_loot_tables.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js');
 
+load('world/customnpcs/scripts/ecmascript/modules/grafting/citrus.js');
+
 var API = Java.type('noppes.npcs.api.NpcAPI').Instance();
 
 // Each physical item owns its charges and timestamp, even when originally stacked.
@@ -118,9 +120,29 @@ function modifier_admin_create(player, item, block) {
     return false;
 }
 
+function broken(event) {
+    if (isOrchardGrafter(event.player.getMainhandItem())) event.setCanceled(true);
+}
+
 function interact(event) {
     var player = event.player;
     var original = player.getMainhandItem();
+
+    // Cancel before any early return, including an empty main hand with an offhand cutting.
+    if (event.type === 2) {
+        var offhand = player.getOffhandItem();
+        var hasCutting = isCitrusCutting(offhand);
+        if (hasCutting || isCitrusCutting(original)) {
+            if (event.isCanceled() || !event.isCancelable()) return;
+            event.setCanceled(true);
+            if (!hasCutting || !isOrchardGrafter(original)) return;
+            var tool = original.copy(), cutting = offhand.copy();
+            if ((getItemOwnerUUID(tool) && !isItemOwnedBy(tool, player)) ||
+                (getItemOwnerUUID(cutting) && !isItemOwnedBy(cutting, player))) return;
+            graftCitrus(player, event.target, tool, cutting);
+            return;
+        }
+    }
 
     if (original.isEmpty() || original.getName() === 'customnpcs:npcscripter' || isCrateKey(original)) return;
 
@@ -130,7 +152,8 @@ function interact(event) {
         event.setCanceled(true);
     }
 
-    if (getItemOwnerUUID(original) !== null && !isItemOwnedBy(original, player)) {
+    var inspection = original.copy();
+    if (getItemOwnerUUID(inspection) !== null && !isItemOwnedBy(inspection, player)) {
         if (is_modifier(original) || is_old_modifier(original)) tellPlayer(player, '&cThis modifier belongs to another player.');
         return;
     }
