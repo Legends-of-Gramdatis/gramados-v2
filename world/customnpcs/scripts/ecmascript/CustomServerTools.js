@@ -8845,6 +8845,30 @@ registerXCommands([
 ]);
 
 
+function regionValuationInfo(region) {
+    var values = region.data.valuation;
+    var output = '&6&lValuation &7(areas in square blocks)\n';
+    for (var field in REGION_VALUATION_FIELDS) {
+        var spec = REGION_VALUATION_FIELDS[field];
+        var edit = '!region setValuation ' + region.name + ' -' + field + ':';
+        var defined = values && values[field] != null;
+        var label = field === 'landValue' ? spec.label : spec.label + ' (' + spec.percent + '%)';
+        var value = defined ? (field === 'landValue' ? getAmountCoin(values[field]) : values[field]) : '&7Unset';
+        output += '&6' + label + ': &e' + value + ' &a[Set]{suggest_command:' + edit + '}&r';
+        if (defined) output += ' &c[Clear]{suggest_command:' + edit + 'clear}&r';
+        output += '\n';
+    }
+    var price = calculateRegionValue(values);
+    output += price == null ? '&7Set land surface and local value (e.g. 80G) to calculate a price.'
+        : '&6Calculated value: &r:money:&e' + getAmountCoin(price);
+    if (region.data.saleType === 'buy') {
+        output += '\n&6Sale price: &r:money:&e' + getAmountCoin(region.data.salePrice);
+    } else {
+        output += '\n&7Rent is set separately.';
+    }
+    return output + '\n&b[Sale Settings]{run_command:!region info ' + region.name + ' -showpage:sale}&r';
+}
+
 //REGISTER REGION COMMANDS
 registerXCommands([
     //['', function(pl, args){}, '', []],
@@ -8872,7 +8896,7 @@ registerXCommands([
     ['!region create <name>', function (pl, args, data) {
         var region = new Region(args.name);
         region.save(data);
-        tellPlayer(pl, "&aAdded region '" + args.name + "'!");
+        tellPlayer(pl, "&aAdded region '" + args.name + "'! &b[Valuation]{run_command:!region info " + args.name + " -showpage:valuation}&r");
         return true;
     }, 'region.create', [{
         "argname": "name",
@@ -8952,7 +8976,11 @@ registerXCommands([
                         }
                     }
                     break;
+                case 'valuation':
+                    output += regionValuationInfo(region);
+                    break;
                 case 'sale':
+                    output += '&b[Valuation]{run_command:!region info ' + region.name + ' -showpage:valuation|show_text:$aSet local land value and areas.}&r\n';
                     var otherSaleType = (region.data.saleType == 'buy' ? 'rent' : 'buy');
                     output += '&6&lSale Type: &e' + region.data.saleType + ' &a[Switch to ' + otherSaleType + ']{run_command:!region setSaleType ' + region.name + ' ' + otherSaleType + '}&r\n';
 
@@ -9427,6 +9455,64 @@ registerXCommands([
                 "exists": true
             }
     ]],
+    ['!region setValuation <name> <...values>', function (pl, args, data) {
+        var changes = getArgParams(args.values);
+        if (args.values.length || !Object.keys(changes).length) {
+            tellPlayer(pl, '&cUse -landValue:80G -landSurface:500 -farmland:300 or set a field to clear.');
+            return false;
+        }
+
+        var region = new Region(args.name).init(data);
+        var values = objMerge({}, region.data.valuation);
+        for (var field in changes) {
+            var input = changes[field];
+            if (!REGION_VALUATION_FIELDS.hasOwnProperty(field)) {
+                tellPlayer(pl, '&cUnknown field. Choose from ' + Object.keys(REGION_VALUATION_FIELDS).join(', '));
+                return false;
+            }
+            if (input === 'clear') {
+                delete values[field];
+                continue;
+            }
+            if (field === 'landValue') {
+                if (/^\d+$/.test(input)) input += 'G';
+                var currency = new RegExp('^(?:[0-9]+(?:' + Object.keys(coinTable).join('|') + '))+$', 'i');
+                if (!currency.test(input)) {
+                    tellPlayer(pl, '&cEnter the local value in grons per square block, e.g. 80G or 80G50C.');
+                    return false;
+                }
+                values[field] = getCoinAmount(input);
+            } else {
+                if (!/^\d+$/.test(input)) {
+                    tellPlayer(pl, '&cEnter a non-negative whole number of square blocks for ' + field + '.');
+                    return false;
+                }
+                values[field] = Number(input);
+            }
+            if (values[field] > 9007199254740991) {
+                tellPlayer(pl, '&cValue too large for ' + field + '.');
+                return false;
+            }
+        }
+
+        var price = calculateRegionValue(values);
+        if (price > 9007199254740991) {
+            tellPlayer(pl, '&cThe calculated price is too large.');
+            return false;
+        }
+        if (Object.keys(values).length) region.data.valuation = values;
+        else delete region.data.valuation;
+        if (price != null && region.data.saleType === 'buy') region.data.salePrice = price;
+        region.save(data);
+        check_and_update_sign(region, pl);
+        tellPlayer(pl, regionValuationInfo(region));
+        return true;
+    }, 'region.setPrice', [{
+        "argname": "name",
+        "type": "datahandler",
+        "datatype": "region",
+        "exists": true
+    }]],
     ['!region setPrice <name> <price>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
         var amount = getCoinAmount(args.price);
@@ -9468,8 +9554,9 @@ registerXCommands([
     ['!region setSaleType <name> <saleType>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
 
-        region.set('saleType', args.saleType)
-        
+        region.set('saleType', args.saleType);
+        var price = calculateRegionValue(region.data.valuation);
+        if (args.saleType === 'buy' && price != null) region.data.salePrice = price;
         region.save(data);
 
         check_and_update_sign(region, pl);
