@@ -47,6 +47,7 @@ function grantEmotes(player, emotes) {
 function giveEmote(player, emote) {
     var playerData = loadPlayerMeta(player);
 
+    if (!playerData.emotes) playerData.emotes = [];
     if (!includes(playerData.emotes, emote)) {
         playerData.emotes.push(emote);
         savePlayerMeta(player, playerData);
@@ -115,21 +116,28 @@ function grantBadgeAndEmotes(player, badge, emotes) {
     }
 }
 
+// CustomServerTools reads badge definitions separately from player ownership.
+function grantJobStartBadge(player, badge) {
+    var data = getWorldData();
+    var key = "badge_" + badge.Id;
+    if (data.get(key) == null) {
+        var now = new Date().getTime();
+        data.put(key, JSON.stringify({
+            created: now, updated: now,
+            displayName: badge.Name, emote: badge.Emote, desc: badge.Description,
+            color: "white", hidden: true, forSale: false, price: 0, currency: "credit"
+        }));
+    }
+    grantBadgeAndEmotes(player, badge.Id, [badge.Emote]);
+}
+
 function giveBadge(player, badge) {
-    var world_data = player.getWorld().getStoreddata();
-    var player_json = JSON.parse(world_data.get("player_" + player.getDisplayName()));
+    var playerData = loadPlayerMeta(player);
+    if (!playerData.badges) playerData.badges = [];
+    if (includes(playerData.badges, badge)) return false;
 
-    if (!player_json) {
-        player_json = {};
-    }
-
-    player_json.badges = player_json.badges || [];
-
-    if (!includes(player_json.badges, badge)) {
-        player_json.badges.push(badge);
-        world_data.put("player_" + player.getDisplayName(), JSON.stringify(player_json));
-        logToFile("events", "Player " + player.getDisplayName() + " received badge: " + badge);
-        return true;
-    }
-    return false;
+    playerData.badges.push(badge);
+    savePlayerMeta(player, playerData);
+    logToFile("events", "Player " + player.getName() + " received badge: " + badge);
+    return true;
 }

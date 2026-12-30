@@ -17,6 +17,7 @@ load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_tracking.js");
+load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_emotes.js");
 
 // ===================== Main Hooks =====================
 
@@ -47,7 +48,7 @@ function init(event) {
 
     // Recompute perms/tags for final active job set
     update_job_perms(event.player);
-    ensure_tag_joins_for_active_jobs(event.player);
+    ensure_active_job_grants(event.player);
     // Backfill/add join and clean lock/quit for all active jobs at login
     try {
         var uuid_bf = event.player.getUUID();
@@ -64,6 +65,7 @@ function init(event) {
         }
     } catch (e) { /* no-op */ }
     update_job_access_json(event.player);
+    recheckAllJobMilestones(event.player);
 }
 
 /**
@@ -97,9 +99,9 @@ function logout(event) {
 // ===================== Job Management Helpers =====================
 
 /**
- * Ensures that for all currently active jobs, the player also has the TagID dialogs for their tags.
+ * Applies tag dialogs and start badges on recruitment and login.
  */
-function ensure_tag_joins_for_active_jobs(player) {
+function ensure_active_job_grants(player) {
     var uuid = player.getUUID();
     for (var job_id in job_data[uuid]["ActiveJobs"]) {
         // find job def
@@ -109,6 +111,7 @@ function ensure_tag_joins_for_active_jobs(player) {
         }
         if (jdef) {
             grant_tag_joins_for_job(player, jdef);
+            if (jdef.StartBadge) grantJobStartBadge(player, jdef.StartBadge);
         }
     }
 }
@@ -643,8 +646,8 @@ function add_job_to_player(player, job, source) {
     update_job_perms(player);
     // Centralized: ensure job and tag join dialogs are granted, and lock/quit cleared
     ensureJobAndTagDialogsOnGrant(player, job);
-    // And ensure all active jobs' tags have their TagID dialogs present (redundant safety)
-    ensure_tag_joins_for_active_jobs(player);
+    // Also apply tag dialogs and start badges for the active jobs.
+    ensure_active_job_grants(player);
 
     saveJson(job_data, data_file_path);
 

@@ -183,6 +183,12 @@ Example:
 }
 ```
 
+## Job start badges and existing players
+
+A job can define a `StartBadge` in `jobs_data.json`. Its `Id`, `Name`, `Emote` and `Description` define a hidden, non-purchasable badge. Recruitment and job initialization grant the badge and its chat emote together. This keeps the reward specific to the job even when several jobs share a progression key.
+
+The job manager calls `recheckAllJobMilestones(player)` during initialization. Newly met milestones use their configured rewards. For milestones already paid out, this recheck only synchronizes `emote` and `emotes` rewards. It never repeats paid loot or money.
+
 ## Legacy economy backfill
 
 `scripts_backend/single_use/backfill_job_milestones.py` parses historical economy logs once and writes only the aggregate market statistics into the new per-UUID files.
