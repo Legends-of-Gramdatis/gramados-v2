@@ -1,6 +1,6 @@
 # Citrus grafting
 
-The existing modifiers player tab loads this feature. Reload the player scripts after installing the branch. There is no new tab or tick handler.
+The existing modifiers player tab handles grafting and main-hand clicks. Install `scripts/CitrusCuttings.zs` alongside `scripts/RecipeRemover.zs` and restart the server. CraftTweaker uses it to cancel the separate offhand block click for marked citrus cuttings. Reloading only the CustomNPCs scripts won’t load this guard.
 
 ## Record one tree
 
