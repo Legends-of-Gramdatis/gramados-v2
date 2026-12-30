@@ -13,8 +13,17 @@ The recorder writes `world/customnpcs/scripts/data/citrus_tree.json`. Keep that 
 
 ## Obtain the items
 
+The citrus nursery sells the Orchard Grafter for 30 G and each cutting for 2 G.
+
+## Branching Out
+
+Complete 50 successful citrus grafts while working a job tagged `Farmer_Fruits` to earn one Proven Orchard Grafter. Each species change counts once per tree, regardless of fruit count. Progress stays with the player across job changes. The reward can be earned once.
+
+## Staff loot tables
+
 Use the Gramados loot tables under `world/loot_tables/`. Each item has its own pool, so pulling a table once gives its complete set.
 
+- `grafting/proven_grafter.json` gives only the milestone reward.
 - `grafting/grafters.json` gives one Orchard Grafter and one Proven Orchard Grafter.
 - `grafting/citrus_cuttings.json` gives one cutting each of lemon, lime, orange and grapefruit. Each sapling maps to its fruit in `data/sapling_to_tree.json`.
 

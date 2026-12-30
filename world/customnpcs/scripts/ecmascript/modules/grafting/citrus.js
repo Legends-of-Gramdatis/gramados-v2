@@ -1,3 +1,4 @@
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_loot_tables_paths.js');
 
 var CITRUS_TREE_PATH = 'world/customnpcs/scripts/data/citrus_tree.json';
@@ -99,6 +100,9 @@ function graftCitrus(player, block, tool, cutting) {
     else {
         tool.setItemDamage(damage);
         player.setMainhandItem(tool);
+    }
+    if (playerHasJobWithTag(player, 'Farmer_Fruits')) {
+        recordTagProgress(player, 'Farmer_Fruits', {citrus_grafts: 1});
     }
     spawnGrowthParticles(world, top.x, top.y, top.z);
     tellPlayer(player, '&aGraft successful. The new fruit will grow naturally.');

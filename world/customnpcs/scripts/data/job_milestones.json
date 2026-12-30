@@ -1,5 +1,29 @@
 {
     "Version": 1,
     "Jobs": {},
-    "Tags": {}
+    "Tags": {
+        "Farmer_Fruits": {
+            "DisplayName": "Fruit Farmer",
+            "Milestones": [
+                {
+                    "Id": "branching_out",
+                    "Name": "Branching Out",
+                    "Requirements": [
+                        {
+                            "Stat": "citrus_grafts",
+                            "Operator": ">=",
+                            "Value": 50
+                        }
+                    ],
+                    "Rewards": [
+                        {
+                            "Type": "loot_table",
+                            "LootTable": "grafting/proven_grafter.json",
+                            "Pulls": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    }
 }
