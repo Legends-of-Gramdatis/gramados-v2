@@ -10,7 +10,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{orchard_grafter:1b,display:{Name:\"Orchard Grafter\",Lore:[\"§7Right-click a trunk with a cutting in your offhand.\"]}}"
+                            "tag": "{orchard_grafter:1b,display:{Name:\"§rOrchard Grafter\",Lore:[\"§7Right-click a trunk with a cutting in your offhand.\"]}}"
                         }
                     ]
                 }
@@ -26,7 +26,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{orchard_grafter:1b,display:{Name:\"Proven Orchard Grafter\",Lore:[\"§7Right-click a trunk with a cutting in your offhand.\"]}}"
+                            "tag": "{orchard_grafter:1b,display:{Name:\"§rProven Orchard Grafter\",Lore:[\"§7Right-click a trunk with a cutting in your offhand.\"]}}"
                         }
                     ]
                 }

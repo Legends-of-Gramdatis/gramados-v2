@@ -10,7 +10,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{grafting_cutting:1b,display:{Name:\"Lemon Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
+                            "tag": "{grafting_cutting:1b,display:{Name:\"§rLemon Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
                         }
                     ]
                 }
@@ -26,7 +26,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{grafting_cutting:1b,display:{Name:\"Lime Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
+                            "tag": "{grafting_cutting:1b,display:{Name:\"§rLime Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
                         }
                     ]
                 }
@@ -42,7 +42,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{grafting_cutting:1b,display:{Name:\"Orange Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
+                            "tag": "{grafting_cutting:1b,display:{Name:\"§rOrange Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
                         }
                     ]
                 }
@@ -58,7 +58,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{grafting_cutting:1b,display:{Name:\"Grapefruit Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
+                            "tag": "{grafting_cutting:1b,display:{Name:\"§rGrapefruit Cutting\",Lore:[\"§7Hold in your offhand and use an orchard grafter.\"]}}"
                         }
                     ]
                 }
