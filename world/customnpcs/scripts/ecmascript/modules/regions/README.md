@@ -32,3 +32,13 @@ Count the full plot in `landSurface`, including ground beneath improvements. Eac
 - With both `landValue` and `landSurface` set, editing the valuation updates the purchase price and linked signs. If either is missing, the current price stays unchanged.
 - `!region setPrice` remains available for manual prices. The next valuation edit with both inputs set recalculates the price.
 - Rental regions can store the figures without changing rent. Switching to purchase mode applies the calculated price if available.
+
+## Trin real estate signs
+
+Place the Trin **For Sale** boards inside a property listed for purchase. Open **Sale Settings → Register Sale Signs** or run `!region registerSaleSigns <name>` with the existing `region.setOwner` permission. This replaces the region's sign list with the boards found in its cuboids. A sign must have one highest-priority region. Register separate orchard extensions individually.
+
+Right-click a registered sign to see the listing. Right-click the same sign again within 15 seconds to buy through `!region buy`. A changed price or seller requires a new confirmation. A successful purchase marks the registered boards Sold, including purchases by command. The new owner can right-click any of them to clear them all.
+
+Withdrawing a listing removes the boards. Relisting restores them at their saved positions, leaving occupied spaces alone. Staff can break a board to unlink it. Register again after adding boards.
+
+This runs in the existing CustomServerTools player tab. Detach the old test item before testing live purchases.
