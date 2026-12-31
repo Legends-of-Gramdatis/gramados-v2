@@ -86,6 +86,7 @@ function collectSaleSigns(region, regions) {
     return signs;
 }
 
+// TODO #197: Switch to block.wrapped.setSubName(variant) after the next modpack update.
 // The server-side paint gun handler updates the tile and broadcasts its variant.
 function repaintSign(player, id, variant) {
     var painter = WrapperPlayer.getWrapperFor(player.getMCEntity());
