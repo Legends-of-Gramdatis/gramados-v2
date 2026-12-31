@@ -136,11 +136,13 @@ function handleRealEstateSign(e) {
     var price = getRegionPrice(name);
     if (owner !== player.getName() && preview && preview.id === sign.id && preview.name === name &&
         preview.price === price && preview.owner === owner && Date.now() < preview.expires) {
-        return executeXCommand('!region buy ' + name, player, true, getDiskHandler());
+        var bought = executeXCommand('!region buy ' + name, player, true, getDiskHandler());
+        return player.playSound(bought ? 'minecraft:ui.toast.challenge_complete' : 'minecraft:block.glass.break', 1, 1);
     }
 
     tellPlayer(player, assembleRegionAddress(parseRegionName(name)));
     DisplayRegionDataInfo(player, {name: name, owner: owner});
+    player.playSound('minecraft:entity.experience_orb.pickup', 1, 1);
     if (owner === player.getName()) return;
     temp.put(SALE_PREVIEW, JSON.stringify({id: sign.id, name: name, owner: owner, price: price, expires: Date.now() + 15000}));
     tellPlayer(player, '&eRight-click this sign again within 15 seconds to buy for &r:money:&e' + getAmountCoin(price) + '.');
