@@ -12224,7 +12224,6 @@ var HttpURLConnection = Java.type("java.net.HttpURLConnection");
 var BufferedReader = Java.type("java.io.BufferedReader");
 var DataOutputStream = Java.type("java.io.DataOutputStream");
 var InputStreamReader = Java.type("java.io.InputStreamReader");
-var String = Java.type("java.lang.String");
 
 var HTTP = {
     get: function (url, contentType) {
@@ -12267,7 +12266,7 @@ var HTTP = {
         try {
             os = con.getOutputStream();
             var writer = new DataOutputStream(os);
-            writer.writeBytes(new String(JSON.stringify(data)));
+            writer.writeBytes(JSON.stringify(data));
             writer.flush();
             writer.close();
             os.close();
