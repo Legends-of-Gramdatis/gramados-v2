@@ -47,6 +47,7 @@ function grantEmotes(player, emotes) {
 function giveEmote(player, emote) {
     var playerData = loadPlayerMeta(player);
 
+    if (!playerData.emotes) playerData.emotes = [];
     if (!includes(playerData.emotes, emote)) {
         playerData.emotes.push(emote);
         savePlayerMeta(player, playerData);
@@ -115,21 +116,20 @@ function grantBadgeAndEmotes(player, badge, emotes) {
     }
 }
 
+// Job badges are created in-game. Their icon also unlocks the chat emote.
+function grantJobStartBadge(player, badgeId) {
+    var raw = getWorldData().get("badge_" + badgeId);
+    if (raw == null) return;
+    grantBadgeAndEmotes(player, badgeId, [JSON.parse(raw).emote]);
+}
+
 function giveBadge(player, badge) {
-    var world_data = player.getWorld().getStoreddata();
-    var player_json = JSON.parse(world_data.get("player_" + player.getDisplayName()));
+    var playerData = loadPlayerMeta(player);
+    if (!playerData.badges) playerData.badges = [];
+    if (includes(playerData.badges, badge)) return false;
 
-    if (!player_json) {
-        player_json = {};
-    }
-
-    player_json.badges = player_json.badges || [];
-
-    if (!includes(player_json.badges, badge)) {
-        player_json.badges.push(badge);
-        world_data.put("player_" + player.getDisplayName(), JSON.stringify(player_json));
-        logToFile("events", "Player " + player.getDisplayName() + " received badge: " + badge);
-        return true;
-    }
-    return false;
+    playerData.badges.push(badge);
+    savePlayerMeta(player, playerData);
+    logToFile("events", "Player " + player.getName() + " received badge: " + badge);
+    return true;
 }

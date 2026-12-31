@@ -15,9 +15,14 @@ The recorder writes `world/customnpcs/scripts/data/citrus_tree.json`. Keep that 
 
 The citrus nursery sells the Orchard Grafter for 30 G and each cutting for 2 G.
 
-## Branching Out
+## Citrus farmer rewards
 
-Complete 50 successful citrus grafts while working a job tagged `Farmer_Fruits` to earn one Proven Orchard Grafter. Each species change counts once per tree, regardless of fruit count. Progress stays with the player across job changes. The reward can be earned once.
+The Gramados Citrus Farmer job links to the in-game badge `CitrusFarmer`. Set it up with the standard `!badge` commands. New and current farmers receive the badge and its chat emote on recruitment or job initialization once the badge exists.
+
+- **First Graft** unlocks `:grafter:` on the first successful graft.
+- **Branching Out** unlocks `:grafter_proven:` and awards one Proven Orchard Grafter at 50 successful grafts.
+
+Each successful species change while working a job tagged `Farmer_Fruits` counts once. Progress survives job changes. Players who already earned the tool receive the new emotes on login without another tool.
 
 ## Staff loot tables
 

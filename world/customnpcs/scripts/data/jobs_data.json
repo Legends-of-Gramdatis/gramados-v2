@@ -201,6 +201,7 @@
             "JobName": "Farmer",
             "Region": "Gramados",
             "Title": "Gramados Citrus Farmer",
+            "StartBadge": "CitrusFarmer",
             "Perms": [],
             "AutoAssignPerms": [
                 "region_Gramados_Coutryside_CitrusRoad_18_MandervaleOrchard_Farm"

@@ -183,6 +183,12 @@ Example:
 }
 ```
 
+## Job start badges and existing players
+
+Create the badge in-game with the standard `!badge` commands, then set the job's optional `StartBadge` in `jobs_data.json` to its ID. Recruitment and job initialization grant the existing badge and its icon as a chat emote. If the ID is missing from world data, the player receives neither reward. The job still starts normally.
+
+The job manager calls `recheckAllJobMilestones(player)` during initialization. Newly met milestones use their configured rewards. For milestones already paid out, this recheck only synchronizes `emote` and `emotes` rewards. It never repeats paid loot or money.
+
 ## Legacy economy backfill
 
 `scripts_backend/single_use/backfill_job_milestones.py` parses historical economy logs once and writes only the aggregate market statistics into the new per-UUID files.

@@ -121,7 +121,8 @@ function _jobProgressGrantRewards(player, rewards) {
     if (!rewards || !rewards.length) return true;
     var allSuccessful = true;
 
-    for (var i = 0; i < rewards.length; i++) {
+    // A failed emote must leave the following item pending for the same retry.
+    for (var i = 0; i < rewards.length && allSuccessful; i++) {
         var reward = rewards[i];
         if (!reward || !reward.Type) continue;
 
@@ -419,7 +420,7 @@ function recordMarketJobProgress(player, subjectId, marketName, totalEarnings, d
     return recordProgressForJobOrTagId(player, subjectId, changes, context);
 }
 
-function checkJobMilestones(player, subjectType, progressionKey, existingData) {
+function checkJobMilestones(player, subjectType, progressionKey, existingData, syncEmotes) {
     var namespace = _jobProgressNormalizeType(subjectType);
     if (!namespace || !player || !progressionKey) return [];
 
@@ -439,6 +440,11 @@ function checkJobMilestones(player, subjectType, progressionKey, existingData) {
                 subjectData.Unlocked[milestone.Id].RewardsGranted = retryGranted;
                 subjectData.Unlocked[milestone.Id].RewardsGrantedAt = retryGranted ? new Date().getTime() : null;
                 saveJobProgressData(player, data);
+            } else if (syncEmotes) {
+                // Add new chat emotes to completed milestones without repeating item or money rewards.
+                _jobProgressGrantRewards(player, milestone.Rewards.filter(function(reward) {
+                    return reward.Type === "emote" || reward.Type === "emotes";
+                }));
             }
             continue;
         }
@@ -474,7 +480,7 @@ function recheckAllJobMilestones(player) {
         var subjects = data[namespace] || {};
         for (var key in subjects) {
             if (!subjects.hasOwnProperty(key)) continue;
-            var ids = checkJobMilestones(player, namespace, key, data);
+            var ids = checkJobMilestones(player, namespace, key, data, true);
             for (var i = 0; i < ids.length; i++) {
                 unlocked.push(namespace + ":" + key + ":" + ids[i]);
             }

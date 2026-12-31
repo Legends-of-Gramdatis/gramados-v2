@@ -6,6 +6,23 @@
             "DisplayName": "Fruit Farmer",
             "Milestones": [
                 {
+                    "Id": "first_graft",
+                    "Name": "First Graft",
+                    "Requirements": [
+                        {
+                            "Stat": "citrus_grafts",
+                            "Operator": ">=",
+                            "Value": 1
+                        }
+                    ],
+                    "Rewards": [
+                        {
+                            "Type": "emote",
+                            "Emote": "grafter"
+                        }
+                    ]
+                },
+                {
                     "Id": "branching_out",
                     "Name": "Branching Out",
                     "Requirements": [
@@ -16,6 +33,10 @@
                         }
                     ],
                     "Rewards": [
+                        {
+                            "Type": "emote",
+                            "Emote": "grafter_proven"
+                        },
                         {
                             "Type": "loot_table",
                             "LootTable": "grafting/proven_grafter.json",
