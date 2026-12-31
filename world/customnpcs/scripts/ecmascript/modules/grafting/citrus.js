@@ -105,5 +105,6 @@ function graftCitrus(player, block, tool, cutting) {
         recordTagProgress(player, 'Farmer_Fruits', {citrus_grafts: 1});
     }
     spawnGrowthParticles(world, top.x, top.y, top.z);
+    player.playSound('chisel:chisel.wood', 1, 1);
     tellPlayer(player, '&aGraft successful. The new fruit will grow naturally.');
 }

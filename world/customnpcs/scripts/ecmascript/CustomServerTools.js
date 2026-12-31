@@ -9716,6 +9716,7 @@ registerXCommands([
 
             tellPlayer(pl, '&aYou successfully bought this region. Do !myRegions to view your own regions or the ones you\'re added to.');
             updateSaleSigns(region, true);
+            return true;
         }
 
 
