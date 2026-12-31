@@ -245,6 +245,26 @@ function setRegionTrustedPlayers(region, playerNames) {
     return false;
 }
 
+// Areas are measured in square blocks. Each improvement adds to the full land surface.
+var REGION_VALUATION_FIELDS = {
+    landValue: { label: "Local value per block²" },
+    landSurface: { label: "Land surface", percent: 2 },
+    housing: { label: "Housing", percent: 98 },
+    farmland: { label: "Farmland", percent: 1 },
+    infrastructure: { label: "Infrastructure", percent: 18 },
+    workplace: { label: "Workplace", percent: 90 }
+};
+
+// Land value and sale price are in cents. Round only the final total.
+function calculateRegionValue(valuation) {
+    if (!valuation || valuation.landValue == null || valuation.landSurface == null) return;
+    var weightedArea = 0;
+    for (var field in valuation) {
+        if (field !== "landValue") weightedArea += valuation[field] * REGION_VALUATION_FIELDS[field].percent;
+    }
+    return Math.round(valuation.landValue * weightedArea / 100);
+}
+
 /**
  * Retrieves the price of a region.
  * @param {string} region - The region name.
