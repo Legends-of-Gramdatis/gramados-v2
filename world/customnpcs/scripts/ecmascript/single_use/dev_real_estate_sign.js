@@ -3,6 +3,11 @@
 // to clear them all. Sneak-click a block to cancel or restore the original signs.
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
 
+var WrapperPlayer = Java.type('mcinterface1122.WrapperPlayer');
+var PackParser = Java.type('minecrafttransportsimulator.packloading.PackParser');
+var PacketEntityColorChange = Java.type('minecrafttransportsimulator.packets.instances.PacketEntityColorChange');
+var UUID = Java.type('java.util.UUID');
+
 var SIGN_PREVIEW = 'dev_sale_preview';
 var SIGN_TRIAL = 'dev_sale_signs';
 
@@ -36,10 +41,8 @@ function interact(event) {
         preview.price === price && preview.owner === owner && Date.now() < preview.expires) {
         var signs = collectSaleSigns(region, regions);
         data.put(SIGN_TRIAL, JSON.stringify({ signs: signs, cleared: false }));
-        Object.keys(signs).forEach(function (key) {
-            var nbt = API.stringToNbt(signs[key]);
-            nbt.setString('subName', '_sold2');
-            placeSign(nbt);
+        Object.keys(signs).forEach(function (id) {
+            repaintSign(player, id, '_sold2');
         });
         tellPlayer(player, '&a[Test] Purchase simulated. ' + Object.keys(signs).length + ' sign(s) marked Sold.');
         tellPlayer(player, '&eRight-click any of these stickers to remove all of them.');
@@ -83,12 +86,13 @@ function collectSaleSigns(region, regions) {
     return signs;
 }
 
-function placeSign(nbt) {
-    var x = nbt.getInteger('x'), y = nbt.getInteger('y'), z = nbt.getInteger('z');
-    // Recreate the tile so MTS loads the new variant with the original rotation.
-    world.setBlock(x, y, z, 'minecraft:air', 0);
-    world.setBlock(x, y, z, 'mts:decor', 0);
-    world.getBlock(x, y, z).setTileEntityNBT(nbt);
+// The server-side paint gun handler updates the tile and broadcasts its variant.
+function repaintSign(player, id, variant) {
+    var painter = WrapperPlayer.getWrapperFor(player.getMCEntity());
+    var mtsWorld = painter.getWorld();
+    var sign = mtsWorld.getEntity(UUID.fromString(id));
+    var item = PackParser.getItem('iv_tdp_signage', 'real_estate_sign', variant);
+    new PacketEntityColorChange(sign, painter, item, 0).handle(mtsWorld);
 }
 
 function finishSignTrial(player, block, trial) {
@@ -105,11 +109,15 @@ function finishSignTrial(player, block, trial) {
         var sold = readSign(current, '_sold2');
         var ours = sold && sold.getString('uniqueUUID') === id;
         if (restore) {
-            if (!ours && !current.isAir()) {
+            if (ours) {
+                repaintSign(player, id, '_for_sale');
+            } else if (current.isAir()) {
+                world.setBlock(x, y, z, 'mts:decor', 0);
+                world.getBlock(x, y, z).setTileEntityNBT(nbt);
+            } else {
                 tellPlayer(player, '&eOccupied at ' + [x, y, z].join(' ') + '. Sign kept for retry.');
                 return;
             }
-            placeSign(nbt);
             delete trial.signs[id];
         } else if (ours) {
             world.setBlock(x, y, z, 'minecraft:air', 0);
