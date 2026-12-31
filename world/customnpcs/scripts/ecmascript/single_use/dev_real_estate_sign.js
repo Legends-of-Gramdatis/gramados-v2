@@ -1,9 +1,10 @@
-// Creative staff scripted item, overworld only. No purchases or region edits.
-// Right-click to inspect. Sneak-click a For Sale sign to save and remove it.
-// Sneak-click a neighbouring block to restore the original sign, then inspect again.
+// Creative staff scripted item. Only the signs change, never ownership or money.
+// Right-click to preview, confirm on the same board, then click any test sticker
+// to clear them all. Sneak-click a block to cancel or restore the original signs.
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
 
-var SIGN_KEY = 'dev_real_estate_sign';
+var SIGN_PREVIEW = 'dev_sale_preview';
+var SIGN_TRIAL = 'dev_sale_signs';
 
 function interact(event) {
     var player = event.player;
@@ -11,53 +12,115 @@ function interact(event) {
     if (!playerHasPermission(player, '__ALL__', false)) return;
     event.setCanceled(true);
 
+    var temp = player.getTempdata(), data = player.getStoreddata();
+    var preview = temp.has(SIGN_PREVIEW) && JSON.parse(temp.get(SIGN_PREVIEW));
+    temp.remove(SIGN_PREVIEW);
     var block = event.target;
-    var pos = iposToPos(block.getPos());
-    var data = player.getStoreddata();
-    if (player.isSneaking() && data.has(SIGN_KEY)) {
-        restoreSaleSign(player, pos, data);
+    if (data.has(SIGN_TRIAL)) {
+        finishSignTrial(player, block, JSON.parse(data.get(SIGN_TRIAL)));
+        return;
+    }
+    if (player.isSneaking()) return tellPlayer(player, '&7Preview cancelled.');
+
+    var sign = readSign(block, '_for_sale');
+    if (!sign) return tellPlayer(player, '&eRight-click a Trin For Sale sign.');
+    var regions = getAllRegionEntries();
+    var matches = getTopRegionsAtPosition(iposToPos(block.getPos()), regions);
+    if (!matches.length) return tellPlayer(player, '&eNo region at this sign.');
+    if (matches.length > 1) return tellPlayer(player, '&eMultiple regions share the highest priority here.');
+
+    var region = matches[0], name = region.name, owner = region.data.owner;
+    var price = getRegionPrice(name), id = sign.getString('uniqueUUID');
+    var available = isRegionForSale(name);
+    if (available && preview && preview.id === id && preview.name === name &&
+        preview.price === price && preview.owner === owner && Date.now() < preview.expires) {
+        var signs = collectSaleSigns(region, regions);
+        data.put(SIGN_TRIAL, JSON.stringify({ signs: signs, cleared: false }));
+        Object.keys(signs).forEach(function (key) {
+            var nbt = API.stringToNbt(signs[key]);
+            nbt.setString('subName', '_sold2');
+            placeSign(nbt);
+        });
+        tellPlayer(player, '&a[Test] Purchase simulated. ' + Object.keys(signs).length + ' sign(s) marked Sold.');
+        tellPlayer(player, '&eRight-click any of these stickers to remove all of them.');
         return;
     }
 
-    if (block.getName() !== 'mts:decor') {
-        tellPlayer(player, '&eClick a Trin For Sale sign. Target is ' + block.getName());
-        return;
-    }
-    var nbt = block.getTileEntityNBT();
-    var pack = nbt.getString('packID'), model = nbt.getString('systemName'), variant = nbt.getString('subName');
-    tellPlayer(player, '&7' + pack + '.' + model + variant + ' at ' + [pos.x, pos.y, pos.z].join(' ') + ' | yaw ' + nbt.getDouble('anglesy'));
-    if (pack !== 'iv_tdp_signage' || model !== 'real_estate_sign') return;
-
-    if (!player.isSneaking()) {
-        var regions = getTopRegionsAtPosition(pos, getAllRegionEntries());
-        if (!regions.length) return tellPlayer(player, '&eNo region at this sign.');
-        if (regions.length > 1) return tellPlayer(player, '&eMultiple regions share the highest priority here.');
-        var name = regions[0].name;
-        tellPlayer(player, '&b' + name);
-        tellPlayer(player, isRegionForSale(name) ? '&aFor sale &e' + getAmountCoin(getRegionPrice(name)) : '&7Not for sale.');
-        return;
-    }
-
-    if (variant !== '_for_sale') return tellPlayer(player, '&eOnly For Sale signs can be removed.');
-    // Keep the entire tile, including its coordinates and rotation, across logouts.
-    data.put(SIGN_KEY, nbt.toJsonString());
-    world.setBlock(pos.x, pos.y, pos.z, 'minecraft:air', 0);
-    tellPlayer(player, '&eSign saved. Sneak-click a block next to the empty space to restore it.');
+    tellPlayer(player, '&6[Test] ' + assembleRegionAddress(parseRegionName(name)));
+    DisplayRegionDataInfo(player, { name: name, owner: owner });
+    if (!available) return;
+    temp.put(SIGN_PREVIEW, JSON.stringify({ id: id, name: name, owner: owner, price: price, expires: Date.now() + 15000 }));
+    tellPlayer(player, '&eRight-click this sign again within 15 seconds to confirm the simulated purchase. No money changes hands.');
 }
 
-function restoreSaleSign(player, pos, data) {
-    var nbt = API.stringToNbt(data.get(SIGN_KEY));
-    var x = nbt.getInteger('x'), y = nbt.getInteger('y'), z = nbt.getInteger('z');
-    if (Math.abs(pos.x - x) + Math.abs(pos.y - y) + Math.abs(pos.z - z) !== 1) {
-        return tellPlayer(player, '&eSneak-click a block touching the saved position at ' + [x, y, z].join(' '));
-    }
-    if (world.getBlock(x, y, z).getName() !== 'minecraft:air') {
-        return tellPlayer(player, '&cThe saved position is occupied. The sign is still saved.');
-    }
+function readSign(block, variant) {
+    if (block.getName() !== 'mts:decor') return null;
+    var nbt = block.getTileEntityNBT();
+    if (nbt.getString('packID') === 'iv_tdp_signage' && nbt.getString('systemName') === 'real_estate_sign'
+        && nbt.getString('subName') === variant) return nbt;
+    return null;
+}
 
-    // MTS reconstructs the decor from the tile NBT on its next update.
+// Scan once on confirmation. Overlapping cuboids can contain the same board.
+function collectSaleSigns(region, regions) {
+    var signs = {};
+    region.data.positions.forEach(function (sub) {
+        if (!sub.xyz1 || !sub.xyz2) return;
+        var box = orderPositions.apply(null, sub.xyz1.concat(sub.xyz2));
+        for (var x = box.x1; x <= box.x2; x++) {
+            for (var y = box.y1; y <= box.y2; y++) {
+                for (var z = box.z1; z <= box.z2; z++) {
+                    var nbt = readSign(world.getBlock(x, y, z), '_for_sale');
+                    if (!nbt) continue;
+                    var matches = getTopRegionsAtPosition({ x: x, y: y, z: z }, regions);
+                    if (matches.length === 1 && matches[0].name === region.name) {
+                        signs[nbt.getString('uniqueUUID')] = nbt.toJsonString();
+                    }
+                }
+            }
+        }
+    });
+    return signs;
+}
+
+function placeSign(nbt) {
+    var x = nbt.getInteger('x'), y = nbt.getInteger('y'), z = nbt.getInteger('z');
+    // Recreate the tile so MTS loads the new variant with the original rotation.
+    world.setBlock(x, y, z, 'minecraft:air', 0);
     world.setBlock(x, y, z, 'mts:decor', 0);
     world.getBlock(x, y, z).setTileEntityNBT(nbt);
-    data.remove(SIGN_KEY);
-    tellPlayer(player, '&aSign placed. Right-click it again to compare the variant, yaw and price.');
+}
+
+function finishSignTrial(player, block, trial) {
+    var restore = player.isSneaking(), data = player.getStoreddata();
+    var clicked = readSign(block, '_sold2');
+    if (!restore && (trial.cleared || !clicked || !trial.signs[clicked.getString('uniqueUUID')])) {
+        return tellPlayer(player, '&eSneak-click a block to restore your original signs.');
+    }
+
+    Object.keys(trial.signs).forEach(function (id) {
+        var nbt = API.stringToNbt(trial.signs[id]);
+        var x = nbt.getInteger('x'), y = nbt.getInteger('y'), z = nbt.getInteger('z');
+        var current = world.getBlock(x, y, z);
+        var sold = readSign(current, '_sold2');
+        var ours = sold && sold.getString('uniqueUUID') === id;
+        if (restore) {
+            if (!ours && !current.isAir()) {
+                tellPlayer(player, '&eOccupied at ' + [x, y, z].join(' ') + '. Sign kept for retry.');
+                return;
+            }
+            placeSign(nbt);
+            delete trial.signs[id];
+        } else if (ours) {
+            world.setBlock(x, y, z, 'minecraft:air', 0);
+        }
+    });
+
+    if (restore && !Object.keys(trial.signs).length) {
+        data.remove(SIGN_TRIAL);
+        return tellPlayer(player, '&aOriginal signs restored.');
+    }
+    trial.cleared = true;
+    data.put(SIGN_TRIAL, JSON.stringify(trial));
+    if (!restore) tellPlayer(player, '&aSold signs cleared. &eSneak-click a block to restore the originals.');
 }
