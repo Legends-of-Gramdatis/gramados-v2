@@ -10,6 +10,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_vehicles_licensin
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_date.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
+load('world/customnpcs/scripts/ecmascript/modules/regions/real_estate_signs.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_winemaking.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_volatile_loot_pools.js');
 load('world/customnpcs/scripts/ecmascript/modules/worldEvents/worldEventUtils.js');
@@ -8992,6 +8993,7 @@ registerXCommands([
                         ) + '\n';
 
                     if (region.data.saleType == 'buy') {
+                        if (region.data.forSale) output += '&a[Register Sale Signs]{run_command:!region registerSaleSigns ' + region.name + '|show_text:$aScan this region for Trin For Sale signs.}&r\n';
                         output += '&6&lSale Price: &r:money:&e' + getAmountCoin(region.data.salePrice) + '&r &a[Change]{suggest_command:!region setPrice ' + region.name + ' |show_text:$aClick to set region\'s buy price.}&r\n';
                     } else if (region.data.saleType == 'rent') {
                         var rentHelp = '&dWith the current settings,\n' +
@@ -9120,6 +9122,7 @@ registerXCommands([
         
         region.save(data);
 
+        updateSaleSigns(region);
         check_and_update_sign(region, pl);
 
         tellPlayer(pl, '&aSet region' + (forSale ? '' : ' not') + ' for sale.');
@@ -9306,6 +9309,9 @@ registerXCommands([
         "datatype": "region",
         "exists": true
     }]],
+    ['!region registerSaleSigns <name>', registerSaleSigns, 'region.setOwner', [
+        {argname: 'name', type: 'datahandler', datatype: 'region', exists: true}
+    ]],
     ['!region addSign <name> <line> <type>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
         var line = parseInt(args.line, 10);
@@ -9559,6 +9565,7 @@ registerXCommands([
         if (args.saleType === 'buy' && price != null) region.data.salePrice = price;
         region.save(data);
 
+        updateSaleSigns(region);
         check_and_update_sign(region, pl);
 
         tellPlayer(pl, '&aSet sale type of region \'' + region.name + '\' to ' + args.saleType);
@@ -9708,6 +9715,7 @@ registerXCommands([
             logToFile('economy', '[REGION_BUY_SUCCESS] ' + pl.getName() + ' successfully purchased region ' + region.name + ' for ' + getAmountCoin(region.data.salePrice));
 
             tellPlayer(pl, '&aYou successfully bought this region. Do !myRegions to view your own regions or the ones you\'re added to.');
+            updateSaleSigns(region, true);
         }
 
 
@@ -9971,6 +9979,7 @@ registerXCommands([
 
         region.save(data);
 
+        updateSaleSigns(region);
         check_and_update_sign(region, pl);
 
         tellPlayer(pl, '&aSet region for sale to &e' + forSale.toString());
@@ -13204,6 +13213,8 @@ function init(e) {
 function interact(e) {
 
     PluginAPI.Players.run("interact", [e]);
+    if (!e.isCanceled()) handleRealEstateSign(e);
+    if (e.isCanceled()) return;
 
     (function (e) {
         //Create a 'build'-event for player scripts
@@ -13596,6 +13607,8 @@ function broken(e) {
         if (checkregs > 0 && !can) {
             tellPlayer(pl, "&cYou can't break here!");
             e.setCanceled(true);
+        } else if (w.getDimension().getId() === 0) {
+            handleSaleSignBreak(e);
         }
     }
 
