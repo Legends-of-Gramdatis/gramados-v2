@@ -55,7 +55,8 @@
             },
             "endDate": {
                 "month": 3,
-                "day": 22
+                "day": 22,
+                "hour": 5
             }
         },
         {

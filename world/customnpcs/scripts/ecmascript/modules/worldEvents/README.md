@@ -61,11 +61,13 @@ Event checks in scripts should use event IDs (for example `easter_egg_hunt`) ins
 
 1. **Initialization**:
    - Events are loaded from `event_config.json` at startup.
-   - Active events are determined based on the current date.
+   - The server checks its local calendar at startup and again at the next event boundary or New Year. Months are zero-based. The end date is exclusive and uses midnight unless an hour is specified. The Easter boss runs through its last scheduled stage, ending at 05:00 on April 22.
+   - The player script loads seasonal modules only when an eligible player needs them. Outside the event windows, login, tick and logout skip event messages, NPC scans and player event data reads.
 
 2. **Player Interaction**:
    - Players can interact with event-specific NPCs or objects.
    - Player-specific data is stored in `player_event_data.json`.
+   - Leftover elves and ghosts quietly despawn after their events. Previously spawned collectible Easter eggs and the fish swarm item modifier remain usable independently.
 
 3. **Event Execution**:
    - Each event has its own script defining unique mechanics and behaviors.

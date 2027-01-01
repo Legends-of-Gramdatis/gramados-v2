@@ -45,6 +45,7 @@ var EASTER_EVENT_ID = "easter_egg_hunt";
  * @param {Object} event - The event object containing the NPC instance.
  */
 function init(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     var data = loadJson(EVENT_DATA_JSON);
     if (!data) {
@@ -195,6 +196,7 @@ function reloadNPC(event) {
  * @param {Object} event - The event object containing the player instance.
  */
 function interact(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     var player = event.player;
     var item = player.getMainhandItem();
@@ -508,6 +510,7 @@ function applyEffect(player, effect, level, duration) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function tick(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     var bossFightData = loadJson(EVENT_DATA_JSON);
 
@@ -845,6 +848,7 @@ function hasFreezingRecipe(data) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function timer(event) {
+    if (!isEventActive("easter_boss_fight")) return event.npc.getTimers().stop(event.id);
     var npc = event.npc;
     var bossFightData = loadJson(EVENT_DATA_JSON);
 
@@ -986,6 +990,7 @@ function timer(event) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function died(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     var player = event.player;
     var world = npc.getWorld();

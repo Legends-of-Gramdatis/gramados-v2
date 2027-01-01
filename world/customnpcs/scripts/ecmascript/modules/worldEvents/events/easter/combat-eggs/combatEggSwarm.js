@@ -14,6 +14,7 @@ var EGG_SKIN_EXT = ".png";
  * @param {Object} event - The event object containing the NPC instance.
  */
 function init(event) {
+    if (!isEventActive("easter_boss_fight")) return event.npc.despawn();
     var npc = event.npc;
     // Set random size between 3 and 5
     var randomSize = Math.floor(Math.random() * (5 - 3 + 1)) + 3;
@@ -33,6 +34,7 @@ function init(event) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function tick(event) {
+    if (!isEventActive("easter_boss_fight")) return event.npc.despawn();
     var npc = event.npc;
     var bossFightData = loadJson(EVENT_DATA_JSON);
     if (!bossFightData.isAttacking) {

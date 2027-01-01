@@ -6,7 +6,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 
 // Config-driven clone and follow interval
 var CHRISTMAS_CFG_PATH = 'world/customnpcs/scripts/ecmascript/modules/worldEvents/events/christmas/christmas_config.json';
-var CHRISTMAS_CFG = (checkFileExists(CHRISTMAS_CFG_PATH) ? loadJson(CHRISTMAS_CFG_PATH) : { cloneTab: 2, cloneName: 'Christmas Elf', rehomeIntervalMs: 5000, offlineCleanupEnabled: true, offlineCleanupRadius: 96, selfDespawnEnabled: true, selfDespawnRadius: 32 });
+var CHRISTMAS_CFG = loadJson(CHRISTMAS_CFG_PATH);
 var CLONE_TAB = CHRISTMAS_CFG.cloneTab;
 var CLONE_NAME = CHRISTMAS_CFG.cloneName;
 var OWNER_KEY = 'christmas_owner';
@@ -59,14 +59,13 @@ function christmas_onPlayerJoin(player) {
  * Logs to dev when despawned.
  */
 function christmas_onPlayerLogout(player) {
+    delete _lastRehomeMs[player.getName()];
     try {
         var world = player.getWorld();
         var pos = player.getPos();
         var count = _christmas_despawnNearbyElves(world, pos, player.getName(), 64);
         if (count > 0) {
             logToFile('events', '[christmas] Elf despawned for ' + player.getName() + ' (count=' + count + ')');
-        } else {
-            logToFile('events', '[christmas] No elf found to despawn for ' + player.getName() + '');
         }
     } catch (err) {
         logToFile('events', '[christmas] Error on logout for ' + player.getName() + ': ' + err);

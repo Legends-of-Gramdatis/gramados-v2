@@ -2,12 +2,11 @@
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
+load('world/customnpcs/scripts/ecmascript/modules/worldEvents/worldEventUtils.js');
 
 var CHRISTMAS_CFG_PATH = 'world/customnpcs/scripts/ecmascript/modules/worldEvents/events/christmas/christmas_config.json';
 var OWNER_KEY = 'christmas_owner';
-var SELF_CFG = loadJson(CHRISTMAS_CFG_PATH);
-// Load timing configuration
-var MAX_DELAY_MS = SELF_CFG.maxDelayMs;
+var SELF_CFG;
 var DONATION_DATA_DIR = 'world/customnpcs/scripts/data_auto/christmas_elf_donations';
 
 // Utility: sanitize Java/NBT JSON numeric suffixes (e.g., 0b, 1L, 2.0f) before JSON.parse
@@ -86,10 +85,13 @@ function _christmas_recordDonation(player, itemStack) {
 }
 
 function init(event) {
+    if (!isEventActive("christmas")) return event.npc.despawn();
+    SELF_CFG = loadJson(CHRISTMAS_CFG_PATH);
     _christmas_playSpawnEffects(event.npc);
 }
 
 function tick(event) {
+    if (!isEventActive("christmas")) return event.npc.despawn();
     if (!SELF_CFG.selfDespawnEnabled) return;
     var npc = event.npc;
     var owner = npc.getStoreddata().get(OWNER_KEY);
@@ -163,9 +165,7 @@ function _christmas_handleRottenFlesh(npc, player) {
         return;
     }
     
-    // Load worldEventUtils to save player event data
-    load('world/customnpcs/scripts/ecmascript/modules/worldEvents/worldEventUtils.js');
-    
+    reloadPlayerEventData();
     // Set cooldown: 1 hour = 3600000 milliseconds
     var cooldownEnd = Date.now() + 3600000;
     var eventData = loadPlayerEventData('Christmas', pname);
@@ -190,6 +190,7 @@ function _christmas_handleRottenFlesh(npc, player) {
 }
 
 function interact(event) {
+    if (!isEventActive("christmas")) return event.npc.despawn();
     var player = event.player;
     var npc = event.npc;
     var owner = npc.getStoreddata().get(OWNER_KEY);
@@ -252,7 +253,7 @@ function _christmas_handleItemConfirmation(npc, player) {
     var lastInteraction = npc.getStoreddata().get(lastInteractionKey);
     var lastItem = npc.getStoreddata().get(lastItemKey);
     
-    if (!lastInteraction || now - lastInteraction > MAX_DELAY_MS) {
+    if (!lastInteraction || now - lastInteraction > SELF_CFG.maxDelayMs) {
         // First interaction - remember item and ask for confirmation
         npc.getStoreddata().put(lastInteractionKey, now);
         npc.getStoreddata().put(lastItemKey, _christmas_itemSignature(itemStack));
