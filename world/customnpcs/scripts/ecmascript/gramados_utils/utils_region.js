@@ -63,7 +63,7 @@ function createRegionRevalueRequest(player) {
     var region = getRegionAtEntity(player);
     var priority = region == null ? 0 : getRegionPriority(region);
     if (priority < 2) return { success: false, reason: "not_configured" };
-    if (getRegionOwnerName(region) !== player.getName()) return { success: false, reason: "not_owner" };
+    if (!isRegionOwner(player.getName(), region)) return { success: false, reason: "not_owner" };
 
     var requests = loadRegionRequests();
     var playerData = ensurePlayerRegionRequestData(player, requests);
@@ -217,17 +217,29 @@ function removeAllRegionTrustedPlayers(region) {
     return setRegionTrustedPlayers(region, []);
 }
 
-/**
- * Retrieves the list of trusted players for a region.
- * @param {string} region - The region name (without the 'region_' prefix).
- * @returns {Array<string>} An array of player names who are trusted for the region.
-*/
+// Only explicit ownership and trust grant a role. Public access and permissions do not.
+function getRegionOwnerName(region) {
+    var data = getRegionAccessData(region);
+    return data && data.owner;
+}
+
 function getRegionTrustedPlayers(region) {
-    var region_json = loadRegionData(region);
-    if (region_json && region_json.trusted) {
-        return region_json.trusted;
-    }
-    return [];
+    var data = getRegionAccessData(region);
+    return data && data.trusted ? data.trusted : [];
+}
+
+function isRegionOwner(playerName, region) {
+    return getRegionOwnerName(region) === playerName;
+}
+
+function isRegionTrusted(playerName, region) {
+    return includes(getRegionTrustedPlayers(region), playerName);
+}
+
+function getRegionAccessType(playerName, region) {
+    var data = getRegionAccessData(region);
+    if (isRegionOwner(playerName, data)) return 'owner';
+    return isRegionTrusted(playerName, data) ? 'trusted' : null;
 }
 
 /**
@@ -290,16 +302,6 @@ function getRegionPrice(region, player) {
 }
 
 /**
- * Returns a normalized owner display name for a region, or "Available" when not owned.
- * @param {string} region - Region name without the prefix.
- * @returns {string}
- */
-function getRegionOwnerName(region) {
-    var data = loadRegionData(region);
-    return data.owner;
-}
-
-/**
  * Returns the owner text that should appear on linked owner signs.
  * Preserves legacy CST behavior: server-owned and for-sale regions show "Available".
  * @param {string} region - Region name without prefix.
@@ -323,20 +325,11 @@ function getRegionSignTextPrice(region) {
 }
 
 function getRegionSignTextStatus(region) {
-    var data = loadRegionData(region);
-    if (data.forSale) {
-        if (data.saleType === "rent") {
-            return "For Rent";
-        } else if (data.saleType === "buy") {
-            return "For Sale";
-        }
-    }
-
-    if (data.owner && data.owner.toLowerCase() !== "gramados") {
-        return data.owner;
-    }
-
-    return "Not For Sale";
+    var data = getRegionAccessData(region);
+    if (isRegionForRent(data)) return "For Rent";
+    if (isRegionForSale(data)) return "For Sale";
+    var owner = getRegionOwnerName(data);
+    return owner && owner.toLowerCase() !== "gramados" ? owner : "Not For Sale";
 }
 
 function getRegionSignTextByType(region, signType) {
@@ -777,12 +770,41 @@ function isPlayerInRegion(player, regionName) {
     return false;
 }
 
-// Same interaction rules as CustomServerTools Region.can(..., "interact").
-function canPlayerInteractInRegion(player, region) {
-    var data = loadRegionData(region);
-    var name = String(player.getName());
-    return data.allInteract || data.owner === name || includes(data.trusted, name)
-        || playerHasPermission(player, 'regions.' + region);
+// Use the caller's permission service so CST keeps its command disk and scoreboard.
+function canPerformRegionAction(playerName, region, action, hasPermission) {
+    var data = getRegionAccessData(region);
+    if (!data) return false;
+    return (action === 'interact' && data.allInteract)
+        || (action === 'build' && data.allBuild)
+        || (action === 'attack' && data.allAttack)
+        || getRegionAccessType(playerName, data) !== null
+        || hasPermission();
+}
+
+function canPlayerPerformRegionAction(player, region, action, data) {
+    return canPerformRegionAction(player.getName(), data || region, action, function() {
+        return playerHasPermission(player, getRegionPermissionId(region));
+    });
+}
+
+function canPlayerInteractInRegion(player, region, data) {
+    return canPlayerPerformRegionAction(player, region, 'interact', data);
+}
+
+function canPlayerBuildInRegion(player, region, data) {
+    return canPlayerPerformRegionAction(player, region, 'build', data);
+}
+
+function canPlayerAttackInRegion(player, region, data) {
+    return canPlayerPerformRegionAction(player, region, 'attack', data);
+}
+
+// Processing stations require an active linked permission, even for admins.
+function canUseRegionMachine(player, region) {
+    var id = getRegionPermissionId(region);
+    var permission = loadPermissionData(id);
+    return !!(permission && permission.meta && permission.meta._regionActive
+        && (permission.meta._regionAllInteract || playerHasPermission(player, id)));
 }
 
 function getRegionPriority(region) {
@@ -870,7 +892,7 @@ function filterRegionsByString(regionNameList, needle) {
  * @returns {number} 0 = Not for sale, 1 = For sale, 2 = For rent, -1 = Unknown.
  */
 function getRegionSaleStatus(region) {
-    var data = loadRegionData(region);
+    var data = getRegionAccessData(region);
     if (!data) return -1;
     if (data.forSale) {
         if (data.saleType === "rent") {
@@ -901,7 +923,7 @@ function DisplayRegionInfo(player, region) {
 }
 
 function DisplayRegionDataInfo(player, regionData) {
-    var owner = regionData.owner || "Not Owned";
+    var owner = getRegionOwnerName(regionData) || "Not Owned";
     var price = getRegionPrice(regionData.name);
     var saleStatus = getRegionSaleStatus(regionData.name);
     var saleTypeText = saleStatus === 1 ? "For Sale" : (saleStatus === 2 ? "For Rent" : "Not For Sale");

@@ -18,7 +18,7 @@ function saleSignRegion(pos, regions) {
 // Scan only on staff request. UUIDs deduplicate boards in overlapping cuboids.
 function registerSaleSigns(player, args, data) {
     var region = new Region(args.name).init(data);
-    if (!isRegionForSale(region.name)) return tellPlayer(player, '&eList the property for sale first.');
+    if (!isRegionForSale(region.data)) return tellPlayer(player, '&eList the property for sale first.');
     var regions = getAllRegionEntries(), signs = {};
     region.data.positions.forEach(function (sub) {
         if (!sub.xyz1 || !sub.xyz2) return;
@@ -66,7 +66,7 @@ function updateSaleSigns(region, purchased) {
     var signs = region.data.saleSigns;
     if (!signs) return;
     var regions = getAllRegionEntries();
-    var listed = region.data.forSale && region.data.saleType === 'buy';
+    var listed = isRegionForSale(region.data);
     var variant = purchased ? '_sold2' : '_for_sale';
     Object.keys(signs).forEach(function (id) {
         var saved = API.stringToNbt(signs[id]);
@@ -124,17 +124,18 @@ function handleRealEstateSign(e) {
     temp.put('region_sign_click', tick);
     if (last != null && tick - last <= 4) return;
 
-    var region = sign.region, name = region.name, owner = region.data.owner;
+    var region = sign.region, name = region.name, owner = getRegionOwnerName(region.data);
+    var isOwner = isRegionOwner(player.getName(), region.data);
     var preview = temp.has(SALE_PREVIEW) && JSON.parse(temp.get(SALE_PREVIEW));
     temp.remove(SALE_PREVIEW);
     if (sign.sold) {
-        if (owner !== player.getName() || region.data.forSale) return tellPlayer(player, '&eThis property has been sold.');
+        if (!isOwner || getRegionSaleStatus(region.data) > 0) return tellPlayer(player, '&eThis property has been sold.');
         updateSaleSigns(region);
         return tellPlayer(player, '&aSold signs removed.');
     }
-    if (!isRegionForSale(name)) return tellPlayer(player, '&eThis property is not for sale.');
+    if (!isRegionForSale(region.data)) return tellPlayer(player, '&eThis property is not for sale.');
     var price = getRegionPrice(name);
-    if (owner !== player.getName() && preview && preview.id === sign.id && preview.name === name &&
+    if (!isOwner && preview && preview.id === sign.id && preview.name === name &&
         preview.price === price && preview.owner === owner && Date.now() < preview.expires) {
         var bought = executeXCommand('!region buy ' + name, player, true, getDiskHandler());
         return player.playSound(bought ? 'minecraft:ui.toast.challenge_complete' : 'minecraft:block.glass.break', 1, 1);
@@ -143,7 +144,7 @@ function handleRealEstateSign(e) {
     tellPlayer(player, assembleRegionAddress(parseRegionName(name)));
     DisplayRegionDataInfo(player, {name: name, owner: owner});
     player.playSound('minecraft:entity.experience_orb.pickup', 1, 1);
-    if (owner === player.getName()) return;
+    if (isOwner) return;
     temp.put(SALE_PREVIEW, JSON.stringify({id: sign.id, name: name, owner: owner, price: price, expires: Date.now() + 15000}));
     tellPlayer(player, '&eRight-click this sign again within 15 seconds to buy for &r:money:&e' + getAmountCoin(price) + '.');
 }

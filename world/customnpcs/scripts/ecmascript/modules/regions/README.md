@@ -42,3 +42,11 @@ Right-click a registered sign to see the listing. Right-click the same sign agai
 Withdrawing a listing removes the boards. Relisting restores them at their saved positions, leaving occupied spaces alone. Staff can break a board to unlink it. Register again after adding boards.
 
 This runs in the existing CustomServerTools player tab. Detach the old test item before testing live purchases.
+
+## Region access in scripts
+
+Load `gramados_utils/utils_region.js`. Pass a region ID without the `region_` prefix or pass an already loaded `region.data` to the ownership, trust and listing checks.
+
+- `getRegionAccessType(playerName, region)` returns `owner`, `trusted` or `null`. Use this for job eligibility. Use `isRegionOwner` for owner-only actions.
+- `canPlayerInteractInRegion`, `canPlayerBuildInRegion` and `canPlayerAttackInRegion` take a player, region ID and optional loaded data. They also honour public settings and permissions. Processing stations use `canUseRegionMachine(player, regionId)` to check the active machine permission.
+- `getRegionAccessData` is for access decisions. Use `loadRegionData` for the stored record when editing prices, coordinates or signs.

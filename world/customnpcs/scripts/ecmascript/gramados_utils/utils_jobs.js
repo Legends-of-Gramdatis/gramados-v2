@@ -372,21 +372,25 @@ function getAutoAssignPermsForJob(jobId, filter) {
     return [];
 }
 
-// function to get the region that cause teh job to be granted
-function getRegionNameThatGrantedJob(player, jobId) {
-    var data = loadJson(JOBS_DATA_PATH);
-    // get region perms using getAutoAssignPermsForJob with "region_" filter
-    var regionPerms = getAutoAssignPermsForJob(jobId, "region_");
-    // for each region, see if it is owned by player
-    var owned_regions = [];
-    for (var i = 0; i < regionPerms.length; i++) {
-        var regionName = regionPerms[i].replace("region_", "");
-        if (player.getDisplayName() == getRegionOwnerName(regionName) || includes(getRegionTrustedPlayers(regionName), player.getName())) {
-            owned_regions.push(regionName);
-        }
-
+// Keep the first matching role in the job's configured region order.
+function getJobRegionAccessType(player, job) {
+    for (var i = 0; i < job.AutoAssignPerms.length; i++) {
+        var region = job.AutoAssignPerms[i].replace(/^region_/, '');
+        var role = getRegionAccessType(player.getName(), region);
+        if (role) return role;
     }
-    return owned_regions;
+    return null;
+}
+
+function getRegionNameThatGrantedJob(player, jobId) {
+    var regions = getAutoAssignPermsForJob(jobId, "region_");
+    var matches = [];
+    for (var i = 0; i < regions.length; i++) {
+        var name = regions[i].replace(/^region_/, '');
+        var data = getRegionAccessData(name);
+        if (isRegionOwner(player.getDisplayName(), data) || isRegionTrusted(player.getName(), data)) matches.push(name);
+    }
+    return matches;
 }
 
 // Current registered jobs, excluding historical jobs and tag-only dialogs.
