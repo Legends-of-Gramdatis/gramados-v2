@@ -8993,6 +8993,12 @@ registerXCommands([
                         ) + '\n';
 
                     if (region.data.saleType == 'buy') {
+                        var requirements = region.data.purchaseRequirements;
+                        var rule = requirements ? requirements.map(function(group) { return group.join('+'); }).join(' ') : '';
+                        var edit = '!region setRequirements ' + region.name + ' ';
+                        output += '&6&lRequires: &e' + (rule || 'None') + ' &a[Edit]{suggest_command:' + edit + rule + '|show_text:$eJoin IDs with + for AND. Separate alternatives with spaces.}&r';
+                        if (rule) output += ' &c[Clear]{run_command:' + edit + 'clear}&r';
+                        output += '\n';
                         if (region.data.forSale) output += '&a[Register Sale Signs]{run_command:!region registerSaleSigns ' + region.name + '|show_text:$aScan this region for Trin For Sale signs.}&r\n';
                         output += '&6&lSale Price: &r:money:&e' + getAmountCoin(region.data.salePrice) + '&r &a[Change]{suggest_command:!region setPrice ' + region.name + ' |show_text:$aClick to set region\'s buy price.}&r\n';
                     } else if (region.data.saleType == 'rent') {
@@ -9309,6 +9315,29 @@ registerXCommands([
         "datatype": "region",
         "exists": true
     }]],
+    ['!region setRequirements <name> <...groups>', function (pl, args, data) {
+        var region = new Region(args.name).init(data);
+        if (args.groups.length === 1 && args.groups[0] === 'clear') {
+            delete region.data.purchaseRequirements;
+        } else {
+            var groups = args.groups.map(function(group) { return group.split('+'); });
+            for (var i = 0; i < groups.length; i++) {
+                for (var j = 0; j < groups[i].length; j++) {
+                    var name = groups[i][j];
+                    if (name === region.name || !loadRegionData(name)) {
+                        tellPlayer(pl, '&cChoose an existing region other than this one. Invalid ID: ' + name);
+                        return false;
+                    }
+                }
+            }
+            region.data.purchaseRequirements = groups;
+        }
+        region.save(data);
+        tellPlayer(pl, '&aUpdated purchase requirements for ' + region.name + '.');
+        return true;
+    }, 'region.setOwner', [
+        {argname: 'name', type: 'datahandler', datatype: 'region', exists: true}
+    ]],
     ['!region registerSaleSigns <name>', registerSaleSigns, 'region.setOwner', [
         {argname: 'name', type: 'datahandler', datatype: 'region', exists: true}
     ]],
@@ -9642,8 +9671,11 @@ registerXCommands([
                     (params.page || 1),
                     "!region rent -show:{SHOW} -page:{PAGE} -sort:{SORT}",
                     function (reg) {
+                        var line = '&e - &b' + reg.name + ' &r:money:&e' + getAmountCoin(reg.data.salePrice);
+                        var lock = regionPurchaseLock(pl, reg.data);
+                        if (lock) return line + ' &c[Locked]{*|show_text:' + lock.replaceAll('&', '$') + '}&r\n';
                         var regBuyInfo = '&aBuy this region for &r:money:&e' + getAmountCoin(reg.data.salePrice);
-                        return '&e - &b' + reg.name + ' &r:money:&e' + getAmountCoin(reg.data.salePrice) + ' &a[Buy]{run_command:!region buy ' + reg.name + '|show_text:' + regBuyInfo.replaceAll('&', '$') + '}&r\n';
+                        return line + ' &a[Buy]{run_command:!region buy ' + reg.name + '|show_text:' + regBuyInfo.replaceAll('&', '$') + '}&r\n';
                     },
                     function (a, b) {
                         var al = a.name.toLowerCase();
@@ -9671,6 +9703,12 @@ registerXCommands([
             if (!region.data.forSale || region.data.saleType != 'buy') {
                 logToFile('economy', '[REGION_BUY_FAILED] ' + pl.getName() + ' attempted to buy region ' + args.name + ' but it is not available for sale (forSale: ' + region.data.forSale + ', saleType: ' + region.data.saleType + ')');
                 tellPlayer(pl, '&cThis region is not available to buy.');
+                return false;
+            }
+
+            var lock = regionPurchaseLock(pl, region.data);
+            if (lock) {
+                tellPlayer(pl, lock);
                 return false;
             }
 

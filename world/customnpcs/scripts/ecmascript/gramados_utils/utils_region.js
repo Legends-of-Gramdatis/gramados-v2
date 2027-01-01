@@ -89,6 +89,23 @@ function createRegionRevalueRequest(player) {
     return { success: true, request: request };
 }
 
+// A buyer must own every property in at least one group. Rentals also use the owner field.
+function regionPurchaseLock(player, data) {
+    var groups = data.purchaseRequirements;
+    if (!groups || groups.some(function(group) {
+        return group.every(function(name) {
+            var property = loadRegionData(name);
+            return property && property.saleType === 'buy' && property.owner === player.getName();
+        });
+    })) return null;
+
+    return '&cRequires ownership of ' + groups.map(function(group) {
+        return group.map(function(name) {
+            return assembleRegionAddress(parseRegionName(name));
+        }).join(' &cand ');
+    }).join(' &cor ');
+}
+
 /**
  * 
  * @param {IPlayer} player - The player object.
@@ -105,6 +122,12 @@ function purchaseRegion(player, region) {
     var price = getRegionPrice(region, player);
     if (price <= 0) {
         tellPlayer(player, "&cRegion " + region + " is not for sale.");
+        return false;
+    }
+
+    var lock = regionPurchaseLock(player, data);
+    if (lock) {
+        tellPlayer(player, lock);
         return false;
     }
 

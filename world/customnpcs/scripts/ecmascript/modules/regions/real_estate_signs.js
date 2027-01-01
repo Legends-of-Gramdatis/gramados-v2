@@ -144,6 +144,8 @@ function handleRealEstateSign(e) {
     DisplayRegionDataInfo(player, {name: name, owner: owner});
     player.playSound('minecraft:entity.experience_orb.pickup', 1, 1);
     if (owner === player.getName()) return;
+    var lock = regionPurchaseLock(player, region.data);
+    if (lock) return tellPlayer(player, lock);
     temp.put(SALE_PREVIEW, JSON.stringify({id: sign.id, name: name, owner: owner, price: price, expires: Date.now() + 15000}));
     tellPlayer(player, '&eRight-click this sign again within 15 seconds to buy for &r:money:&e' + getAmountCoin(price) + '.');
 }
