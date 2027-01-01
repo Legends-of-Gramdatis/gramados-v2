@@ -9,31 +9,6 @@ var API = Java.type('noppes.npcs.api.NpcAPI').Instance();
 var world = API.getIWorld(0);
 
 /**
- * Returns an array of all region entries stored in world data.
- * Each entry: { name: string, data: Object }
- * Safe against malformed JSON; such entries are skipped.
-*/
-function getAllRegionEntries() {
-    var all = [];
-    var worldData = getWorldData();
-    if (!worldData) return all;
-    var keys;
-    try { keys = worldData.getKeys(); } catch (e) { return all; }
-    if (!keys) return all;
-    for (var i = 0; i < keys.length; i++) {
-        var k = '' + keys[i];
-        if (k.indexOf('region_') !== 0) continue;
-        var dataStr;
-        try { dataStr = worldData.get(k); } catch (e2) { continue; }
-        if (!dataStr) continue;
-        var parsed;
-        try { parsed = JSON.parse(dataStr); } catch (jsonErr) { continue; }
-        all.push({ name: k.substring('region_'.length), data: parsed });
-    }
-    return all;
-}
-
-/**
  * Returns all region objects whose name contains a given substring (case-sensitive).
  * @param {string} needle
  * @returns {Array<{name:string,data:Object}>}
@@ -57,6 +32,17 @@ function getStarterHotelRegions() {
     return getRegionsByNameContains('Gramados_GramadosCity_StarterHotel_');
 }
 
+// Older listing records also use ownerName or meta.owner. These are not access grants.
+function getListedRegionOwner(data) {
+    return data.owner || data.ownerName || (data.meta && data.meta.owner) || null;
+}
+
+function getUnownedRegionNames(regions) {
+    return regions.filter(function(entry) {
+        return !getListedRegionOwner(getRegionAccessData(entry.data));
+    }).map(function(entry) { return entry.name; });
+}
+
 /**
  * Selects a random region (object or string acceptable) from a provided list that has no owner.
  * A region is considered unowned if data.owner / data.ownerName / data.meta.owner are falsy.
@@ -67,13 +53,7 @@ function getStarterHotelRegions() {
  */
 function getRandomUnownedRegion(regions, defaultTo) {
     if (!regions || !regions.length) return defaultTo || null;
-    var candidates = [];
-    for (var i = 0; i < regions.length; i++) {
-        var r = regions[i];
-        var data = r.data || {};
-        var owner = data.owner || data.ownerName || (data.meta && data.meta.owner) || null;
-        if (!owner) candidates.push(r.name);
-    }
+    var candidates = getUnownedRegionNames(regions);
     if (!candidates.length) return defaultTo || null;
     var idx = Math.floor(Math.random() * candidates.length);
     return candidates[idx];
@@ -216,20 +196,11 @@ function getOwnedRegions(playerOrName, options) {
         try { data = JSON.parse(dataStr); } catch (e3) { parseErrors++; continue; }
         if (!data) continue;
 
-        var isOwner = false;
-        var owner = data.owner || data.ownerName || (data.meta && data.meta.owner) || null;
-        if (owner && owner.toLowerCase() === pnameLc) {
-            isOwner = true;
-        }
-        if (!isOwner) {
-            var owners = data.owners || (data.meta && data.meta.owners) || null;
-            if (owners && owners.length) {
-                for (var j = 0; j < owners.length; j++) {
-                    var o = owners[j];
-                    if (o && o.toLowerCase() === pnameLc) { isOwner = true; break; }
-                }
-            }
-        }
+        var access = getRegionAccessData(data);
+        var owner = getListedRegionOwner(access);
+        var owners = access.owners || (access.meta && access.meta.owners);
+        var isOwner = (owner && owner.toLowerCase() === pnameLc)
+            || (owners && owners.some(function(name) { return name && name.toLowerCase() === pnameLc; }));
 
         if (isOwner) {
             if (includeData) out.push({ name: regionName, data: data });

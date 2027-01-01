@@ -13,6 +13,9 @@ var tick_counter = 1;
 
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js");
+load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js");
+load("world/customnpcs/scripts/ecmascript/modules/regions/region_extensions.js");
+load("world/customnpcs/scripts/ecmascript/modules/regions/real_estate_signs.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
@@ -297,7 +300,6 @@ function remove_job_perms(player, job_id) {
  */
 function check_region_triggers(player) {
     var player_uuid = player.getUUID();
-    var world_data = world.getStoreddata();
 
     // Also ensure removals if player lost ownership of required regions
     // This keeps region-trigger logic symmetric: it both grants and revokes.
@@ -306,31 +308,9 @@ function check_region_triggers(player) {
     for (var i = 0; i < job_config["Jobs"].length; i++) {
         var job = job_config["Jobs"][i];
 
-        if (job["AutoAssignPerms"] && Array.isArray(job["AutoAssignPerms"])) {
-            for (var j = 0; j < job["AutoAssignPerms"].length; j++) {
-                var region = job["AutoAssignPerms"][j];
-                // ensure region starts with region_
-                if (!region.startsWith("region_")) {
-                    region = "region_" + region;
-                }
-                var raw = world_data.get(region);
-                var region_data = raw ? JSON.parse(raw) : null;
-
-                var accessType = null;
-                if (region_data) {
-                    if (region_data["owner"] === player.getName()) {
-                        accessType = "owner";
-                    } else if (Array.isArray(region_data["trusted"]) && region_data["trusted"].indexOf(player.getName()) !== -1) {
-                        accessType = "trusted";
-                    }
-                }
-
-                if (accessType && !job_data[player_uuid]["ActiveJobs"][job["JobID"]]) {
-                    // Use unified add flow (checks limits, perms, tags)
-                    add_job_to_player(player, job, /*source*/"auto-region-" + accessType);
-                }
-            }
-        }
+        if (job_data[player_uuid].ActiveJobs[job.JobID] || !Array.isArray(job.AutoAssignPerms)) continue;
+        var accessType = getJobRegionAccessType(player, job);
+        if (accessType) add_job_to_player(player, job, "auto-region-" + accessType);
     }
 }
 
@@ -481,7 +461,6 @@ function update_job_type_json(player) {
  */
 function update_job_access_json(player) {
     var uuid = player.getUUID();
-    var world_data = world.getStoreddata();
     var updated = false;
 
     for (var job_id in job_data[uuid]["ActiveJobs"]) {
@@ -494,16 +473,7 @@ function update_job_access_json(player) {
             }
             if (!jdef || !Array.isArray(jdef["AutoAssignPerms"])) continue;
 
-            var access = null;
-            for (var k = 0; k < jdef["AutoAssignPerms"].length; k++) {
-                var region = jdef["AutoAssignPerms"][k];
-                if (!region.startsWith("region_")) region = "region_" + region;
-                var raw = world_data.get(region);
-                var rdata = raw ? JSON.parse(raw) : null;
-                if (!rdata) continue;
-                if (rdata["owner"] === player.getName()) { access = "owner"; break; }
-                if (Array.isArray(rdata["trusted"]) && rdata["trusted"].indexOf(player.getName()) !== -1) { access = "trusted"; break; }
-            }
+            var access = getJobRegionAccessType(player, jdef);
             if (access) {
                 active["RegionAccess"] = access;
                 if (!active["Source"]) {
@@ -526,7 +496,6 @@ function update_job_access_json(player) {
  */
 function remove_jobs_on_permission_loss(player) {
     var player_uuid = player.getUUID();
-    var world_data = world.getStoreddata();
 
     if (!Array.isArray(job_config["Jobs"])) {
         tellPlayer(player, "&cERROR: Job configuration is invalid!");
@@ -545,28 +514,9 @@ function remove_jobs_on_permission_loss(player) {
             }
         }
 
-        if (job && job["AutoAssignPerms"] && Array.isArray(job["AutoAssignPerms"])) {
-            var has_access = false;
-
-            for (var j = 0; j < job["AutoAssignPerms"].length; j++) {
-                var region = job["AutoAssignPerms"][j];
-                // ensure region starts with region_
-                if (!region.startsWith("region_")) {
-                    region = "region_" + region;
-                }
-                var raw = world_data.get(region);
-                var region_data = raw ? JSON.parse(raw) : null;
-
-                if (region_data && (region_data["owner"] === player.getName() || (Array.isArray(region_data["trusted"]) && region_data["trusted"].indexOf(player.getName()) !== -1))) {
-                    has_access = true;
-                    break;
-                }
-            }
-
-            if (!has_access) {
-                archive_and_remove_job(player, job_id, job, "perm-loss:region-access");
-                tellPlayer(player, "&c:cross_mark: You have lost your job as &b" + active_job["JobName"] + " &cin &e" + active_job["Region"] + "&c because you no longer have access to the required region.");
-            }
+        if (job && Array.isArray(job.AutoAssignPerms) && !getJobRegionAccessType(player, job)) {
+            archive_and_remove_job(player, job_id, job, "perm-loss:region-access");
+            tellPlayer(player, "&c:cross_mark: You have lost your job as &b" + active_job.JobName + " &cin &e" + active_job.Region + "&c because you no longer have access to the required region.");
         }
     }
 }
@@ -712,6 +662,14 @@ function archive_and_remove_job(player, job_id, job_def_opt, reason_opt) {
     }
 
     saveJson(job_data, data_file_path);
+
+    var plots = getAllRegionEntries().filter(function (plot) {
+        return plot.data.attachedTo && plot.data.requiresJob === Number(job_id) && isRegionOwner(player.getName(), plot.data);
+    });
+    if (plots.length) {
+        var refund = buyBackExtensions(player.getName(), plots, 'job:' + job_id);
+        tellPlayer(player, '&eGramados bought back ' + plots.length + ' job extension(s) for :money:' + getAmountCoin(refund) + '.');
+    }
 
     // Log economy: job removed
     try {

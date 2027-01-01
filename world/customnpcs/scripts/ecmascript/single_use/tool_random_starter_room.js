@@ -28,14 +28,7 @@ function interact(event) {
         for(var i=0;i<regions.length;i++){ if (regions[i].name === fallback){ hasFallback=true; break; } }
         if (!hasFallback) fallback = regions[0].name; // first region becomes fallback
 
-        // Count unowned
-        var unownedNames = [];
-        for(var j=0;j<regions.length;j++) {
-            var d = regions[j].data || {};
-            var owner = d.owner || d.ownerName || (d.meta && d.meta.owner) || null;
-            if (!owner) unownedNames.push(regions[j].name);
-        }
-
+        var unownedNames = getUnownedRegionNames(regions);
         var chosen = getRandomUnownedRegion(regions, fallback);
         if (!chosen){
             tellPlayer(player, '&cUnable to select a room.');

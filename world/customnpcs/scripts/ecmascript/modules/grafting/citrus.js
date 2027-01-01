@@ -62,7 +62,7 @@ function citrusFieldAccess(player, points) {
             return sub.type === 'field' && isWithinAABB(pos, sub.xyz1, sub.xyz2);
         })) return false;
     }
-    return canPlayerInteractInRegion(player, plot.name);
+    return canPlayerInteractInRegion(player, plot.name, plot.data);
 }
 
 function isOrchardGrafter(item) {

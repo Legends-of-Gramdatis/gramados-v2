@@ -14,6 +14,7 @@ var world = API.getIWorld(0);
 */
 function saveRegionData(region, data) {
     var worldData = getWorldData();
+    stripInheritedSettings(data);
     worldData.put(["region_" + region], JSON.stringify(data));
     syncRegionPermission(region, data);
     updateRegionSigns(region);
@@ -21,6 +22,8 @@ function saveRegionData(region, data) {
 }
 
 function removeRegionData(region) {
+    var raw = loadRegionData(region);
+    if (raw && (raw.attachedTo || hasRegionDependents(region))) return false;
     var worldData = getWorldData();
     worldData.remove(["region_" + region]);
     syncRegionPermission(region, null);
@@ -72,6 +75,7 @@ function createRegionData(region) {
 function syncRegionPermission(region, regionData) {
     if (!region) return false;
 
+    // Synchronize only the local permission. Attached plots authorize against their parent.
     var permissionId = 'regions.' + region;
     var now = new Date().getTime();
 
@@ -96,14 +100,15 @@ function syncRegionPermission(region, regionData) {
     }
 
     var nextManaged = [];
-    if (regionData) {
-        var owner = regionData.owner;
+    var access = regionData && !regionData.attachedTo ? regionData : null;
+    if (access) {
+        var owner = access.owner;
         if (owner != null) {
             owner = owner.trim();
             if (owner.length > 0) nextManaged.push(owner);
         }
 
-        var trusted = regionData.trusted || [];
+        var trusted = access.trusted || [];
         for (var t = 0; t < trusted.length; t++) {
             var tr = trusted[t];
             if (tr == null) continue;
@@ -123,7 +128,7 @@ function syncRegionPermission(region, regionData) {
     perm.players = players;
     perm.meta._regionManagedPlayers = nextManaged;
     perm.meta._regionActive = regionData != null;
-    perm.meta._regionAllInteract = regionData != null && regionData.allInteract === true;
+    perm.meta._regionAllInteract = access != null && access.allInteract === true;
     perm.updated = now;
 
     return savePermissionData(permissionId, perm);
@@ -142,6 +147,45 @@ function loadRegionData(region) {
     return null;
 }
 
+// Access reads accept a region ID or its already loaded data. Keep writes on the raw record.
+function getRegionAccessData(region) {
+    var data = typeof region === 'string' ? loadRegionData(region) : region;
+    return data && data.attachedTo ? loadRegionData(data.attachedTo) : data;
+}
+
+function getRegionPermissionId(regionName, data) {
+    var raw = data || loadRegionData(regionName);
+    return 'regions.' + (raw && raw.attachedTo || regionName);
+}
+
+function isRegionExtension(data) {
+    return !!data.requiresRegion || data.requiresJob != null;
+}
+
+function getAttachedExtensions(name) {
+    return getAllRegionEntries().filter(function (entry) {
+        return entry.data.attachedTo === name;
+    });
+}
+
+function hasRegionDependents(name) {
+    return getAllRegionEntries().some(function (entry) {
+        return entry.data.requiresRegion === name || entry.data.attachedTo === name;
+    });
+}
+
+// Never persist a snapshot of the parent's settings, including CST's model defaults.
+function stripInheritedSettings(data) {
+    if (!data.attachedTo) return;
+    delete data.owner;
+    delete data.trusted;
+    delete data.forSale;
+    delete data.allBuild;
+    delete data.allInteract;
+    delete data.allAttack;
+    delete data.flags;
+}
+
 /**
  * Returns an array of all region names stored in world data.
  * @returns {Array<string>} An array of region names (without the 'region_' prefix).
@@ -158,20 +202,45 @@ function getAllRegions() {
     return region_names;
 }
 
+/**
+ * Returns an array of all region entries stored in world data.
+ * Each entry: { name: string, data: Object }
+ * Safe against malformed JSON; such entries are skipped.
+*/
+function getAllRegionEntries() {
+    var all = [];
+    var worldData = getWorldData();
+    if (!worldData) return all;
+    var keys;
+    try { keys = worldData.getKeys(); } catch (e) { return all; }
+    if (!keys) return all;
+    for (var i = 0; i < keys.length; i++) {
+        var k = '' + keys[i];
+        if (k.indexOf('region_') !== 0) continue;
+        var dataStr;
+        try { dataStr = worldData.get(k); } catch (e2) { continue; }
+        if (!dataStr) continue;
+        var parsed;
+        try { parsed = JSON.parse(dataStr); } catch (jsonErr) { continue; }
+        all.push({ name: k.substring('region_'.length), data: parsed });
+    }
+    return all;
+}
+
 function get_region_types() {
-    return ["Domain", "Farm", "Garage", "Dealership", "Office", "FishingHut"];
+    return ["Domain", "Farm", "Garage", "Dealership", "Office", "FishingHut", "Field"];
 }
 
 function parseRegionName(regionName) {
     // examples:
-    // "IslandName_TownName_StreetName_123_UnitName_Type"
-    // "IslandName_TownName_StreetName_UnitName_Type"
-    // "IslandName_TownName_StreetName_123_Type"
-    // "IslandName_TownName_StreetName_Type"
+    // "IslandName_AreaName_StreetName_123_UnitName_Type"
+    // "IslandName_AreaName_StreetName_UnitName_Type"
+    // "IslandName_AreaName_StreetName_123_Type"
+    // "IslandName_AreaName_StreetName_Type"
     if (!regionName) return null;
     var parts = regionName.split('_');
     var island_name = parts[0];
-    var town_name = parts[1];
+    var area_name = parts[1];
     var street_name = parts[2];
     var street_number = null;
     var unit_name = null;
@@ -199,9 +268,14 @@ function parseRegionName(regionName) {
             }
         }
     }
+    // A named plot follows the Ext marker. A bare GarageExt keeps its name.
+    if (unit_name && /Ext(?:_|$)/i.test(unit_name)) {
+        var partsExt = unit_name.split(/Ext(?:_|$)/i);
+        unit_name = partsExt[1] || partsExt[0] + ' Extension';
+    }
     return {
         island: island_name,
-        town: town_name,
+        area: area_name,
         street: street_name,
         number: street_number,
         unit: unit_name,
@@ -214,7 +288,7 @@ function assembleRegionAddress(parsed) {
     if (parsed.unit) {
         sentence = assembleNamedRegionAddress(parsed, "&b");
     } else {
-        sentence = assembleStreetAddress(parsed.number, parsed.street, parsed.town, parsed.island);
+        sentence = assembleStreetAddress(parsed.number, parsed.street, parsed.area, parsed.island);
     }
 
     if (parsed.type) {
@@ -226,23 +300,23 @@ function assembleRegionAddress(parsed) {
 
 function assembleNamedRegionAddress(parsed, color) {
     var sentence = addSpacesToCamelCase(parsed.unit, color) + ', ';
-    sentence += assembleStreetAddress(parsed.number, parsed.street, parsed.town, parsed.island);
+    sentence += assembleStreetAddress(parsed.number, parsed.street, parsed.area, parsed.island);
     return sentence;
 }
 
-function assembleStreetAddress(number, street, town, island) {
+function assembleStreetAddress(number, street, area, island) {
     var sentence = '';
     if (number) sentence += '&e#' + number + '&r ';
     if (street) sentence += addSpacesToCamelCase(street, "&e") + ', ';
-    if (town && town !== 'Countryside') sentence += addSpacesToCamelCase(town, "&e") + ', ';
+    if (area && area !== 'Countryside') sentence += addSpacesToCamelCase(area, "&e") + ', ';
     if (island) sentence += addSpacesToCamelCase(island, "&e");
     return sentence;
 }
 
 function addSpacesToCamelCase(str, color) {
     if (!str) return str;
-    var result = str.replace(/([A-Z])/g, ' $1').trim();
-    result = result.replace(/([0-9]+)/g, ' $1').trim();
+    var result = str.replace(/_/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2').trim();
+    result = result.replace(/([a-zA-Z])([0-9]+)/g, '$1 $2').trim();
     if (color) {
         result = color + result + '&r';
     }

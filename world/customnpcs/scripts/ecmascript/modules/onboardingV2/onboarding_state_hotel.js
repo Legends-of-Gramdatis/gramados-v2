@@ -9,7 +9,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 function onboarding_assign_hotel_room(player) {
     var rooms = getStarterHotelRegions();
     for (var i = 0; i < rooms.length; i++) {
-        if (getRegionOwnerName(rooms[i].name) === player.getName()) return rooms[i].name;
+        if (isRegionOwner(player.getName(), rooms[i].data)) return rooms[i].name;
     }
 
     var roomName = getRandomUnownedRegion(rooms, null);

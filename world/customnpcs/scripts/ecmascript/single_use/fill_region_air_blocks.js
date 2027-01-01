@@ -10,7 +10,7 @@ var API = Java.type('noppes.npcs.api.NpcAPI').Instance();
 var WORLD = API.getIWorld(0);
 
 // ── Configuration ──────────────────────────────────────────────────────────────
-var REGION_NAME = 'Gramados_Coutryside_CitrusRoad_18_MandervaleOrchard_Farm';  // region name without the 'region_' prefix
+var REGION_NAME = 'Gramados_Countryside_CitrusRoad_18_MandervaleOrchard_Farm';  // region name without the 'region_' prefix
 var BLOCK_ID    = 'minecraft:stained_glass';        // block id to place (e.g. 'minecraft:planks')
 // ───────────────────────────────────────────────────────────────────────────────
 
