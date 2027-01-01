@@ -1,5 +1,5 @@
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
-load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
 
 // Item script: On interact, convert all regions with names containing
 // "StarterHotel" to rentable (saleType = "rent"). Minimal, additive changes only.
@@ -46,7 +46,7 @@ function interact(event) {
             didChange = true;
         }
 
-        var hasOwner = !!(data.owner && String(data.owner).length > 0);
+        var hasOwner = !!getRegionOwnerName(data);
         if (data.forSale === false && !hasOwner) {
             data.forSale = true;
             didChange = true;

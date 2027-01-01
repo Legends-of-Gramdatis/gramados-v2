@@ -71,10 +71,7 @@ function interact(event) {
         return;
     }
 
-    var permissionId = 'regions.' + String(storeddata.get(REGION_KEY));
-    var permission = loadPermissionData(permissionId);
-    if (!permission || !permission.meta || !permission.meta._regionActive
-        || (!permission.meta._regionAllInteract && !playerHasPermission(player, permissionId))) {
+    if (!canUseRegionMachine(player, String(storeddata.get(REGION_KEY)))) {
         tellPlayer(player, '&cYou do not have permission to use this machine.');
         return;
     }

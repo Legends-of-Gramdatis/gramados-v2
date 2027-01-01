@@ -26,10 +26,7 @@ function interact(event) {
     }
 
     var region = String(data.get(REGION_PROCESSING_REGION));
-    var permissionId = 'regions.' + region;
-    var permission = loadPermissionData(permissionId);
-    if (!permission || !permission.meta || !permission.meta._regionActive
-        || (!permission.meta._regionAllInteract && !playerHasPermission(player, permissionId))) {
+    if (!canUseRegionMachine(player, region)) {
         tellPlayer(player, '&cYou do not have permission to use this yard.');
         return;
     }

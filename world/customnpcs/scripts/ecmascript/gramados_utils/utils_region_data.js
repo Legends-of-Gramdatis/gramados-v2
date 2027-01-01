@@ -72,7 +72,7 @@ function createRegionData(region) {
 function syncRegionPermission(region, regionData) {
     if (!region) return false;
 
-    var permissionId = 'regions.' + region;
+    var permissionId = getRegionPermissionId(region);
     var now = new Date().getTime();
 
     var perm = loadPermissionData(permissionId);
@@ -96,14 +96,15 @@ function syncRegionPermission(region, regionData) {
     }
 
     var nextManaged = [];
-    if (regionData) {
-        var owner = regionData.owner;
+    var access = getRegionAccessData(regionData);
+    if (access) {
+        var owner = access.owner;
         if (owner != null) {
             owner = owner.trim();
             if (owner.length > 0) nextManaged.push(owner);
         }
 
-        var trusted = regionData.trusted || [];
+        var trusted = access.trusted || [];
         for (var t = 0; t < trusted.length; t++) {
             var tr = trusted[t];
             if (tr == null) continue;
@@ -123,7 +124,7 @@ function syncRegionPermission(region, regionData) {
     perm.players = players;
     perm.meta._regionManagedPlayers = nextManaged;
     perm.meta._regionActive = regionData != null;
-    perm.meta._regionAllInteract = regionData != null && regionData.allInteract === true;
+    perm.meta._regionAllInteract = access != null && access.allInteract === true;
     perm.updated = now;
 
     return savePermissionData(permissionId, perm);
@@ -140,6 +141,15 @@ function loadRegionData(region) {
         return JSON.parse(dataStr);
     }
     return null;
+}
+
+// Access reads accept a region ID or its already loaded data. Keep writes on the raw record.
+function getRegionAccessData(region) {
+    return typeof region === 'string' ? loadRegionData(region) : region;
+}
+
+function getRegionPermissionId(regionName) {
+    return 'regions.' + regionName;
 }
 
 /**

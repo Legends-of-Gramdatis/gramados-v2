@@ -8050,9 +8050,10 @@ registerXCommands([
         for (var i = 0; i < regions.length; i++) {
             var reg = regions[i];
             if (reg && reg.data) {
-                if (reg.data.owner === p.name) {
+                var role = getRegionAccessType(p.name, reg.data);
+                if (role === "owner") {
                     ownedRegions.push(reg.name);
-                } else if (reg.data.trusted && reg.data.trusted.indexOf(p.name) > -1) {
+                } else if (role === "trusted") {
                     trustedRegions.push(reg.name);
                 }
             }
@@ -8645,7 +8646,7 @@ registerXCommands([
         if (homeExists || plo.data.maxHomes == -1 || Object.keys(plo.data.homes).length < plo.data.maxHomes) {
             var r = getRegionObjectAtPos(pl.getPos(), pl.world);
 
-            if (r != null && (r.isTrusted(pl.getName()) || r.isOwner(pl.getName()))) {
+            if (r != null && getRegionAccessType(pl.getName(), r.data)) {
                 plo.addHome(args.name, ppos.getX(), ppos.getY(), ppos.getZ());
                 tellPlayer(pl, "&a" + (homeExists ? "Updated" : "Added") + " home '" + args.name + "'!");
                 plo.save(data);
@@ -8926,10 +8927,11 @@ registerXCommands([
             switch (showpage) {
                 case 'info':
                     var regperm = region.getPermission().init(data);
+                    var owner = getRegionOwnerName(region.data);
                     output += '&6&lPermission ID: &9&l' + regperm.name + '&r (&6:sun: Perm Info{run_command:!perms info ' + regperm.name + '}&r)\n';
                     // var rpermname = region.getPermission().name;
                     //tellPlayer(pl, '&6&lRegion Permission: &b&l'+rpermname+'&r '+(region.getPermission().exists(data) ? '(&6:sun: Info{run_command:!perms info '+rpermname+'}&r)'));
-                    output += '&6&lOwner: &r&o' + (region.data.owner == null ? CONFIG_SERVER.TITLE : region.data.owner + '&r (&c:cross_mark: Kick{run_command:!region setOwner ' + region.name + '|show_text:Kick ' + region.data.owner + ' from ' + region.name + '}&r)') + '&r (&a+ Set{suggest_command:!region setOwner ' + region.name + ' |show_text:Set new owner for ' + region.name + '}&r)\n';
+                    output += '&6&lOwner: &r&o' + (owner == null ? CONFIG_SERVER.TITLE : owner + '&r (&c:cross_mark: Kick{run_command:!region setOwner ' + region.name + '|show_text:Kick ' + owner + ' from ' + region.name + '}&r)') + '&r (&a+ Set{suggest_command:!region setOwner ' + region.name + ' |show_text:Set new owner for ' + region.name + '}&r)\n';
 
                     output += '&6&lPriority: &e' + region.data.priority + '&r [&6&lEDIT{suggest_command:!region setPrio ' + region.name + ' }&r]\n';
                     var openVals = [
@@ -8987,13 +8989,13 @@ registerXCommands([
 
                     output += '&6&lFor Sale: &r' +
                         (
-                            region.data.forSale ?
+                            getRegionSaleStatus(region.data) > 0 ?
                                 '&a[:check_mark: Yes] &c[Disable]{run_command:!region setForSale ' + region.name + ' false|show_text:$cClick to disable region for sale.}&r' :
                                 '&c[:cross_mark: No] &a[Enable]{run_command:!region setForSale ' + region.name + ' true|show_text:$aClick to enable region for sale.}&r'
                         ) + '\n';
 
                     if (region.data.saleType == 'buy') {
-                        if (region.data.forSale) output += '&a[Register Sale Signs]{run_command:!region registerSaleSigns ' + region.name + '|show_text:$aScan this region for Trin For Sale signs.}&r\n';
+                        if (isRegionForSale(region.data)) output += '&a[Register Sale Signs]{run_command:!region registerSaleSigns ' + region.name + '|show_text:$aScan this region for Trin For Sale signs.}&r\n';
                         output += '&6&lSale Price: &r:money:&e' + getAmountCoin(region.data.salePrice) + '&r &a[Change]{suggest_command:!region setPrice ' + region.name + ' |show_text:$aClick to set region\'s buy price.}&r\n';
                     } else if (region.data.saleType == 'rent') {
                         var rentHelp = '&dWith the current settings,\n' +
@@ -9001,7 +9003,7 @@ registerXCommands([
 
                         output += '&d[Current Settings Info]{*|show_text:' + rentHelp.replaceAll('&', '$') + '}&r\n';
                         var timeLeft = region.getRentTimeLeft();
-                        if (region.data.owner) {
+                        if (getRegionOwnerName(region.data)) {
                             output += '&6&lRent time left: &e' + (timeLeft > 0 ? getTimeString(timeLeft, ['ms']) : '&c' + getTimeString(Math.abs(timeLeft), ['ms']) + ' too late.') + '\n';
                         }
 
@@ -9628,7 +9630,7 @@ registerXCommands([
             for (var r in regids) {
                 var regid = regids[r];
                 var reg = new Region(regid).init(data);
-                if (reg.data.forSale && reg.data.saleType == 'buy') {
+                if (isRegionForSale(reg.data)) {
                     if (reg.hasCoord(ppos)) {
                         showRegs.push(reg);
                     }
@@ -9668,7 +9670,7 @@ registerXCommands([
         } else {
             var region = new Region(args.name).init(data);
 
-            if (!region.data.forSale || region.data.saleType != 'buy') {
+            if (!isRegionForSale(region.data)) {
                 logToFile('economy', '[REGION_BUY_FAILED] ' + pl.getName() + ' attempted to buy region ' + args.name + ' but it is not available for sale (forSale: ' + region.data.forSale + ', saleType: ' + region.data.saleType + ')');
                 tellPlayer(pl, '&cThis region is not available to buy.');
                 return false;
@@ -9683,11 +9685,12 @@ registerXCommands([
             }
 
             p.data.money -= region.data.salePrice;
-            if (region.data.owner != null) {
-                var oldOwner = new Player(region.data.owner).init(data);
+            var seller = getRegionOwnerName(region.data);
+            if (seller != null) {
+                var oldOwner = new Player(seller).init(data);
                 oldOwner.data.money += region.data.salePrice;
                 oldOwner.save(data);
-                logToFile('economy', '[REGION_BUY_TRANSFER] ' + pl.getName() + ' bought region ' + region.name + ' from ' + region.data.owner + ' for ' + getAmountCoin(region.data.salePrice) + '; funds transferred to previous owner');
+                logToFile('economy', '[REGION_BUY_TRANSFER] ' + pl.getName() + ' bought region ' + region.name + ' from ' + seller + ' for ' + getAmountCoin(region.data.salePrice) + '; funds transferred to previous owner');
             } else {
                 logToFile('economy', '[REGION_BUY] ' + pl.getName() + ' purchased new region ' + region.name + ' for ' + getAmountCoin(region.data.salePrice) + ' (no previous owner)');
             }
@@ -9708,8 +9711,8 @@ registerXCommands([
                 buyer: pl.getName(),
                 region: region.name,
                 price: region.data.salePrice,
-                previousOwner: region.data.owner != null ? region.data.owner : 'none',
-                transaction_type: region.data.owner != null ? 'transfer' : 'new_purchase'
+                previousOwner: seller != null ? seller : 'none',
+                transaction_type: seller != null ? 'transfer' : 'new_purchase'
             });
 
             logToFile('economy', '[REGION_BUY_SUCCESS] ' + pl.getName() + ' successfully purchased region ' + region.name + ' for ' + getAmountCoin(region.data.salePrice));
@@ -9740,7 +9743,7 @@ registerXCommands([
             for (var r in regids) {
                 var regid = regids[r];
                 var reg = new Region(regid).init(data);
-                if (((reg.data.forSale && !reg.data.owner) || reg.data.owner == pl.getName()) && reg.data.saleType == 'rent') {
+                if ((isRegionForRent(reg.data) && !getRegionOwnerName(reg.data)) || (reg.data.saleType == 'rent' && reg.isOwner(pl.getName()))) {
                     if (reg.hasCoord(ppos)) {
                         showRegs.push(reg);
                     }
@@ -9780,13 +9783,14 @@ registerXCommands([
             }
         } else {
             var region = new Region(args.name).init(data);
+            var owner = getRegionOwnerName(region.data);
 
-            if ((!region.data.forSale || region.data.saleType != 'rent') && pl.getName() != region.data.owner) {
+            if (!isRegionForRent(region.data) && !region.isOwner(pl.getName())) {
                 tellPlayer(pl, '&cThis region is not available to rent.');
                 return false;
             }
 
-            if (region.data.maxRentTime > -1 && region.data.owner && region.getRentTimeLeft() + region.data.rentTime > region.data.maxRentTime) {
+            if (region.data.maxRentTime > -1 && owner && region.getRentTimeLeft() + region.data.rentTime > region.data.maxRentTime) {
                 tellPlayer(pl, '&cYou hit the pre-pay limit.');
                 return false;
             }
@@ -9799,12 +9803,12 @@ registerXCommands([
             }
 
             p.data.money -= region.data.rentPrice;
-            if (region.data.owner && region.data.owner != pl.getName()) {
-                var regionOwner = new Player(region.data.owner).init(data);
+            if (owner && !region.isOwner(pl.getName())) {
+                var regionOwner = new Player(owner).init(data);
                 regionOwner.data.money += region.data.rentPrice;
                 regionOwner.save(data);
             }
-            if (region.data.owner == null) {
+            if (owner == null) {
                 region.data.owner = pl.getName();
                 region.data.rentedAt = new Date().getTime();
                 region.data.forSale = false;
@@ -9837,7 +9841,7 @@ registerXCommands([
 
         for (var i in checkRegions) {
             var checkRegion = checkRegions[i];
-            if (checkRegion.data.owner == pl.getName() || checkRegion.data.trusted.indexOf(pl.getName()) > -1) {
+            if (getRegionAccessType(pl.getName(), checkRegion.data)) {
                 regions.push(checkRegion);
             }
         }
@@ -9852,10 +9856,11 @@ registerXCommands([
             (params.page || 1),
             "!myRegions {MATCHES} -show:{SHOW} -page:{PAGE} -sort:{SORT}",
             function (region) {
+                var owner = getRegionOwnerName(region.data);
                 var regionInfo = '&dClick to see more details.\n' +
                     '&6&lRegion Name: &b' + region.name + '&r\n' +
-                    (region.data.owner == pl.getName() ? '&a[:check_mark: Owner]' : '&c[:cross_mark: Owner] ' + (region.isTrusted(pl.getName()) ? '&a[:check_mark: Trusted]' : '&c[:cross_mark: Trusted]')) + ' ' + (region.getPermission().init(data).permitsPlayer(pl) ? '&a[:check_mark: Via Permission]' : '&c[:cross_mark: Via Permission]') + '\n' +
-                    '&6&lOwner: &r' + (region.data.owner ? '&e' + region.data.owner : CONFIG_SERVER.TITLE) + '\n' +
+                    (region.isOwner(pl.getName()) ? '&a[:check_mark: Owner]' : '&c[:cross_mark: Owner] ' + (region.isTrusted(pl.getName()) ? '&a[:check_mark: Trusted]' : '&c[:cross_mark: Trusted]')) + ' ' + (region.getPermission().init(data).permitsPlayer(pl) ? '&a[:check_mark: Via Permission]' : '&c[:cross_mark: Via Permission]') + '\n' +
+                    '&6&lOwner: &r' + (owner ? '&e' + owner : CONFIG_SERVER.TITLE) + '\n' +
                     '&dClick to see more details.\n&d&o!myRegion info ' + region.name;
 
                 return '&e - &b' + region.name + ' &d[Info]{run_command:!myRegion info ' + region.name + '|show_text:' + regionInfo.replaceAll('&', '$') + '}&r\n';
@@ -9888,7 +9893,7 @@ registerXCommands([
             for (var r in regids) {
                 var regid = regids[r];
                 var reg = new Region(regid).init(data);
-                if (reg.data.owner == pl.getName() || reg.data.trusted.indexOf(pl.getName()) > -1) {
+                if (getRegionAccessType(pl.getName(), reg.data)) {
                     if (reg.hasCoord(ppos)) {
                         showRegs.push(reg.name);
                     }
@@ -9909,15 +9914,15 @@ registerXCommands([
 
             switch (showpage) {
                 case 'info':
-                    output += '&6&lOwner: &e' + (region.data.owner || CONFIG_SERVER.TITLE) + '\n' +
+                    output += '&6&lOwner: &e' + (getRegionOwnerName(region.data) || CONFIG_SERVER.TITLE) + '\n' +
                         '&6&lSale Type: &e' + region.data.saleType + '\n';
                     if (region.data.saleType == 'buy') {
 
                         output += '&6&lRegion value: &r:money:&e' + getAmountCoin(region.data.salePrice) + '\n';
-                        if (region.data.owner == pl.getName()) {
+                        if (region.isOwner(pl.getName())) {
                             var regionBuyHelpText = '&eBecause you\'re the owner of this region, you can set this region for sale. You can\'t change what the region is worth though.\nIf you feel like your region is worth more now, request a re-tax it at staff.';
                             output += '&6&lFor sale: &d[?]{*|show_text:' + regionBuyHelpText.replaceAll('&', '$') + '}&r ' +
-                                (region.data.forSale ?
+                                (getRegionSaleStatus(region.data) > 0 ?
                                     ' &a[:check_mark: Yes] &c[Disable]{run_command:!myRegion setForSale ' + region.name + ' false|show_text:$cClick to disable for sale.}' :
                                     ' &c[:cross_mark: No] &a[Enable]{run_command:!myRegion setForSale ' + region.name + ' true|show_text:$aClick to enable for sale.}'
                                 ) + '\n';
@@ -9933,7 +9938,7 @@ registerXCommands([
                     break;
                 case 'trusted':
                     output += genDataPageList(
-                        region.data.trusted,
+                        getRegionTrustedPlayers(region.data),
                         args.matches,
                         (params.show || 10),
                         (params.page || 1),
@@ -9966,7 +9971,7 @@ registerXCommands([
         var region = new Region(args.name).init(data);
         var forSale = args.forSale == 'true';
 
-        if (region.data.owner != pl.getName()) {
+        if (!region.isOwner(pl.getName())) {
             tellPlayer(pl, '&cYou are not the owner of this region.');
             return false;
         }
@@ -9997,7 +10002,7 @@ registerXCommands([
     ['!myRegion addTrusted <name> <...players>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
 
-        if (region.data.owner != pl.getName()) {
+        if (!region.isOwner(pl.getName())) {
             tellPlayer(pl, '&cYou are not the owner of this region.');
             return false;
         }
@@ -10017,7 +10022,7 @@ registerXCommands([
     ['!myRegion removeTrusted <name> <...players>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
 
-        if (region.data.owner != pl.getName()) {
+        if (!region.isOwner(pl.getName())) {
             tellPlayer(pl, '&cYou are not the owner of this region.');
             return false;
         }
@@ -10037,7 +10042,7 @@ registerXCommands([
     ['!region unpaid [...matches]', function (pl, args, data) {
         var params = getArgParams(args.matches);
         var regions = new Region().getAllDataEntries(data).filter(function (region) {
-            return region.data.saleType == 'rent' && region.getRentTimeLeft() < 0 && region.data.owner;
+            return region.data.saleType == 'rent' && region.getRentTimeLeft() < 0 && getRegionOwnerName(region.data);
         });
 
         var output = getTitleBar('Region Unpaid List') + '\n';
@@ -10050,11 +10055,11 @@ registerXCommands([
             function (region) {
                 var timeLate = getTimeString(Math.abs(region.getRentTimeLeft()), ['ms']);
                 var helpTxt = '&dClick for more details.&r\n\n' +
-                    '&6&lRegion owner: &e' + region.data.owner + '&r\n' +
+                    '&6&lRegion owner: &e' + getRegionOwnerName(region.data) + '&r\n' +
                     '&6&lRent Time: &c' + timeLate + ' too late.&r\n' +
                     '&6&lRent Cost: &r:money:&e' + getAmountCoin(region.data.salePrice) + '&6 for &e' + getTimeString(region.data.rentTime) + '&r\n' +
                     '\n&dClick for more details.';
-                return '&e - &b' + region.name + ' &e(' + region.data.owner + ') &c' + timeLate + ' too late&r &6[Info]{run_command:!region info ' + region.name + '|show_text:' + helpTxt.replaceAll('&', '$') + '}&r\n';
+                return '&e - &b' + region.name + ' &e(' + getRegionOwnerName(region.data) + ') &c' + timeLate + ' too late&r &6[Info]{run_command:!region info ' + region.name + '|show_text:' + helpTxt.replaceAll('&', '$') + '}&r\n';
             },
             function (a, b) {
                 var al = a.name.toLowerCase();
@@ -11910,40 +11915,25 @@ function Region(name) {
         return (this.data.rentedAt + this.data.rentTimeCredit) - new Date().getTime();
     }
 
+    this.getPermissionId = function () {
+        return getRegionPermissionId(this.name);
+    };
+
     this.isTrusted = function (playerName) {
-        return this.data.trusted.indexOf(playerName) > -1;
+        return isRegionTrusted(playerName, this.data);
     };
 
     this.isOwner = function (playerName) {
-        return this.data.owner == playerName;
+        return isRegionOwner(playerName, this.data);
     };
 
-    /*String player, IScoreboard sb, IData data*/
     this.can = function (player, sb, data, action) {
-        if (typeof (action) == typeof (undefined) || action === null) { action = null; }
         var perm = this.getPermission().init(data);
-        var canAction = false;
+        return canPerformRegionAction(player, this.data, action, function () {
+            return perm.permits(player, sb, data);
+        });
+    };
 
-        switch (action) {
-            case "interact":
-                if (this.data.allInteract) canAction = true;
-                break;
-            case "build":
-                if (this.data.allBuild) canAction = true;
-                break;
-            case "attack":
-                if (this.data.allAttack) canAction = true;
-                break;
-
-        }
-
-        return (
-            this.data.owner == player ||
-            this.data.trusted.indexOf(player) > -1 ||
-            perm.permits(player, sb, data) ||
-            canAction
-        );
-    }
     /*Array xyz1, Array xyz2*/
     this.addPos = function (xyz1, xyz2) {
         var newPos = {
@@ -12020,7 +12010,7 @@ function Region(name) {
     };
 
     this.hasPaid = function () {
-        if (this.data.owner == null) {
+        if (getRegionOwnerName(this.data) == null) {
             return true;
         }
 
