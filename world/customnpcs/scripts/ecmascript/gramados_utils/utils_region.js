@@ -90,40 +90,6 @@ function createRegionRevalueRequest(player) {
 }
 
 /**
- * 
- * @param {IPlayer} player - The player object.
- * @param {string} region - The region name (without the 'region_' prefix).
- * @returns {boolean} True if the purchase was successful, false otherwise.
- */
-function purchaseRegion(player, region) {
-    var data = loadRegionData(region);
-    if (!data) {
-        tellPlayer(player, "&cRegion data not found for: " + region);
-        return false;
-    }
-
-    var price = getRegionPrice(region, player);
-    if (price <= 0) {
-        tellPlayer(player, "&cRegion " + region + " is not for sale.");
-        return false;
-    }
-
-    if (!hasEnoughMoney(player, price)) {
-        tellPlayer(player, "&cYou do not have enough money to purchase region " + region + ". Price: " + formatMoney(price));
-        return false;
-    }
-
-    // Deduct money from player
-    deductMoney(player, price);
-
-    // Set the player as the new owner
-    setRegionOwner(region, player.getName(), true);
-
-    tellPlayer(player, "&aYou have successfully purchased region " + region + " for " + formatMoney(price) + ".");
-    return true;
-}
-
-/**
  * Sets the owner of a region, regardless of any other ownership or permission settings.
  * @param {string} region - The region name (without the 'region_' prefix).
  * @param {string} owner - The owner name.
@@ -132,7 +98,7 @@ function purchaseRegion(player, region) {
  */
 function setRegionOwner(region, owner, maintainTrusted) {
     var region_json = loadRegionData(region);
-    if (region_json) {
+    if (region_json && !isRegionExtension(region_json) && !getAttachedExtensions(region).length) {
         region_json.owner = owner;
         if (!maintainTrusted) {
             region_json.trusted = [];
@@ -250,7 +216,7 @@ function getRegionAccessType(playerName, region) {
 */
 function setRegionTrustedPlayers(region, playerNames) {
     var region_json = loadRegionData(region);
-    if (region_json) {
+    if (region_json && !region_json.attachedTo) {
         region_json.trusted = playerNames;
         return saveRegionData(region, region_json);
     }
@@ -783,7 +749,7 @@ function canPerformRegionAction(playerName, region, action, hasPermission) {
 
 function canPlayerPerformRegionAction(player, region, action, data) {
     return canPerformRegionAction(player.getName(), data || region, action, function() {
-        return playerHasPermission(player, getRegionPermissionId(region));
+        return playerHasPermission(player, getRegionPermissionId(region, data));
     });
 }
 
@@ -905,7 +871,8 @@ function getRegionSaleStatus(region) {
 }
 
 function isRegionForSale(region) {
-    return getRegionSaleStatus(region) === 1;
+    var raw = typeof region === 'string' ? loadRegionData(region) : region;
+    return !!raw && !raw.attachedTo && getRegionSaleStatus(raw) === 1;
 }
 
 function isRegionForRent(region) {

@@ -14,6 +14,8 @@ var tick_counter = 1;
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js");
+load("world/customnpcs/scripts/ecmascript/modules/regions/region_extensions.js");
+load("world/customnpcs/scripts/ecmascript/modules/regions/real_estate_signs.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_quests.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js");
@@ -660,6 +662,14 @@ function archive_and_remove_job(player, job_id, job_def_opt, reason_opt) {
     }
 
     saveJson(job_data, data_file_path);
+
+    var plots = getAllRegionEntries().filter(function (plot) {
+        return plot.data.attachedTo && plot.data.requiresJob === Number(job_id) && isRegionOwner(player.getName(), plot.data);
+    });
+    if (plots.length) {
+        var refund = buyBackExtensions(player.getName(), plots, 'job:' + job_id);
+        tellPlayer(player, '&eGramados bought back ' + plots.length + ' job extension(s) for :money:' + getAmountCoin(refund) + '.');
+    }
 
     // Log economy: job removed
     try {

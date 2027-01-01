@@ -10,6 +10,8 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_vehicles_licensin
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_date.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_region.js');
+load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_jobs.js');
+load('world/customnpcs/scripts/ecmascript/modules/regions/region_extensions.js');
 load('world/customnpcs/scripts/ecmascript/modules/regions/real_estate_signs.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_winemaking.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_volatile_loot_pools.js');
@@ -52,7 +54,7 @@ var _MSG = gramados_json._MSG;
 var _COINITEMS = gramados_json._COINITEMS;
 
 
-var CONFIG_PATH = "CustomServerTools/config/";
+var CST_CONFIG_PATH = "CustomServerTools/config/";
 
 //===== CONFIG
 var CONFIG_SERVER = {
@@ -2192,7 +2194,7 @@ function DataHandler(type, name) {
 
         for (var i in ids) {
             var id = ids[i];
-            if (DataHandler.cache[id]) {
+            if (this.type !== 'region' && DataHandler.cache[id]) {
                 de.push(DataHandler.cache[id]);
                 continue;
             }
@@ -2408,7 +2410,8 @@ function DataHandler(type, name) {
     this.init = function (data, createIfNotExists) {
         if (typeof (createIfNotExists) == typeof (undefined) || createIfNotExists === null) { createIfNotExists = true; }
         var self = this;
-        if (DataHandler.cache[this.getDataId()]) {
+        // Region records can lose optional fields in another tab (e.g. job buybacks).
+        if (this.type !== 'region' && DataHandler.cache[this.getDataId()]) {
             self = DataHandler.cache[this.getDataId()];
         }
 
@@ -8899,6 +8902,7 @@ registerXCommands([
         var region = new Region(args.name);
         region.save(data);
         tellPlayer(pl, "&aAdded region '" + args.name + "'! &b[Valuation]{run_command:!region info " + args.name + " -showpage:valuation}&r");
+        suggestExtension(pl, args.name);
         return true;
     }, 'region.create', [{
         "argname": "name",
@@ -8928,10 +8932,12 @@ registerXCommands([
                 case 'info':
                     var regperm = region.getPermission().init(data);
                     var owner = getRegionOwnerName(region.data);
+                    var manager = region.data.attachedTo || region.name;
                     output += '&6&lPermission ID: &9&l' + regperm.name + '&r (&6:sun: Perm Info{run_command:!perms info ' + regperm.name + '}&r)\n';
                     // var rpermname = region.getPermission().name;
                     //tellPlayer(pl, '&6&lRegion Permission: &b&l'+rpermname+'&r '+(region.getPermission().exists(data) ? '(&6:sun: Info{run_command:!perms info '+rpermname+'}&r)'));
-                    output += '&6&lOwner: &r&o' + (owner == null ? CONFIG_SERVER.TITLE : owner + '&r (&c:cross_mark: Kick{run_command:!region setOwner ' + region.name + '|show_text:Kick ' + owner + ' from ' + region.name + '}&r)') + '&r (&a+ Set{suggest_command:!region setOwner ' + region.name + ' |show_text:Set new owner for ' + region.name + '}&r)\n';
+                    if (region.data.attachedTo) output += '&6Managed by &b[' + manager + ']{run_command:!region info ' + manager + '}\n';
+                    else output += '&6&lOwner: &r&o' + (owner == null ? CONFIG_SERVER.TITLE : owner + '&r (&c:cross_mark: Kick{run_command:!region setOwner ' + region.name + '|show_text:Kick ' + owner + ' from ' + region.name + '}&r)') + '&r (&a+ Set{suggest_command:!region setOwner ' + region.name + ' |show_text:Set new owner for ' + region.name + '}&r)\n';
 
                     output += '&6&lPriority: &e' + region.data.priority + '&r [&6&lEDIT{suggest_command:!region setPrio ' + region.name + ' }&r]\n';
                     var openVals = [
@@ -8941,11 +8947,11 @@ registerXCommands([
                     output += '&6&lSale Info: &b[Sale Settings]{run_command:!region info ' + region.name + ' -showpage:sale|show_text:$cClick to view region\'s sale settings.}&r\n';
                     for (var i in openVals) {
                         var opv = openVals[i];
-                        var rov = region.data['all' + opv];
+                        var rov = getRegionAccessData(region.data)['all' + opv];
                         output +=
                             '&6&lOpen ' + opv + ': &b' + (rov ? '&a:check_mark: Yes' : '&c:cross_mark: No') +
                             '&r [&' + (rov ? 'cDisable' : 'aEnable') +
-                            '{run_command:!region setOpen ' + region.name + ' ' + opv.toLowerCase() + ' ' + (!rov).toString() + '}&r]\n';
+                            '{run_command:!region setOpen ' + manager + ' ' + opv.toLowerCase() + ' ' + (!rov).toString() + '}&r]\n';
                     }
                     output += '&6&lPosition List: &b[Show List]{run_command:!region info ' + region.name + ' -showpage:pos|show_text:$bClick to see region\'s position list.}&r\n';
                     break;
@@ -8984,10 +8990,11 @@ registerXCommands([
                     break;
                 case 'sale':
                     output += '&b[Valuation]{run_command:!region info ' + region.name + ' -showpage:valuation|show_text:$aSet local land value and areas.}&r\n';
+                    output += extensionSettings(region);
                     var otherSaleType = (region.data.saleType == 'buy' ? 'rent' : 'buy');
                     output += '&6&lSale Type: &e' + region.data.saleType + ' &a[Switch to ' + otherSaleType + ']{run_command:!region setSaleType ' + region.name + ' ' + otherSaleType + '}&r\n';
 
-                    output += '&6&lFor Sale: &r' +
+                    if (!region.data.attachedTo) output += '&6&lFor Sale: &r' +
                         (
                             getRegionSaleStatus(region.data) > 0 ?
                                 '&a[:check_mark: Yes] &c[Disable]{run_command:!region setForSale ' + region.name + ' false|show_text:$cClick to disable region for sale.}&r' :
@@ -9083,6 +9090,7 @@ registerXCommands([
     ]],
     ['!region setOpen <name> <action> <value>', function (pl, args, data) {
         var reg = new Region(args.name).init(data);
+        if (reg.data.attachedTo) return tellPlayer(pl, '&eChange access on the main property.');
         var rdatakey = 'all' + args.action.toLowerCase().rangeUpper(0, 1);
         var newval = (args.value == "true");
         reg.data[rdatakey] = newval;
@@ -9120,12 +9128,9 @@ registerXCommands([
         var region = new Region(args.name).init(data);
         var forSale = args.forSale.toString() == 'true';
 
-        region.set('forSale', forSale)
-        
-        region.save(data);
-
-        updateSaleSigns(region);
-        check_and_update_sign(region, pl);
+        if (region.data.attachedTo) return tellPlayer(pl, '&eList the main property instead.');
+        region.data.forSale = forSale;
+        updatePropertyListing(region, getAttachedExtensions(region.name));
 
         tellPlayer(pl, '&aSet region' + (forSale ? '' : ' not') + ' for sale.');
     }, 'region.setForSale', [{
@@ -9207,6 +9212,9 @@ registerXCommands([
     ]],
     ['!region setName <name> <newName>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
+        if (isRegionExtension(region.data) || hasRegionDependents(region.name)) {
+            return tellPlayer(pl, '&cThis property has extension links. Clear them first.');
+        }
         var permission = new Permission(region.getPermissionId()).init();
         region.rename(args.newName, data)
         permission.rename(region.getPermissionId(), data);
@@ -9264,7 +9272,8 @@ registerXCommands([
         var regionsForSale = [];
 
         for (var i = 0; i < regions.length; i++) {
-            if (isRegionForSale(regions[i].name)) {
+            var listing = regions[i].data;
+            if (isRegionForSale(listing) && (!isRegionExtension(listing) || eligibleParents(pl, listing).length)) {
                 regionsForSale.push(regions[i]);
             }
         }
@@ -9284,7 +9293,10 @@ registerXCommands([
         "values": get_region_types()
     }]],
     ['!region remove <name>', function (pl, args, data) {
-        var region = new Region(args.name);
+        var region = new Region(args.name).init(data);
+        if (isRegionExtension(region.data) || hasRegionDependents(region.name)) {
+            return tellPlayer(pl, '&cThis property has extension links. Clear them first.');
+        }
         region.remove(data);
         tellPlayer(pl, "&aRemoved region '" + region.name + "'!");
         return true;
@@ -9311,6 +9323,10 @@ registerXCommands([
         "datatype": "region",
         "exists": true
     }]],
+    ['!region extension <name> <mode> [value]', setExtensionRequirement, 'region.setOwner', [
+        {argname: 'name', type: 'datahandler', datatype: 'region', exists: true}
+    ]],
+    ['!region chooseParent <stamp> <index>', selectExtensionParent, 'region.buy'],
     ['!region registerSaleSigns <name>', registerSaleSigns, 'region.setOwner', [
         {argname: 'name', type: 'datahandler', datatype: 'region', exists: true}
     ]],
@@ -9561,6 +9577,9 @@ registerXCommands([
     ]],
     ['!region setSaleType <name> <saleType>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
+        if (isRegionExtension(region.data) || hasRegionDependents(region.name)) {
+            return tellPlayer(pl, '&cThis property has extension links. Clear them first.');
+        }
 
         region.set('saleType', args.saleType);
         var price = calculateRegionValue(region.data.valuation);
@@ -9616,6 +9635,7 @@ registerXCommands([
         "min": -1
     }]],
     ['!region buy [name] [...matches]', function (pl, args, data) {
+        var parent = args.matches[0];
         if (args.name) { args.matches.push(args.name); }
         var params = getArgParams(args.matches);
 
@@ -9630,8 +9650,8 @@ registerXCommands([
             for (var r in regids) {
                 var regid = regids[r];
                 var reg = new Region(regid).init(data);
-                if (isRegionForSale(reg.data)) {
-                    if (reg.hasCoord(ppos)) {
+                if (isRegionForSale(reg.data) && reg.hasCoord(ppos)) {
+                    if (!isRegionExtension(reg.data) || eligibleParents(pl, reg.data).length) {
                         showRegs.push(reg);
                     }
                 }
@@ -9669,10 +9689,32 @@ registerXCommands([
             }
         } else {
             var region = new Region(args.name).init(data);
+            if (region.data.attachedTo || region.isOwner(pl.getName())) {
+                tellPlayer(pl, '&eYou cannot buy this property.');
+                return false;
+            }
 
             if (!isRegionForSale(region.data)) {
                 logToFile('economy', '[REGION_BUY_FAILED] ' + pl.getName() + ' attempted to buy region ' + args.name + ' but it is not available for sale (forSale: ' + region.data.forSale + ', saleType: ' + region.data.saleType + ')');
                 tellPlayer(pl, '&cThis region is not available to buy.');
+                return false;
+            }
+
+            if (isRegionExtension(region.data)) {
+                var parents = eligibleParents(pl, region.data);
+                if (!parents.length || (parent && parents.indexOf(parent) < 0)) {
+                    showExtensionRequirement(pl, region.data);
+                    return false;
+                }
+                if (!parent && parents.length > 1) {
+                    tellPlayer(pl, '&eBuy ' + regionAddress(region.name) + '&e for :money:' + getAmountCoin(region.data.salePrice) + '?');
+                    chooseExtensionParent(pl, {name: region.name, price: region.data.salePrice,
+                        job: region.data.requiresJob, expires: Date.now() + 15000}, parents);
+                    return false;
+                }
+                parent = parent || parents[0];
+            } else if (parent) {
+                tellPlayer(pl, '&cOnly extensions can be attached to a main property.');
                 return false;
             }
 
@@ -9694,14 +9736,18 @@ registerXCommands([
             } else {
                 logToFile('economy', '[REGION_BUY] ' + pl.getName() + ' purchased new region ' + region.name + ' for ' + getAmountCoin(region.data.salePrice) + ' (no previous owner)');
             }
-            region.data.owner = pl.getName();
-
-            region.data.forSale = false;
-            region.data.trusted = [];
-            region.data.rentTimeCredit = 0;
+            if (parent) {
+                region.data.attachedTo = parent;
+            } else {
+                region.data.owner = pl.getName();
+                region.data.forSale = false;
+                region.data.trusted = [];
+                region.data.rentTimeCredit = 0;
+            }
 
             p.save(data);
             region.save(data);
+            if (seller) buyBackExtensions(seller, getAttachedExtensions(region.name), 'sale:' + region.name);
 
             check_and_update_sign(region, pl);
 
@@ -9709,6 +9755,7 @@ registerXCommands([
             logToJson('economy', 'region_purchases', {
                 timestamp: new Date().getTime(),
                 buyer: pl.getName(),
+                attachedTo: parent,
                 region: region.name,
                 price: region.data.salePrice,
                 previousOwner: seller != null ? seller : 'none',
@@ -9783,6 +9830,10 @@ registerXCommands([
             }
         } else {
             var region = new Region(args.name).init(data);
+            if (region.data.saleType !== 'rent') {
+                tellPlayer(pl, '&cThis region is not a rental.');
+                return false;
+            }
             var owner = getRegionOwnerName(region.data);
 
             if (!isRegionForRent(region.data) && !region.isOwner(pl.getName())) {
@@ -9910,6 +9961,11 @@ registerXCommands([
             // TODO: Make region manager for players
 
             var region = new Region(args.name).init(data);
+            if (region.data.attachedTo) {
+                tellPlayer(pl, regionAddress(region.name) + '&7 is managed by ' + regionAddress(region.data.attachedTo) +
+                    ' &b[Manage]{run_command:!myRegion info ' + region.data.attachedTo + '}');
+                return true;
+            }
             output += '&6&lRegion Name: &e' + region.name + '\n';
 
             switch (showpage) {
@@ -9967,8 +10023,9 @@ registerXCommands([
         "datatype": "region",
         "exists": true
     }]],
-    ['!myRegion setForSale <name> <forSale>', function (pl, args, data) {
+    ['!myRegion setForSale <name> <forSale> [decision]', function (pl, args, data) {
         var region = new Region(args.name).init(data);
+        if (region.data.attachedTo) return tellPlayer(pl, '&eManage this extension through its main property.');
         var forSale = args.forSale == 'true';
 
         if (!region.isOwner(pl.getName())) {
@@ -9981,12 +10038,14 @@ registerXCommands([
             return false;
         }
 
-        region.set('forSale', forSale);
-
-        region.save(data);
-
-        updateSaleSigns(region);
-        check_and_update_sign(region, pl);
+        if (args.decision === 'cancel') {
+            pl.getTempdata().remove('region_listing');
+            return tellPlayer(pl, '&7Listing cancelled.');
+        }
+        var plots = getAttachedExtensions(region.name);
+        if (forSale && plots.length && !confirmExtensionSale(pl, region, plots, args.decision)) return false;
+        region.data.forSale = forSale;
+        updatePropertyListing(region, plots);
 
         tellPlayer(pl, '&aSet region for sale to &e' + forSale.toString());
 
@@ -10001,6 +10060,7 @@ registerXCommands([
     }]],
     ['!myRegion addTrusted <name> <...players>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
+        if (region.data.attachedTo) return tellPlayer(pl, '&eManage this extension through its main property.');
 
         if (!region.isOwner(pl.getName())) {
             tellPlayer(pl, '&cYou are not the owner of this region.');
@@ -10021,6 +10081,7 @@ registerXCommands([
     }]],
     ['!myRegion removeTrusted <name> <...players>', function (pl, args, data) {
         var region = new Region(args.name).init(data);
+        if (region.data.attachedTo) return tellPlayer(pl, '&eManage this extension through its main property.');
 
         if (!region.isOwner(pl.getName())) {
             tellPlayer(pl, '&cYou are not the owner of this region.');
@@ -11871,6 +11932,11 @@ function Region(name) {
     DataHandler.apply(this, ['region', name]);
     Permittable.apply(this, ['regions']); //Uses custom permission domain 'regions'
 
+    this.onSave(function (self) {
+        stripInheritedSettings(self.data);
+        syncRegionPermission(self.name, self.data);
+    });
+
 
     this.addData({
         "displayName": this.name,
@@ -11916,7 +11982,7 @@ function Region(name) {
     }
 
     this.getPermissionId = function () {
-        return getRegionPermissionId(this.name);
+        return getRegionPermissionId(this.name, this.data);
     };
 
     this.isTrusted = function (playerName) {
@@ -12858,7 +12924,7 @@ function Collection(o) {
 }
 
 function Config(name, startvalues) {
-    this.path = CONFIG_PATH + name + '.json';
+    this.path = CST_CONFIG_PATH + name + '.json';
 
     if (!this.exists()) {
         this.create();
