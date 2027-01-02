@@ -2,6 +2,7 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_files.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_maths.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
+load('world/customnpcs/scripts/ecmascript/modules/worldEvents/worldEventUtils.js');
 
 var EXPLOSION_RADIUS = 5;
 var MAX_DAMAGE = 20; // Maximum damage dealt at the center of the explosion
@@ -14,6 +15,7 @@ var EVENT_DATA_JSON = "world/customnpcs/scripts/ecmascript/modules/worldEvents/e
  * @param {Object} event - The event object containing the NPC instance.
  */
 function init(event) {
+    if (!isEventActive("easter_boss_fight")) return event.npc.despawn();
     var npc = event.npc;
     npc.getStoreddata().put("isPrimed", false);
 }
@@ -23,6 +25,7 @@ function init(event) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function tick(event) {
+    if (!isEventActive("easter_boss_fight")) return event.npc.despawn();
     var npc = event.npc;
     var world = npc.getWorld();
     var bossFightData = loadJson(EVENT_DATA_JSON);
@@ -72,6 +75,7 @@ function tick(event) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function timer(event) {
+    if (!isEventActive("easter_boss_fight")) return event.npc.despawn();
     var npc = event.npc;
 
     if (event.id === DESPAWN_TIMER_ID) {
@@ -84,6 +88,7 @@ function timer(event) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function died(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     explode(npc);
 }

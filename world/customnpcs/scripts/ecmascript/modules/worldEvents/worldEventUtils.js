@@ -7,7 +7,9 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_maths.js');
 var EVENT_CONFIG_FILE_PATH = "world/customnpcs/scripts/ecmascript/modules/worldEvents/event_config.json";
 var PLAYER_EVENT_DATA = "world/customnpcs/scripts/ecmascript/modules/worldEvents/player_event_data.json";
 var allEventConfig = loadEventConfig();
-var playerEventData = loadJson(PLAYER_EVENT_DATA);
+var playerEventData = null;
+var activeEvents = [];
+var nextEventChange = 0;
 var DEBUG_MODE = false;
 
 
@@ -29,6 +31,7 @@ function loadEventConfig() {
  * @returns {Object} - The player event data.
  */
 function loadPlayerEventData(eventId, player_name) {
+    if (playerEventData === null) reloadPlayerEventData();
     var canonicalEventId = nameToID(eventId);
 
     if (playerEventData[canonicalEventId] && playerEventData[canonicalEventId][player_name]) {
@@ -77,20 +80,9 @@ function nameToID(name) {
  * @returns {boolean} - True if the current date is within the event range, false otherwise.
  */
 function isEventActive(eventName) {
-    if (DEBUG_MODE) {
-        return true;
-    }
-    eventName = nameToID(eventName);
-    for (var i = 0; i < allEventConfig.events.length; i++) {
-        var eventConfig = allEventConfig.events[i];
-        if (isDateBetween(
-            eventConfig.startDate.day,
-            eventConfig.startDate.month,
-            eventConfig.endDate.day,
-            eventConfig.endDate.month
-        ) && eventConfig.id === eventName) {
-            return true;
-        }
+    var events = getActiveEventList();
+    for (var i = 0; i < events.length; i++) {
+        if (events[i].id === eventName || events[i].name === eventName) return true;
     }
     return false;
 }
@@ -103,12 +95,7 @@ function isEventActive(eventName) {
  * @returns {boolean} - True if the event is active and not skipped by the player.
  */
 function isEventActiveForPlayer(eventName, player) {
-    var eventID = nameToID(eventName);
-    if (!isEventActive(eventID)) {
-        return false;
-    }
-
-    return !hasPlayerSkippedEvent(player, eventID);
+    return isEventActive(eventName) && !hasPlayerSkippedEvent(player, eventName);
 }
 
 /**
@@ -116,21 +103,7 @@ function isEventActiveForPlayer(eventName, player) {
  * @returns {boolean} - True if any event is active, false otherwise.
  */
 function isAnyEventActive() {
-    if (DEBUG_MODE) {
-        return true;
-    }
-    for (var i = 0; i < allEventConfig.events.length; i++) {
-        var eventConfig = allEventConfig.events[i];
-        if (isDateBetween(
-            eventConfig.startDate.day,
-            eventConfig.startDate.month,
-            eventConfig.endDate.day,
-            eventConfig.endDate.month
-        )) {
-            return true;
-        }
-    }
-    return false;
+    return getActiveEventList().length > 0;
 }
 
 function reloadPlayerEventData() {
@@ -138,6 +111,7 @@ function reloadPlayerEventData() {
 }
 
 function loadPlayerSpecificEventData(player_name) {
+    if (playerEventData === null) reloadPlayerEventData();
     if (playerEventData.player_data && playerEventData.player_data[player_name]) {
         return playerEventData.player_data[player_name];
     } else {
@@ -195,23 +169,24 @@ function shouldShowSkipMessage(player) {
 }
 
 
-/**
- * Retrieves a list of currently active events.
- * @returns {Array<string>} - A list of active event names.
- */
+// Recheck the schedule at the next start, end or New Year, even without a restart.
 function getActiveEventList() {
-    var activeEvents = [];
-    for (var i = 0; i < allEventConfig.events.length; i++) {
-        var eventConfig = allEventConfig.events[i];
-        if (isDateBetween(
-            eventConfig.startDate.day,
-            eventConfig.startDate.month,
-            eventConfig.endDate.day,
-            eventConfig.endDate.month
-        )) {
-            activeEvents.push({ id: eventConfig.id, name: eventConfig.name });
+    var now = Date.now();
+    if (now < nextEventChange) return activeEvents;
+
+    var year = new Date(now).getFullYear();
+    nextEventChange = new Date(year + 1, 0, 1).getTime();
+    activeEvents = [];
+    allEventConfig.events.forEach(function (event) {
+        var start = new Date(year, event.startDate.month, event.startDate.day).getTime();
+        var end = new Date(year, event.endDate.month, event.endDate.day);
+        if (event.endDate.hour) end.setHours(event.endDate.hour);
+        if (now < start) nextEventChange = Math.min(nextEventChange, start);
+        if (now < end) nextEventChange = Math.min(nextEventChange, end.getTime());
+        if (DEBUG_MODE || (start <= now && now < end)) {
+            activeEvents.push({id: event.id, name: event.name});
         }
-    }
+    });
     return activeEvents;
 }
 

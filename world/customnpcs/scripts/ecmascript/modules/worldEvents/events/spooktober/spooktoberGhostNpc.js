@@ -3,7 +3,9 @@ load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_chat.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js');
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_date.js');
 load('world/customnpcs/scripts/ecmascript/modules/worldEvents/worldEventUtils.js');
-load('world/customnpcs/scripts/ecmascript/modules/worldEvents/events/spooktober/spooktoberEvent.js');
+if (isEventActive("spooktober")) {
+    load('world/customnpcs/scripts/ecmascript/modules/worldEvents/events/spooktober/spooktoberEvent.js');
+}
 
 /**
  * Plays the ghost vanish particle effects at the NPC's position and despawns it.
@@ -25,16 +27,12 @@ function despawnWithGhostParticles(npc) {
 /**
  * Initializes the ghost NPC on spawn or load.
  * Assigns random skin/size and dialog lines if not already done, 
- * or despawns immediately if the event has ended.
+ * or quietly removes it once the event has ended.
  */
 function init(event) {
     var npc = event.npc;
     
-    // If event already ended, despawn ghost in a particle cloud
-    if (!isEventActive("spooktober")) {
-        despawnWithGhostParticles(npc);
-        return;
-    }
+    if (!isEventActive("spooktober")) return npc.despawn();
 
     // Randomize appearance & data on init
     var config = SPOOKTOBER_CONFIG;
@@ -78,6 +76,7 @@ function init(event) {
  * - Regular player: ghost delivers a random line from its stored interact lines.
  */
 function interact(event) {
+    if (!isEventActive("spooktober")) return;
     var npc = event.npc;
     var player = event.player;
     var mainItem = player.getMainhandItem().getName();
@@ -115,12 +114,8 @@ function interact(event) {
  */
 function tick(event) {
     var npc = event.npc;
+    if (!isEventActive("spooktober")) return npc.despawn();
     var stored = npc.getStoreddata();
-    // If event ended while this ghost is still around, vanish it
-    if (!isEventActive("spooktober")) {
-        despawnWithGhostParticles(npc); 
-        return;
-    }
 
     // Aggressive ghosts should target the closest nearby player
     try {
@@ -168,6 +163,7 @@ function tick(event) {
  * Drops a custom marshmallow item with special name/lore.
  */
 function damaged(event) {
+    if (!isEventActive("spooktober")) return;
     var npc = event.npc;
     var world = npc.getWorld();
     // Create the marshmallow loot item

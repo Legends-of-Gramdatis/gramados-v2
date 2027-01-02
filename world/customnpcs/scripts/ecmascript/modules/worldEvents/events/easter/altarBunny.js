@@ -5,6 +5,7 @@ load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_logging.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_maths.js");
 load("world/customnpcs/scripts/ecmascript/gramados_utils/utils_general.js");
 load('world/customnpcs/scripts/ecmascript/gramados_utils/utils_loot_tables.js')
+load('world/customnpcs/scripts/ecmascript/modules/worldEvents/worldEventUtils.js');
 
 var TIMER_DURATION = 20; // 10 seconds = 20 "tick" calls (every tick call is 0.5 seconds)
 var OFFERING_TIMER = 0;
@@ -19,6 +20,7 @@ var EVENT_DATA_JSON = "world/customnpcs/scripts/ecmascript/modules/worldEvents/e
  * @param {Object} event - The event object containing the NPC instance.
  */
 function init(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
 
     npc.getStoreddata().put("spring_yolktype", 0);
@@ -32,6 +34,7 @@ function init(event) {
  * @param {Object} event - The event object containing the player instance.
  */
 function interact(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     var player = event.player;
     var item = player.getMainhandItem().copy();
@@ -101,6 +104,7 @@ function addRecipeLoreToPaper(paper, player) {
  * @param {Object} event - The event object containing the NPC instance.
  */
 function tick(event) {
+    if (!isEventActive("easter_boss_fight")) return;
     var npc = event.npc;
     var bossFightData = loadJson(EVENT_DATA_JSON);
 
